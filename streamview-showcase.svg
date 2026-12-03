@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="background" x1="140" y1="0" x2="1460" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08131D"/>
+      <stop offset=".55" stop-color="#071019"/>
+      <stop offset="1" stop-color="#0B1020"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#101F2B"/>
+      <stop offset="1" stop-color="#0B1722"/>
+    </linearGradient>
+    <linearGradient id="line" x1="475" y1="0" x2="1260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20E6BC"/>
+      <stop offset=".52" stop-color="#35BFFF"/>
+      <stop offset="1" stop-color="#8B7BFF"/>
+    </linearGradient>
+    <linearGradient id="area" x1="870" y1="390" x2="870" y2="655" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#31D8D0" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#31D8D0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2DE7C0"/>
+      <stop offset="1" stop-color="#31B8FF"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="0" cy="0" r="1" gradientTransform="matrix(740 610 -640 775 1120 175)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#194D59" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#0A111B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="195" y="126" width="1220" height="708" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="url(#background)"/>
+  <rect width="1600" height="900" rx="26" fill="url(#ambient)"/>
+  <circle cx="1305" cy="246" r="230" fill="#287BA0" fill-opacity=".08"/>
+  <circle cx="443" cy="720" r="280" fill="#10C8A4" fill-opacity=".045"/>
+  <g opacity=".18" stroke="#7993A5">
+    <path d="M0 130.5h1600M0 196.5h1600M0 262.5h1600M0 328.5h1600M0 394.5h1600M0 460.5h1600M0 526.5h1600M0 592.5h1600M0 658.5h1600M0 724.5h1600M0 790.5h1600"/>
+    <path d="M88.5 0v900M154.5 0v900M220.5 0v900M286.5 0v900M352.5 0v900M418.5 0v900M484.5 0v900M550.5 0v900M616.5 0v900M682.5 0v900M748.5 0v900M814.5 0v900M880.5 0v900M946.5 0v900M1012.5 0v900M1078.5 0v900M1144.5 0v900M1210.5 0v900M1276.5 0v900M1342.5 0v900M1408.5 0v900M1474.5 0v900M1540.5 0v900"/>
+  </g>
+  <rect x="223" y="148" width="1160" height="650" rx="20" fill="#000" fill-opacity=".52" filter="url(#shadow)"/>
+  <rect x="226" y="136" width="1148" height="650" rx="18" fill="#0A141E" stroke="#314956" stroke-opacity=".8"/>
+  <path d="M244 136h1112a18 18 0 0 1 18 18v48H226v-48a18 18 0 0 1 18-18Z" fill="#0E1B26"/>
+  <path d="M226 202h1148" stroke="#29414D"/>
+  <circle cx="257" cy="169" r="5" fill="#FF7187"/>
+  <circle cx="278" cy="169" r="5" fill="#FFC460"/>
+  <circle cx="299" cy="169" r="5" fill="#43D9A6"/>
+  <rect x="320" y="154" width="179" height="29" rx="8" fill="#111F2A" stroke="#283D49"/>
+  <path d="m337 161 11 0-5.8 7.6h8.4l-12.1 12.1 2.2-9h-7.7l4-10.7Z" fill="url(#logo)"/>
+  <text x="359" y="173" fill="#DCEAF0" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="700" letter-spacing=".5">StreamView</text>
+  <text x="1212" y="174" fill="#8599A7" font-family="Inter,Segoe UI,sans-serif" font-size="11">LOCAL CLUSTER</text>
+  <circle cx="1330" cy="169" r="4" fill="#32E6B8"/>
+  <path d="M226 202h192v584H226z" fill="#0B1721"/>
+  <path d="M418 202v584" stroke="#263B47"/>
+  <text x="252" y="238" fill="#718998" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">WORKSPACE</text>
+  <rect x="242" y="256" width="160" height="38" rx="9" fill="#112B32" stroke="#1B514F"/>
+  <rect x="254" y="269" width="12" height="12" rx="3" fill="#24D9B3"/>
+  <text x="277" y="279" fill="#DDF8F1" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="600">Overview</text>
+  <g fill="#8195A2" font-family="Inter,Segoe UI,sans-serif" font-size="12">
+    <text x="277" y="329">Streams</text>
+    <text x="277" y="374">Materialized views</text>
+    <text x="277" y="419">Consumers</text>
+    <text x="277" y="464">Query explorer</text>
+    <text x="277" y="509">Observability</text>
+  </g>
+  <g stroke="#8298A5" stroke-width="1.5" opacity=".8">
+    <path d="M255 317h12v12h-12zM255 362h12v12h-12zM255 407h12v12h-12zM255 452h12v12h-12zM255 497h12v12h-12z"/>
+  </g>
+  <path d="M250 692h144" stroke="#263B47"/>
+  <circle cx="263" cy="724" r="13" fill="#172C37"/>
+  <text x="258" y="728" fill="#9BEBD8" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="700">SV</text>
+  <text x="286" y="721" fill="#C5D4DB" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600">Development</text>
+  <text x="286" y="738" fill="#718692" font-family="Inter,Segoe UI,sans-serif" font-size="9">Single-node cluster</text>
+  <text x="454" y="244" fill="#F0F6F8" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700">Streaming overview</text>
+  <text x="454" y="267" fill="#8095A2" font-family="Inter,Segoe UI,sans-serif" font-size="11">Monitor ingestion, materialized views, and query performance.</text>
+  <rect x="1220" y="226" width="125" height="31" rx="15.5" fill="#10312F" stroke="#1A665B"/>
+  <circle cx="1238" cy="241.5" r="4" fill="#37E3B7"/>
+  <text x="1250" y="245" fill="#9AF3D7" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="700" letter-spacing=".4">SYSTEM HEALTHY</text>
+  <g>
+    <rect x="454" y="292" width="274" height="99" rx="12" fill="url(#panel)" stroke="#273B47"/>
+    <rect x="744" y="292" width="274" height="99" rx="12" fill="url(#panel)" stroke="#273B47"/>
+    <rect x="1034" y="292" width="310" height="99" rx="12" fill="url(#panel)" stroke="#273B47"/>
+    <text x="474" y="319" fill="#91A5B0" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="600" letter-spacing=".5">INGESTION RATE</text>
+    <text x="474" y="358" fill="#F1F7F9" font-family="Inter,Segoe UI,sans-serif" font-size="27" font-weight="700">18.4k</text>
+    <text x="548" y="358" fill="#8BA1AE" font-family="Inter,Segoe UI,sans-serif" font-size="11">events / sec</text>
+    <path d="m652 358 8-8 8 4 11-14 9 5 17-17" stroke="#33DAB5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="764" y="319" fill="#91A5B0" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="600" letter-spacing=".5">ACTIVE VIEWS</text>
+    <text x="764" y="358" fill="#F1F7F9" font-family="Inter,Segoe UI,sans-serif" font-size="27" font-weight="700">128</text>
+    <rect x="824" y="340" width="47" height="22" rx="11" fill="#102E2E"/>
+    <text x="835" y="355" fill="#55DEBA" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="600">+12.8%</text>
+    <path d="m944 359 9-9 7 3 8-12 9 5 14-13" stroke="#55C7F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1054" y="319" fill="#91A5B0" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="600" letter-spacing=".5">P95 QUERY LATENCY</text>
+    <text x="1054" y="358" fill="#F1F7F9" font-family="Inter,Segoe UI,sans-serif" font-size="27" font-weight="700">24</text>
+    <text x="1088" y="358" fill="#8BA1AE" font-family="Inter,Segoe UI,sans-serif" font-size="11">ms</text>
+    <path d="m1248 356 8-7 8 6 9-15 9 5 12-10 14 2" stroke="#9D88FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="454" y="409" width="570" height="290" rx="13" fill="url(#panel)" stroke="#273B47"/>
+  <text x="476" y="439" fill="#E5EEF2" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="600">Event throughput</text>
+  <rect x="918" y="425" width="82" height="24" rx="6" fill="#142733" stroke="#2B424D"/>
+  <text x="933" y="441" fill="#A2B5BF" font-family="Inter,Segoe UI,sans-serif" font-size="9">Last 60 min</text>
+  <g stroke="#29404B" stroke-dasharray="3 5">
+    <path d="M486 485h511M486 528h511M486 571h511M486 614h511M486 657h511"/>
+    <path d="M486 464v193M613 464v193M740 464v193M867 464v193M994 464v193"/>
+  </g>
+  <path d="M486 615 520 594 551 604 582 572 615 584 646 544 678 557 710 521 742 539 773 501 804 518 836 490 868 506 899 477 931 491 963 465 994 472v185H486V615Z" fill="url(#area)"/>
+  <path d="m486 615 34-21 31 10 31-32 33 12 31-40 32 13 32-36 32 18 31-38 31 17 32-28 32 16 31-29 32 14 32-26 31 7" stroke="url(#line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="994" cy="472" r="5" fill="#41E5C0" stroke="#0F2730" stroke-width="3"/>
+  <g fill="#708592" font-family="Inter,Segoe UI,sans-serif" font-size="9">
+    <text x="482" y="679">09:00</text><text x="610" y="679">09:15</text><text x="737" y="679">09:30</text><text x="864" y="679">09:45</text><text x="972" y="679">10:00</text>
+  </g>
+  <rect x="1040" y="409" width="304" height="290" rx="13" fill="url(#panel)" stroke="#273B47"/>
+  <text x="1062" y="439" fill="#E5EEF2" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="600">Stream sources</text>
+  <text x="1062" y="469" fill="#7E939F" font-family="Inter,Segoe UI,sans-serif" font-size="9" font-weight="600" letter-spacing=".8">SOURCE</text>
+  <text x="1280" y="469" fill="#7E939F" font-family="Inter,Segoe UI,sans-serif" font-size="9" font-weight="600" text-anchor="end" letter-spacing=".8">STATUS</text>
+  <path d="M1060 480h264M1060 528h264M1060 576h264M1060 624h264M1060 672h264" stroke="#263B47"/>
+  <g fill="#B9C9D0" font-family="Inter,Segoe UI,sans-serif" font-size="10">
+    <text x="1088" y="509">orders-api</text><text x="1088" y="557">telemetry</text><text x="1088" y="605">product-events</text><text x="1088" y="653">billing-stream</text>
+  </g>
+  <g fill="#38E0B6">
+    <circle cx="1071" cy="505" r="4"/><circle cx="1071" cy="553" r="4"/><circle cx="1071" cy="601" r="4"/><circle cx="1071" cy="649" r="4"/>
+  </g>
+  <g fill="#85DCC4" font-family="Inter,Segoe UI,sans-serif" font-size="9" text-anchor="end">
+    <text x="1310" y="509">HEALTHY</text><text x="1310" y="557">HEALTHY</text><text x="1310" y="605">HEALTHY</text><text x="1310" y="653">HEALTHY</text>
+  </g>
+  <text x="454" y="740" fill="#748B98" font-family="Inter,Segoe UI,sans-serif" font-size="9" letter-spacing=".4">REST  ·  gRPC  ·  KAFKA / REDPANDA</text>
+  <text x="1344" y="740" fill="#748B98" font-family="Inter,Segoe UI,sans-serif" font-size="9" text-anchor="end">STREAMVIEW PLATFORM PREVIEW</text>
+</svg>
