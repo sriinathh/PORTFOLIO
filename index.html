@@ -13957,6 +13957,46 @@
       border-radius: 12px;
     }
 
+    #projects .project-preview-placeholder.project-art-echohub {
+      background: radial-gradient(circle at 50% 35%, rgba(59, 130, 246, .22), transparent 48%), linear-gradient(145deg, #10243b, #071321);
+    }
+
+    #projects .project-preview-placeholder.project-art-healthpass {
+      background: radial-gradient(circle at 50% 35%, rgba(244, 63, 94, .2), transparent 48%), linear-gradient(145deg, #321923, #071321);
+    }
+
+    #projects .project-preview-placeholder.project-art-camera {
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, .22), transparent 48%), linear-gradient(145deg, #302815, #071321);
+    }
+
+    #projects .project-preview-placeholder.project-art-music {
+      background: radial-gradient(circle at 50% 35%, rgba(168, 85, 247, .24), transparent 48%), linear-gradient(145deg, #24183a, #071321);
+    }
+
+    #projects .project-preview-placeholder.project-art-agripulse {
+      background: radial-gradient(circle at 50% 35%, rgba(34, 197, 94, .22), transparent 48%), linear-gradient(145deg, #123323, #071321);
+    }
+
+    #projects .project-preview-placeholder.project-art-qlynk {
+      background: radial-gradient(circle at 50% 35%, rgba(6, 182, 212, .22), transparent 48%), linear-gradient(145deg, #10313a, #071321);
+    }
+
+    #projects .project-preview-placeholder.project-art-fitverse {
+      background: radial-gradient(circle at 50% 35%, rgba(249, 115, 22, .22), transparent 48%), linear-gradient(145deg, #392317, #071321);
+    }
+
+    #projects .project-preview-placeholder.project-art-pricepilot {
+      background: radial-gradient(circle at 50% 35%, rgba(14, 165, 233, .22), transparent 48%), linear-gradient(145deg, #102b3c, #071321);
+    }
+
+    #projects .project-preview-placeholder.project-art-skillbridge {
+      background: radial-gradient(circle at 50% 35%, rgba(99, 102, 241, .22), transparent 48%), linear-gradient(145deg, #1d2142, #071321);
+    }
+
+    #projects .project-preview-placeholder.project-art-dineflow {
+      background: radial-gradient(circle at 50% 35%, rgba(249, 115, 22, .2), transparent 48%), linear-gradient(145deg, #382219, #071321);
+    }
+
     #projects .project-card-content {
       position: relative;
       display: flex;
@@ -15689,6 +15729,7 @@
       }
   </style>
   <link rel="stylesheet" href="./milestones.css">
+  <link rel="stylesheet" href="./services-work-availability.css">
 
 </head>
 
@@ -15822,6 +15863,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#services-availability">Services</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
@@ -15872,6 +15914,7 @@
     <a href="#projects" onclick="closeMobile()">Projects</a>
     <a href="#skills" onclick="closeMobile()">Skills</a>
     <a href="#achievements" onclick="closeMobile()">Achievements</a>
+    <a href="#services-availability" onclick="closeMobile()">Services &amp; Work</a>
     <a href="#contact" onclick="closeMobile()">Contact</a>
     <a href="Resume.pdf" download rel="noopener" onclick="closeMobile()">⬇ Download Resume</a>
   </div>
@@ -17074,6 +17117,211 @@
     </section>
   </div>
 
+  <section id="services-availability" class="services-availability-section reveal" aria-labelledby="sw-title">
+    <div class="sw-shell">
+      <header class="sw-header">
+        <p class="sw-eyebrow"><span aria-hidden="true">✦</span> Services &amp; Work Availability</p>
+        <h2 id="sw-title">Services <span>&amp; Work Availability</span></h2>
+        <p>Let's build something amazing together. I offer end-to-end development services, collaborate on innovative ideas, and am open to freelance, remote, and contract opportunities.</p>
+      </header>
+
+      <div class="sw-top-grid">
+        <section class="sw-panel sw-services-panel" aria-labelledby="sw-services-heading">
+          <div class="sw-panel-heading">
+            <div>
+              <p class="sw-panel-kicker">What I can help with</p>
+              <h3 id="sw-services-heading">Services I Offer</h3>
+            </div>
+            <span class="sw-panel-mark" aria-hidden="true">01</span>
+          </div>
+          <div class="sw-services-grid" id="swServicesGrid"></div>
+        </section>
+
+        <aside class="sw-side-stack" aria-label="Work availability">
+          <section class="sw-panel sw-availability-card" aria-labelledby="sw-availability-heading">
+            <div class="sw-panel-heading">
+              <div>
+                <p class="sw-panel-kicker">Let's work together</p>
+                <h3 id="sw-availability-heading">Work Availability</h3>
+              </div>
+              <span class="sw-status-indicator" id="swStatusIndicator" aria-hidden="true"></span>
+            </div>
+            <div class="sw-status-line">
+              <span>Current status</span>
+              <strong id="swCurrentStatus">Not configured</strong>
+            </div>
+            <div class="sw-preference-group">
+              <h4>Work mode</h4>
+              <div class="sw-chip-list" id="swWorkModes"></div>
+            </div>
+            <div class="sw-preference-group">
+              <h4>Engagement type</h4>
+              <div class="sw-chip-list" id="swEngagementTypes"></div>
+            </div>
+          </section>
+
+          <section class="sw-panel sw-urgent-card" aria-labelledby="sw-urgent-heading">
+            <div class="sw-urgent-icon" aria-hidden="true">⚡</div>
+            <p class="sw-panel-kicker">Project requests</p>
+            <h3 id="sw-urgent-heading">Urgent Projects</h3>
+            <p class="sw-urgent-status" id="swUrgentStatus"></p>
+            <ul class="sw-urgent-list">
+              <li>Short-term project availability is confirmed per inquiry.</li>
+              <li>Turnaround and scope are agreed before work begins.</li>
+            </ul>
+            <p class="sw-response-time">Estimated response: <strong id="swResponseTime"></strong></p>
+            <a class="sw-button sw-button-primary" href="#project-inquiry">Contact Me <span aria-hidden="true">↗</span></a>
+          </section>
+        </aside>
+      </div>
+
+      <div class="sw-bottom-grid">
+        <section class="sw-panel sw-booking-card" aria-labelledby="sw-booking-heading">
+          <div class="sw-panel-heading">
+            <div>
+              <p class="sw-panel-kicker">Choose a preferred time</p>
+              <h3 id="sw-booking-heading">Book a Meeting</h3>
+            </div>
+            <span class="sw-panel-mark" aria-hidden="true">02</span>
+          </div>
+          <p class="sw-integration-note" id="swBookingNotice">Meeting requests are not connected to a booking service yet. Select a preferred date and time; nothing is booked or sent until a scheduling API is integrated.</p>
+          <form id="swMeetingForm" novalidate>
+            <div class="sw-booking-layout">
+              <div class="sw-calendar-wrap">
+                <div class="sw-calendar-toolbar">
+                  <button type="button" class="sw-calendar-nav" id="swPrevMonth" aria-label="Previous month">‹</button>
+                  <h4 id="swCalendarMonth" aria-live="polite"></h4>
+                  <button type="button" class="sw-calendar-nav" id="swNextMonth" aria-label="Next month">›</button>
+                </div>
+                <div class="sw-calendar-grid sw-calendar-weekdays" aria-hidden="true">
+                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div class="sw-calendar-grid" id="swCalendarDays" role="group" aria-label="Choose a preferred meeting date"></div>
+                <p class="sw-selected-date">Preferred date: <strong id="swSelectedDate">Select a date</strong></p>
+              </div>
+              <div class="sw-meeting-fields">
+                <p class="sw-no-slots"><span aria-hidden="true">◷</span> Available time slots cannot be shown until a scheduling service is connected. Choose a preferred time for a request instead.</p>
+                <label class="sw-field">
+                  <span>Preferred time</span>
+                  <input type="time" id="swMeetingTime" required>
+                </label>
+                <label class="sw-field">
+                  <span>Your name</span>
+                  <input type="text" id="swMeetingName" name="name" autocomplete="name" required minlength="2" maxlength="100">
+                </label>
+                <label class="sw-field">
+                  <span>Email</span>
+                  <input type="email" id="swMeetingEmail" name="email" autocomplete="email" required maxlength="254">
+                </label>
+                <label class="sw-field">
+                  <span>Meeting purpose</span>
+                  <textarea id="swMeetingPurpose" name="purpose" rows="2" required minlength="5" maxlength="1000"></textarea>
+                </label>
+                <label class="sw-field">
+                  <span>Meeting type</span>
+                  <select id="swMeetingType" required>
+                    <option value="" selected disabled>Select a type</option>
+                    <option value="Google Meet">Google Meet</option>
+                    <option value="Online">Online</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="sw-form-actions">
+              <button type="submit" class="sw-button sw-button-primary">Request Meeting <span aria-hidden="true">→</span></button>
+              <p class="sw-form-status" id="swMeetingStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="sw-panel sw-collab-card" aria-labelledby="sw-collab-heading">
+          <div class="sw-panel-heading">
+            <div>
+              <p class="sw-panel-kicker">Build something meaningful</p>
+              <h3 id="sw-collab-heading">Collaborate With Me</h3>
+            </div>
+            <span class="sw-panel-mark" aria-hidden="true">03</span>
+          </div>
+          <ul class="sw-collab-topics">
+            <li>Open Source Projects</li>
+            <li>Hackathons &amp; Competitions</li>
+            <li>Startup Ideas</li>
+            <li>AI/ML Projects</li>
+            <li>Knowledge Sharing</li>
+            <li>Team Development</li>
+          </ul>
+          <button type="button" class="sw-button sw-button-secondary" id="swToggleCollab" aria-expanded="false" aria-controls="swCollabFormWrap">Send Collaboration Request <span aria-hidden="true">↗</span></button>
+          <div class="sw-expandable-form" id="swCollabFormWrap" hidden>
+            <form id="swCollabForm" novalidate>
+              <label class="sw-field"><span>Name</span><input type="text" name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+              <label class="sw-field"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+              <label class="sw-field"><span>Skills</span><input type="text" name="skills" required maxlength="300" placeholder="e.g. React, Python, product design"></label>
+              <label class="sw-field"><span>GitHub profile URL (optional)</span><input type="url" name="github" inputmode="url" placeholder="https://github.com/username"></label>
+              <label class="sw-field"><span>Project category</span>
+                <select name="category" required>
+                  <option value="" selected disabled>Select a category</option>
+                  <option>Open Source</option><option>Hackathon</option><option>Startup</option><option>AI/ML</option><option>Knowledge Sharing</option><option>Team Development</option><option>Other</option>
+                </select>
+              </label>
+              <label class="sw-field"><span>Project idea</span><input type="text" name="idea" required minlength="3" maxlength="160"></label>
+              <label class="sw-field"><span>Message</span><textarea name="message" rows="3" required minlength="10" maxlength="2000"></textarea></label>
+              <button type="submit" class="sw-button sw-button-primary">Send Request</button>
+              <p class="sw-form-status" id="swCollabStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <details class="sw-panel sw-inquiry-card" id="project-inquiry">
+        <summary class="sw-inquiry-summary">
+          <span>
+            <span class="sw-panel-kicker">Have a project in mind?</span>
+            <strong>Freelance Project Inquiry</strong>
+            <span class="sw-summary-copy">Share a few details to start a conversation.</span>
+          </span>
+          <span class="sw-summary-toggle" aria-hidden="true">+</span>
+        </summary>
+        <form id="swInquiryForm" class="sw-inquiry-form" novalidate>
+          <div class="sw-form-grid">
+            <label class="sw-field"><span>Client name</span><input type="text" name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+            <label class="sw-field"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+            <label class="sw-field"><span>Company name (optional)</span><input type="text" name="company" autocomplete="organization" maxlength="150"></label>
+            <label class="sw-field"><span>Project title</span><input type="text" name="title" required minlength="3" maxlength="140" id="swInquiryTitle"></label>
+            <label class="sw-field"><span>Project category</span>
+              <select name="category" id="swInquiryCategory" required>
+                <option value="" selected disabled>Select a category</option>
+                <option>Full Stack Development</option><option>Frontend Development</option><option>Backend &amp; APIs</option><option>AI Integration</option><option>Mobile App Development</option><option>Database Design</option><option>DevOps &amp; Cloud</option><option>Other</option>
+              </select>
+            </label>
+            <label class="sw-field"><span>Expected budget</span><input type="text" name="budget" required maxlength="100" placeholder="e.g. INR 50,000 or open to discussion"></label>
+            <label class="sw-field"><span>Expected deadline</span><input type="date" name="deadline" id="swInquiryDeadline" required></label>
+            <label class="sw-field"><span>Preferred contact method</span>
+              <select name="preferredContact" id="swPreferredContact" required>
+                <option value="" selected disabled>Select a method</option>
+                <option>Email</option><option>Phone</option><option>Video call</option>
+              </select>
+            </label>
+            <label class="sw-field sw-phone-field" id="swPhoneField" hidden><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+            <label class="sw-field sw-field-full"><span>Project description</span><textarea name="description" rows="5" required minlength="20" maxlength="4000"></textarea></label>
+          </div>
+          <div class="sw-form-actions">
+            <button type="submit" class="sw-button sw-button-primary">Submit Project Inquiry <span aria-hidden="true">→</span></button>
+            <p class="sw-form-status" id="swInquiryStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <dialog class="sw-service-dialog" id="swServiceDialog" aria-labelledby="swDialogTitle">
+    <div class="sw-dialog-topline"><span>Service details</span><button type="button" id="swDialogClose" aria-label="Close service details">×</button></div>
+    <div class="sw-dialog-icon" id="swDialogIcon" aria-hidden="true"></div>
+    <h3 id="swDialogTitle"></h3>
+    <p id="swDialogDescription"></p>
+    <div class="sw-chip-list" id="swDialogTech"></div>
+    <a class="sw-button sw-button-primary" id="swDialogContact" href="#project-inquiry">Start a project inquiry <span aria-hidden="true">↗</span></a>
+  </dialog>
+
   <div class="section-divider"></div>
 
   <!-- CONTACT -->
@@ -17421,7 +17669,7 @@
     /* Scroll events */
     let ticking = false;
     const nav = document.getElementById('main-nav');
-    const sections = document.querySelectorAll('#home, #about, #experience, #flagship-project, #projects, #skills, #achievements, #contact');
+    const sections = document.querySelectorAll('#home, #about, #experience, #flagship-project, #projects, #skills, #achievements, #services-availability, #contact');
     const links = document.querySelectorAll('.nav-links a');
 
     function onScroll() {
@@ -17430,7 +17678,10 @@
           updateProgress();
           nav.classList.toggle('scrolled', window.scrollY > 60);
           let cur = '';
-          sections.forEach(s => { if (window.scrollY >= s.offsetTop - 240) cur = s.id; });
+          sections.forEach(s => {
+            const sectionTop = s.getBoundingClientRect().top + window.scrollY;
+            if (window.scrollY >= sectionTop - 240) cur = s.id;
+          });
           links.forEach(l => {
             const active = l.getAttribute('href') === '#' + cur;
             l.classList.toggle('active', active);
@@ -20309,7 +20560,17 @@
       const playIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z"></path><circle cx="12" cy="12" r="10"></circle></svg>';
       const previewIcons = {
         database: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path></svg>',
-        recycle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 19-2-3.5 2-3.5"></path><path d="M5 15.5h8a3.5 3.5 0 0 0 3-1.7"></path><path d="m17 5 2 3.5-2 3.5"></path><path d="M19 8.5h-8a3.5 3.5 0 0 0-3 1.7"></path><path d="m12 2 2 3.5"></path><path d="M14 5.5H9.5A3.5 3.5 0 0 0 6.5 7"></path></svg>'
+        recycle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 19-2-3.5 2-3.5"></path><path d="M5 15.5h8a3.5 3.5 0 0 0 3-1.7"></path><path d="m17 5 2 3.5-2 3.5"></path><path d="M19 8.5h-8a3.5 3.5 0 0 0-3 1.7"></path><path d="m12 2 2 3.5"></path><path d="M14 5.5H9.5A3.5 3.5 0 0 0 6.5 7"></path></svg>',
+        workspace: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3M7 4V2m10 2V2"></path></svg>',
+        health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"></path><path d="M8 12h2l1-2 2 4 1-2h2"></path></svg>',
+        camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10H2V9a2 2 0 0 1 2-2Z"></path><circle cx="12" cy="13" r="4"></circle></svg>',
+        music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>',
+        agriculture: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9m0 4c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-3c0-5 3-8 8-8 0 5-3 8-8 8Z"></path><path d="M4 21h16"></path></svg>',
+        queue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"></path><circle cx="18" cy="15" r="3"></circle><path d="M18 13v2l1 1"></path></svg>',
+        fitness: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v6m12-6v6M3 10v4m18-4v4M6 12h12"></path><path d="M9 7v10m6-10v10"></path></svg>',
+        shopping: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11.2A2 2 0 0 0 9.2 17H18a2 2 0 0 0 2-1.6L21 9H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle><path d="m10 11 2 2 4-4"></path></svg>',
+        freelance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"></path></svg>',
+        restaurant: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c3 2 4 5 4 8h-4"></path></svg>'
       };
       const projectItems = [
         {
@@ -20508,6 +20769,216 @@
           actionText: 'View Project',
           actionLabel: 'View Hospital Management System project',
           repository: 'https://github.com/sriinathh/Hospital-Management-System'
+        },
+        {
+          name: 'EchoHub',
+          kicker: 'Productivity Tools · Full Stack',
+          categories: ['web', 'devops'],
+          description: 'A collaborative workspace for teams to organize projects, tasks, conversations and meetings, with shared workspaces and live messaging.',
+          tech: ['React', 'Vite', 'Express', 'MongoDB', 'Socket.IO'],
+          details: [
+            'Account registration, login, workspace membership and invitations.',
+            'Workspace project and task management with assignment, status and progress views.',
+            'Persistent channels and direct messages use authenticated Socket.IO rooms; meetings support optional Google Meet setup.'
+          ],
+          preview: {
+            className: 'project-art-echohub',
+            title: 'EchoHub',
+            caption: 'Project artwork · screenshot unavailable',
+            label: 'EchoHub collaborative workspace preview artwork.',
+            icon: 'workspace'
+          },
+          repository: 'https://github.com/sriinathh/EchoHub'
+        },
+        {
+          name: 'HealthPass App',
+          kicker: 'Healthcare Technology · Mobile',
+          categories: ['web', 'mobile'],
+          description: 'A mobile health-services platform for managing family health records, care appointments, membership benefits and billing in one place.',
+          tech: ['React Native', 'Expo', 'Node.js', 'Express', 'Prisma', 'MongoDB'],
+          details: [
+            'Mobile screens cover health records, doctor discovery, hospital maps, appointments and family profiles.',
+            'Backend modules include authentication, dashboards, benefits, plans, bills, insurance, notifications, chat and wallet.',
+            'The repository includes both an Express/MongoDB API and a separate TypeScript Express/Prisma backend.'
+          ],
+          image: 'https://raw.githubusercontent.com/sriinathh/HealthPass-App/ddcc2242e079d7a0b4c6e974cc2b5faaa27431c8/mobile-app/assets/doctor.png',
+          imageAlt: 'Doctor illustration from the HealthPass mobile app assets',
+          preview: {
+            className: 'project-art-healthpass',
+            title: 'HealthPass',
+            caption: 'Healthcare app preview artwork',
+            label: 'HealthPass healthcare app preview artwork.',
+            icon: 'health'
+          },
+          repository: 'https://github.com/sriinathh/HealthPass-App'
+        },
+        {
+          name: 'CameraRental',
+          kicker: 'Web Development · Photography',
+          categories: ['web'],
+          description: 'A photography and camera-rental website featuring Canon EOS 70D equipment details, rental inclusions, pricing, services, portfolio and customer inquiries.',
+          tech: ['React', 'TypeScript', 'Vite', 'Supabase', 'Tailwind CSS'],
+          details: [
+            'Presents camera specifications, rental availability and included equipment.',
+            'Includes services, pricing, photography portfolio and customer review sections.',
+            'Contact and rental inquiries link to the site contact form and WhatsApp; a Supabase client is configured.'
+          ],
+          image: 'https://raw.githubusercontent.com/sriinathh/CameraRental/c662ee85e24a2c83e8cd6684ea36485d447dd3ce/public/camera-70d.webp',
+          imageAlt: 'Canon EOS 70D camera image from the CameraRental project',
+          preview: {
+            className: 'project-art-camera',
+            title: 'CameraRental',
+            caption: 'Camera rental project preview artwork',
+            label: 'CameraRental camera project preview artwork.',
+            icon: 'camera'
+          },
+          repository: 'https://github.com/sriinathh/CameraRental'
+        },
+        {
+          name: 'MusicApp',
+          kicker: 'Web Development · Music Discovery',
+          categories: ['web'],
+          description: 'A music discovery and listening interface for browsing artists, albums and songs, building playlists, and exploring favorites, radio and events.',
+          tech: ['Next.js', 'React', 'TypeScript', 'Bootstrap', 'Audio Player'],
+          details: [
+            'Provides dedicated music pages for artists, albums, songs, genres, playlists and radio stations.',
+            'Includes favorites, listening history, events, profiles and music analytics views.',
+            'The repository includes a custom audio-player component and local sample audio; no external streaming integration is claimed.'
+          ],
+          image: 'https://raw.githubusercontent.com/sriinathh/MusicApp/0d94005d8a592f1c57894fa06e7db0a839a9d943/public/images/banner/home.jpg',
+          imageAlt: 'MusicApp home banner from the project repository',
+          preview: {
+            className: 'project-art-music',
+            title: 'MusicApp',
+            caption: 'Music discovery project preview artwork',
+            label: 'MusicApp music discovery preview artwork.',
+            icon: 'music'
+          },
+          repository: 'https://github.com/sriinathh/MusicApp'
+        },
+        {
+          name: 'AgriPulse',
+          kicker: 'Agriculture Technology · AI/ML',
+          categories: ['web', 'ai-ml'],
+          description: 'A precision-irrigation platform that combines field telemetry, weather data and crop insights to help farmers monitor fields and plan water use.',
+          tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'TimescaleDB', 'scikit-learn'],
+          details: [
+            'Farmer dashboard and field monitoring surface soil-sensor readings, weather and irrigation schedules.',
+            'FAO-56 evapotranspiration calculations inform crop water and pump-duration recommendations.',
+            'Includes machine-learning prediction models, PostgreSQL records and TimescaleDB telemetry support.'
+          ],
+          image: 'https://raw.githubusercontent.com/sriinathh/AgriPulse/a37c8cc58b1f4cedd2d335704b3c88c16280e1bd/frontend/public/crop-field.png',
+          imageAlt: 'Crop field image from the AgriPulse frontend assets',
+          preview: {
+            className: 'project-art-agripulse',
+            title: 'AgriPulse',
+            caption: 'Precision agriculture project preview artwork',
+            label: 'AgriPulse precision agriculture preview artwork.',
+            icon: 'agriculture'
+          },
+          repository: 'https://github.com/sriinathh/AgriPulse'
+        },
+        {
+          name: 'QLynk',
+          kicker: 'Mobile Application · Queue Management',
+          categories: ['mobile'],
+          description: 'A mobile queue and appointment app for finding service offices, booking visits, joining queues and following wait progress.',
+          tech: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
+          details: [
+            'Customer flows include browsing offices and branches, booking appointments and managing queue visits.',
+            'Queue screens show ticket and visit status, while office screens support branch-side workflows.',
+            'Includes onboarding, sign-in and registration screens with a Supabase client integration.'
+          ],
+          image: 'https://raw.githubusercontent.com/sriinathh/QLynk/a3f28c2094560a5a530b8d9c0c739f9431c72bd4/assets/images/icon.png',
+          imageAlt: 'QLynk mobile application icon from the project repository',
+          preview: {
+            className: 'project-art-qlynk',
+            title: 'QLynk',
+            caption: 'Queue management app preview artwork',
+            label: 'QLynk queue management app preview artwork.',
+            icon: 'queue'
+          },
+          repository: 'https://github.com/sriinathh/QLynk'
+        },
+        {
+          name: 'FitVerse Fitness',
+          kicker: 'Mobile Application · Fitness & Wellness',
+          categories: ['mobile'],
+          description: 'A fitness companion for planning workouts, following exercise sessions, exploring a movement library, tracking progress and reviewing nutrition.',
+          tech: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
+          details: [
+            'Workout plans, guided workout sessions and an exercise library support training workflows.',
+            'Dedicated tabs cover workouts, nutrition, progress and user profile.',
+            'The Expo app includes a Supabase client integration.'
+          ],
+          preview: {
+            className: 'project-art-fitverse',
+            title: 'FitVerse',
+            caption: 'Fitness app artwork · screenshot unavailable',
+            label: 'FitVerse fitness app preview artwork.',
+            icon: 'fitness'
+          },
+          repository: 'https://github.com/sriinathh/FitVerse-Fitness'
+        },
+        {
+          name: 'PricePilot — Smart Shopping Intelligence',
+          kicker: 'E-commerce · Shopping Intelligence',
+          categories: ['web', 'devops'],
+          description: 'A shopping research platform for identifying products, comparing offers, saving watchlists, reviewing price history and setting target-price alerts.',
+          tech: ['React', 'Vite', 'Chrome Extension', 'Node.js', 'Express', 'SQLite'],
+          details: [
+            'A React/Vite dashboard works alongside a Chrome/Edge browser extension.',
+            'The Express backend and SQLite database support product resolution, watchlists and price observations.',
+            'Users can view historical prices and create alerts for a target price.'
+          ],
+          preview: {
+            className: 'project-art-pricepilot',
+            title: 'PricePilot',
+            caption: 'Shopping intelligence artwork · screenshot unavailable',
+            label: 'PricePilot shopping intelligence preview artwork.',
+            icon: 'shopping'
+          },
+          repository: 'https://github.com/sriinathh/PricePilot---Smart-Shopping-Intelligence'
+        },
+        {
+          name: 'SkillBridge Freelance',
+          kicker: 'Full Stack Development · Marketplace',
+          categories: ['web'],
+          description: 'A freelance marketplace experience connecting clients and freelancers through service listings, job posts and professional profiles.',
+          tech: ['React', 'TypeScript', 'Vite', 'Supabase', 'Tailwind CSS'],
+          details: [
+            'Browse freelancer profiles, job listings and gig/service pages.',
+            'Includes dashboards, profile pages, sign-in and sign-up flows, and a messaging interface.',
+            'Supabase is integrated; payment processing is not described as an implemented feature.'
+          ],
+          preview: {
+            className: 'project-art-skillbridge',
+            title: 'SkillBridge',
+            caption: 'Freelance marketplace artwork · screenshot unavailable',
+            label: 'SkillBridge freelance marketplace preview artwork.',
+            icon: 'freelance'
+          },
+          repository: 'https://github.com/sriinathh/SkillBridge-Freelance'
+        },
+        {
+          name: 'DineFlow — Restaurant Billing',
+          kicker: 'Restaurant Management · Web App',
+          categories: ['web'],
+          description: 'A restaurant operations dashboard that brings point of sale, billing, tables, menu, staff, inventory and kitchen order workflows together.',
+          tech: ['React', 'TypeScript', 'Vite', 'Recharts'],
+          details: [
+            'Pages cover dashboard analytics, POS, billing, menu, tables and the Kitchen Display System.',
+            'Additional workflows manage customers, employees, inventory, reports and settings.',
+            'The repository provides a frontend management interface with seeded application data.'
+          ],
+          preview: {
+            className: 'project-art-dineflow',
+            title: 'DineFlow',
+            caption: 'Restaurant management artwork · screenshot unavailable',
+            label: 'DineFlow restaurant management preview artwork.',
+            icon: 'restaurant'
+          },
+          repository: 'https://github.com/sriinathh/DineFlow-RestaruntBilling'
         }
       ];
 
@@ -20524,7 +20995,10 @@
           return `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy" decoding="async" draggable="false">`;
         }
 
-        const preview = project.preview;
+        return renderPlaceholder(project.preview);
+      };
+
+      const renderPlaceholder = preview => {
         const artwork = preview.brandImage
           ? `<img src="${escapeHtml(preview.brandImage)}" alt="${escapeHtml(preview.brandImageAlt)}" loading="lazy" decoding="async" draggable="false">`
           : previewIcons[preview.icon];
@@ -20534,6 +21008,11 @@
 
       const renderProject = (project, index) => {
         const actionIcon = project.actionIcon === 'play' ? playIcon : externalIcon;
+        const actionLink = project.actionUrl
+          ? `<a class="project-view-link" href="${escapeHtml(project.actionUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.actionLabel)}">
+                ${escapeHtml(project.actionText)}${actionIcon}
+              </a>`
+          : '';
         const details = project.details.map(item => `<li>${escapeHtml(item)}</li>`).join('');
         const badges = project.tech.map(item => `<span class="project-tech-badge">${escapeHtml(item)}</span>`).join('');
 
@@ -20549,9 +21028,7 @@
               <ul>${details}</ul>
             </details>
             <div class="project-card-actions">
-              <a class="project-view-link" href="${escapeHtml(project.actionUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.actionLabel)}">
-                ${escapeHtml(project.actionText)}${actionIcon}
-              </a>
+              ${actionLink}
               <a class="project-github-link" href="${escapeHtml(project.repository)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(project.name)} source on GitHub">
                 ${githubIcon}
               </a>
@@ -20561,6 +21038,13 @@
       };
 
       stage.innerHTML = projectItems.map(renderProject).join('');
+      stage.addEventListener('error', event => {
+        const image = event.target;
+        if (!(image instanceof HTMLImageElement) || !image.matches('.project-card-preview > img')) return;
+        const card = image.closest('.project-card');
+        const project = projectItems.find(item => item.name === card?.dataset.projectName);
+        if (project?.preview) image.parentElement.innerHTML = renderPlaceholder(project.preview);
+      }, true);
       const cards = Array.from(stage.querySelectorAll('.project-card'));
       const dots = [];
       let filteredCards = cards;
@@ -20729,6 +21213,8 @@
   </script>
   <script src="./milestones-data.js"></script>
   <script src="./milestones-ui.js"></script>
+  <script src="./work-availability-config.js"></script>
+  <script src="./services-work-availability.js"></script>
 </body>
 
 </html>
