@@ -49,6 +49,45 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'OK', timestamp: new Date().toISOString() });
 });
 
+const RESUME_CATALOG = [
+  { id: 'full-stack', title: 'Full Stack Dev', filename: 'FULLSTACKDEV-SRINATH.pdf' },
+  { id: 'backend', title: 'Backend Dev', filename: 'BACKENDDEV-SRINATH.pdf' },
+  { id: 'cyber-security', title: 'Cyber Security', filename: 'CYBER-SRINATH.pdf' },
+  { id: 'cloud-devops', title: 'Cloud and DevOps', filename: 'CLOUDNDEVOPS-SRINATH.pdf' },
+  { id: 'java', title: 'Java Dev', filename: 'JAVA-SRINATH.pdf' },
+  { id: 'python-aiml', title: 'Python / AIML Dev', filename: 'PYTHON-SRINATH.pdf' },
+  { id: 'frontend', title: 'Frontend Dev', filename: 'FRONTENDDEV-SRINATH.pdf' },
+  { id: 'general', title: 'SRINATH_POTHARAJU', filename: 'SRINATH_POTHARAJU.pdf' }
+];
+
+app.get('/api/resumes', (req, res) => {
+  res.status(200).json({
+    success: true,
+    resumes: RESUME_CATALOG.map(({ id, title, filename }) => ({ id, title, filename }))
+  });
+});
+
+app.get('/api/resumes/:id', (req, res, next) => {
+  const resume = RESUME_CATALOG.find(({ id }) => id === req.params.id);
+  if (!resume) {
+    return res.status(404).json({ success: false, message: 'Resume not found.' });
+  }
+
+  const filePath = path.join(__dirname, 'Resumes', resume.filename);
+  const disposition = req.query.download === '1' ? 'attachment' : 'inline';
+  return res.sendFile(filePath, {
+    headers: {
+      'Content-Disposition': `${disposition}; filename="${resume.filename}"`
+    }
+  }, (error) => {
+    if (!error || res.headersSent) return;
+    if (error.statusCode === 404) {
+      return res.status(404).json({ success: false, message: 'Resume file not found.' });
+    }
+    return next(error);
+  });
+});
+
 // Helper: Extract visitor public IP address
 function getClientIp(req) {
   const forwarded = req.headers['x-forwarded-for'];

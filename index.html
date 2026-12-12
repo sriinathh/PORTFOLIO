@@ -15728,6 +15728,7 @@
         }
       }
   </style>
+  <link rel="stylesheet" href="./resume-selector.css">
   <link rel="stylesheet" href="./milestones.css">
   <link rel="stylesheet" href="./services-work-availability.css">
 
@@ -15871,7 +15872,8 @@
         title="Switch to Terminal Mode">
         <span class="term-icon">&gt;_</span> Term
       </button>
-      <a href="Resume.pdf" download class="nav-resume" rel="noopener">
+      <a href="#resume-picker" class="nav-resume" data-resume-picker aria-haspopup="dialog"
+        aria-controls="resumePickerDialog">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
           <polyline points="7 10 12 15 17 10" />
@@ -15916,8 +15918,31 @@
     <a href="#achievements" onclick="closeMobile()">Achievements</a>
     <a href="#services-availability" onclick="closeMobile()">Services &amp; Work</a>
     <a href="#contact" onclick="closeMobile()">Contact</a>
-    <a href="Resume.pdf" download rel="noopener" onclick="closeMobile()">⬇ Download Resume</a>
+    <a href="#resume-picker" data-resume-picker aria-haspopup="dialog" aria-controls="resumePickerDialog"
+      onclick="closeMobile()">⬇ Choose a Resume</a>
   </div>
+
+  <dialog class="resume-dialog" id="resumePickerDialog" aria-labelledby="resumeDialogTitle">
+    <div class="resume-dialog-panel">
+      <div class="resume-dialog-header">
+        <div>
+          <span class="resume-dialog-eyebrow">RESUME LIBRARY</span>
+          <h2 id="resumeDialogTitle">Choose your resume</h2>
+          <p>Pick the profile that best matches the opportunity.</p>
+        </div>
+        <button class="resume-dialog-close" type="button" aria-label="Close resume picker"
+          data-resume-dialog-close>&times;</button>
+      </div>
+      <div class="resume-dialog-status" id="resumeDialogStatus" role="status" aria-live="polite">
+        Loading available resumes...
+      </div>
+      <div class="resume-options" id="resumeOptions"></div>
+      <div class="resume-dialog-footer">
+        <span>PDF format</span>
+        <span>Opens in a new tab or downloads to your device</span>
+      </div>
+    </div>
+  </dialog>
 
   <!-- HERO -->
   <section class="hero" id="home">
@@ -16054,7 +16079,8 @@
         </a>
 
         <!-- View Resume -->
-        <a href="Resume.pdf" download class="hero-matrix-btn btn-glass-dark" rel="noopener">
+        <a href="#resume-picker" class="hero-matrix-btn btn-glass-dark" data-resume-picker
+          aria-haspopup="dialog" aria-controls="resumePickerDialog">
           <div class="matrix-btn-left">
             <svg class="matrix-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
               stroke-width="2.2">
@@ -17521,7 +17547,7 @@
       experience: '<span class="terminal-heading">EXPERIENCE / ENGINEERING PROFILE</span><ul class="terminal-list"><li>Full-stack web development with React, Next.js, Node.js, and Express</li><li>Native Android development with Kotlin, MVVM, and Firebase</li><li>API design, database architecture, deployment, and production support</li></ul>',
       status: '<span class="terminal-heading">SYSTEM STATUS</span><span class="terminal-green">● ALL SYSTEMS NOMINAL</span><br><span class="terminal-label">location:</span> Hyderabad, Telangana<br><span class="terminal-label">availability:</span> Open to opportunities<br><span class="terminal-label">focus:</span> Full-stack web + Android applications',
       contact: '<span class="terminal-heading">CONTACT / OPEN CHANNELS</span><a class="terminal-link" href="https://github.com/sriinathh" target="_blank" rel="noopener noreferrer"><span class="terminal-link-icon">◈</span> GitHub</a> · <a class="terminal-link" href="https://www.linkedin.com/in/srinath-potharaju/" target="_blank" rel="noopener noreferrer"><span class="terminal-link-icon">in</span> LinkedIn</a> · <a class="terminal-link" href="mailto:sri.nxth@yahoo.com"><span class="terminal-link-icon">@</span> Email</a>',
-      resume: '<span class="terminal-cyan">Resume</span><br>Opening the downloadable CV...',
+      resume: '<span class="terminal-cyan">Resume</span><br>Choose a resume profile from the library...',
       github: '<span class="terminal-cyan">GitHub</span><br>Opening github.com/sriinathh...',
       linkedin: '<span class="terminal-cyan">LinkedIn</span><br>Opening Srinath\'s professional profile...',
       home: '<span class="terminal-green">You are already at ~/srinath.dev</span><br>Try <span class="terminal-cyan">about</span>, <span class="terminal-cyan">projects</span>, or <span class="terminal-cyan">exit</span>.',
@@ -17577,7 +17603,10 @@
         result.className = 'terminal-line';
         result.innerHTML = terminalCommands[resolved] || `Command not found: ${normalized}. Type <span class="terminal-cyan">help</span> for commands or <span class="terminal-green">exit</span> to close.`;
         if (terminalOutput) terminalOutput.appendChild(result);
-        if (resolved === 'resume') window.open('Resume.pdf', '_blank', 'noopener');
+        if (resolved === 'resume') {
+          const resumePicker = document.querySelector('[data-resume-picker]');
+          if (resumePicker) resumePicker.click();
+        }
         if (resolved === 'github') window.open('https://github.com/sriinathh', '_blank', 'noopener');
         if (resolved === 'linkedin') window.open('https://www.linkedin.com/in/srinath-potharaju/', '_blank', 'noopener');
       }
@@ -21215,6 +21244,7 @@
   <script src="./milestones-ui.js"></script>
   <script src="./work-availability-config.js"></script>
   <script src="./services-work-availability.js"></script>
+  <script src="./resume-selector.js"></script>
 </body>
 
 </html>
