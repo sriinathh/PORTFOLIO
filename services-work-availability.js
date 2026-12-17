@@ -20,15 +20,6 @@
       category: 'Full Stack Development'
     },
     {
-      id: 'react',
-      title: 'React Development',
-      description: 'Modern, accessible interfaces designed to work beautifully across screen sizes.',
-      details: 'Create responsive, component-driven user experiences with React and TypeScript, using Tailwind CSS or project-appropriate styling systems.',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Responsive UI'],
-      icon: 'M12 12a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2Zm0 0c-5.5 0-9.5-1.6-9.5-3.5S6.5 5 12 5s9.5 1.6 9.5 3.5S17.5 12 12 12Zm0 0c-2.75 4.76-6.15 7.3-7.8 6.35s-.93-5.03 1.82-9.8S12.15 1.25 13.8 2.2s.93 5.03-1.8 9.8Z',
-      category: 'Frontend Development'
-    },
-    {
       id: 'backend',
       title: 'Backend & APIs',
       description: 'Secure, maintainable APIs and backend integrations that support real products.',
