@@ -86,6 +86,7 @@
 
 #cybersecurity-projects .cyber-module-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -484,14 +485,16 @@
 
 #cybersecurity-projects .cyber-accordion-item summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 8px;
   cursor: pointer;
   list-style: none;
   font-size: 0.76rem;
   font-weight: 700;
   color: #0f172a;
+  overflow-wrap: anywhere;
 }
 
 #cybersecurity-projects .cyber-accordion-item summary::-webkit-details-marker {
@@ -792,9 +795,25 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   #cybersecurity-projects .cyber-lab-module {
     padding: 13px;
+    border-radius: 16px;
+  }
+
+  #cybersecurity-projects .cyber-donut-wrap {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+  }
+
+  #cybersecurity-projects .cyber-donut-bars {
+    width: 100%;
+  }
+
+  #cybersecurity-projects .cyber-ana-row {
+    grid-template-columns: 102px minmax(0, 1fr) 24px;
+    gap: 6px;
   }
 
   #cybersecurity-projects .cyber-hash-row {
@@ -802,7 +821,61 @@
     gap: 6px;
   }
 
-  #cybersecurity-projects .cyber-ana-row {
-    grid-template-columns: 108px minmax(0, 1fr) 24px;
+  #cybersecurity-projects .cyber-hash-input,
+  #cybersecurity-projects .cyber-verify-input,
+  #cybersecurity-projects .cyber-chat-input,
+  #cybersecurity-projects .cyber-mitre-search,
+  #cybersecurity-projects .cyber-ctf-input,
+  #cybersecurity-projects .cyber-console-input {
+    font-size: 16px;
+  }
+
+  #cybersecurity-projects .cyber-btn-sm,
+  #cybersecurity-projects .cyber-quick-btn {
+    min-height: 34px;
+    padding: 0 11px;
+  }
+
+  #cybersecurity-projects .cyber-chat-form {
+    flex-direction: column;
+  }
+
+  #cybersecurity-projects .cyber-chat-form .cyber-btn-sm {
+    width: 100%;
+    height: 38px;
+  }
+
+  #cybersecurity-projects .cyber-env-btn {
+    min-height: 40px;
+    font-size: 0.72rem;
+    padding: 8px 9px;
+  }
+
+  #cybersecurity-projects .cyber-net-detail-head {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  #cybersecurity-projects .cyber-finding-row {
+    flex-wrap: wrap;
+  }
+
+  #cybersecurity-projects .cyber-tl-top {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  #cybersecurity-projects .cyber-console-output {
+    height: 175px;
+    font-size: 0.7rem;
+  }
+
+  #cybersecurity-projects .cyber-chat-msg {
+    max-width: 96%;
+  }
+
+  #cybersecurity-projects .cyber-env-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

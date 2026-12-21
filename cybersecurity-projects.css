@@ -2150,31 +2150,48 @@ body[data-theme] #cyberPreviewModal.is-open {
   }
 }
 
-/* Mobile Layout — 360px, 375px, 390px, 412px & Samsung Galaxy S24 */
+/* Mobile Layout — 360px, 375px, 390px, 412px, 430px & Samsung Galaxy S24 */
 @media (max-width: 768px) {
   #cybersecurity-projects,
   body[data-theme] #cybersecurity-projects {
-    padding: 44px 13px;
+    padding: 42px 12px;
+    overflow-x: clip;
   }
 
   #cybersecurity-projects .cyber-shell {
-    gap: 15px;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  #cybersecurity-projects .cyber-hero,
+  #cybersecurity-projects .cyber-hero-copy,
+  #cybersecurity-projects .cyber-workspace,
+  #cybersecurity-projects .cyber-sidebar,
+  #cybersecurity-projects .cyber-center,
+  #cybersecurity-projects .cyber-panel,
+  #cybersecurity-projects .cyber-card {
+    min-width: 0;
+    max-width: 100%;
   }
 
   #cybersecurity-projects .cyber-heading {
-    font-size: clamp(1.62rem, 6.6vw, 2.2rem);
+    font-size: clamp(1.58rem, 6.8vw, 2.15rem);
+    line-height: 1.14;
   }
 
   #cybersecurity-projects .cyber-subtitle {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
+    line-height: 1.54;
     padding-left: 11px;
   }
 
-  /* Horizontal scrolling focus-area indicators on mobile */
+  /* Smooth horizontally scrolling focus-area indicator pills */
   #cybersecurity-projects .cyber-indicators {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 4px;
+    gap: 8px;
+    padding: 2px 2px 6px;
+    scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -2183,42 +2200,76 @@ body[data-theme] #cyberPreviewModal.is-open {
     display: none;
   }
 
+  #cybersecurity-projects .cyber-indicator-pill {
+    flex: 0 0 auto;
+    padding: 7px 11px;
+    scroll-snap-align: start;
+  }
+
   #cybersecurity-projects .cyber-hero-visual {
     grid-template-columns: 1fr;
-    padding: 4px 0;
+    padding: 4px 0 0;
     gap: 10px;
   }
 
   #cybersecurity-projects .cyber-illustration-img {
     width: 100%;
-    max-width: 220px;
+    max-width: 230px;
   }
 
   #cybersecurity-projects .cyber-terminal-card {
     margin-left: 0;
     transform: none;
+    max-width: 100%;
   }
 
   #cybersecurity-projects .cyber-terminal-body {
-    min-height: 138px;
+    min-height: 132px;
     font-size: 0.68rem;
+    padding: 11px 12px;
   }
 
-  /* Focus Areas compact scrollable grid on mobile */
+  /* Focus Areas as clean horizontal scrollable chip rail on mobile */
+  #cybersecurity-projects .cyber-sidebar {
+    gap: 10px;
+  }
+
+  #cybersecurity-projects .cyber-panel {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
   #cybersecurity-projects .cyber-focus-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     gap: 7px;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
 
-  #cybersecurity-projects .cyber-sidebar-features {
-    grid-template-columns: 1fr;
-    gap: 8px;
+  #cybersecurity-projects .cyber-focus-list::-webkit-scrollbar {
+    display: none;
   }
 
   #cybersecurity-projects .cyber-focus-btn {
-    padding: 9px 10px;
+    flex: 0 0 auto;
+    width: auto;
+    padding: 8px 11px;
     font-size: 0.74rem;
+    border: 1px solid var(--cyber-border);
+    background: #f8fbff;
+    scroll-snap-align: start;
+  }
+
+  #cybersecurity-projects .cyber-focus-btn:hover {
+    transform: none;
+  }
+
+  #cybersecurity-projects .cyber-focus-label {
+    white-space: nowrap;
   }
 
   #cybersecurity-projects .cyber-toolbar {
@@ -2232,7 +2283,9 @@ body[data-theme] #cyberPreviewModal.is-open {
     flex-wrap: nowrap;
     overflow-x: auto;
     flex: none;
-    padding-bottom: 4px;
+    gap: 7px;
+    padding: 2px 2px 5px;
+    scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -2241,34 +2294,83 @@ body[data-theme] #cyberPreviewModal.is-open {
     display: none;
   }
 
+  #cybersecurity-projects .cyber-filter-chip {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 0.73rem;
+    scroll-snap-align: start;
+  }
+
   #cybersecurity-projects .cyber-search-box {
     flex: none;
     width: 100%;
     min-width: 0;
   }
 
+  #cybersecurity-projects .cyber-search-input {
+    height: 40px;
+    font-size: 16px;
+    padding: 8px 40px 8px 34px;
+  }
+
   #cybersecurity-projects .cyber-search-kbd {
     display: none;
   }
 
+  #cybersecurity-projects .cyber-results-meta {
+    flex-wrap: wrap;
+    font-size: 0.72rem;
+  }
+
   #cybersecurity-projects .cyber-grid {
     grid-template-columns: 1fr;
-    gap: 13px;
+    gap: 12px;
   }
 
   #cybersecurity-projects .cyber-card {
-    padding: 13px;
-  }
-
-  #cybersecurity-projects .cyber-card-square {
-    width: 78px;
-    height: 78px;
-    border-radius: 14px;
+    padding: 12px;
+    border-radius: 16px;
   }
 
   #cybersecurity-projects .cyber-card-main {
-    grid-template-columns: 78px minmax(0, 1fr);
+    grid-template-columns: 68px minmax(0, 1fr);
     gap: 10px;
+    align-items: start;
+  }
+
+  #cybersecurity-projects .cyber-card-square {
+    width: 68px;
+    height: 68px;
+    border-radius: 14px;
+  }
+
+  #cybersecurity-projects .cyber-card-square img.cyber-square-cdn-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  #cybersecurity-projects .cyber-card-heading-line {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+
+  #cybersecurity-projects .cyber-card-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.92rem;
+  }
+
+  #cybersecurity-projects .cyber-card-subtitle {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  #cybersecurity-projects .cyber-card-desc {
+    -webkit-line-clamp: 3;
+    font-size: 0.73rem;
   }
 
   #cybersecurity-projects .cyber-card-actions {
@@ -2276,70 +2378,129 @@ body[data-theme] #cyberPreviewModal.is-open {
   }
 
   #cybersecurity-projects .cyber-btn-github,
-  #cybersecurity-projects .cyber-btn-demo {
-    height: 38px;
+  #cybersecurity-projects .cyber-btn-demo,
+  #cybersecurity-projects .cyber-btn-planned {
+    height: 40px;
+    font-size: 0.76rem;
   }
 
   #cybersecurity-projects .cyber-btn-preview {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
 
   #cybersecurity-projects .cyber-metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #cybersecurity-projects .cyber-metric-card {
+    padding: 10px 8px;
+  }
+
+  #cybersecurity-projects .cyber-metric-label {
+    font-size: 0.64rem;
+  }
+
+  #cybersecurity-projects .cyber-activity-item {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  #cybersecurity-projects .cyber-activity-copy strong {
+    white-space: normal;
   }
 
   #cybersecurity-projects .cyber-highlights {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 16px;
+    gap: 1px;
+    background: var(--cyber-border);
   }
 
   #cybersecurity-projects .cyber-highlights-banner {
     grid-column: 1 / -1;
-    padding: 14px 16px;
+    margin: 0;
+    border-radius: 0;
+    justify-content: center;
+    padding: 13px 16px;
     font-size: 0.9rem;
+    box-shadow: none;
   }
 
   #cybersecurity-projects .cyber-highlight-stat {
-    border-left: none;
-    border-top: 1px solid var(--cyber-border);
-    padding: 12px 12px;
-  }
-
-  #cybersecurity-projects .cyber-highlight-stat:nth-child(even) {
-    border-right: 1px solid var(--cyber-border);
+    background: #ffffff;
+    border: none;
+    padding: 12px 11px;
+    gap: 9px;
   }
 
   #cybersecurity-projects .cyber-highlight-stat:last-child {
     grid-column: 1 / -1;
     justify-content: center;
-    border-right: none;
   }
 
+  #cybersecurity-projects .cyber-highlight-copy strong {
+    font-size: 1rem;
+  }
+
+  #cybersecurity-projects .cyber-highlight-copy span {
+    font-size: 0.65rem;
+    white-space: normal;
+  }
+
+  /* Full-screen friendly mobile preview modal */
   #cyberPreviewModal {
-    padding: 10px;
+    padding: 8px;
   }
 
   #cyberPreviewModal .cyber-modal {
-    max-height: 94vh;
-    border-radius: 18px;
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: 16px;
+  }
+
+  #cyberPreviewModal .cyber-modal-header {
+    padding: 12px 13px;
+  }
+
+  #cyberPreviewModal .cyber-modal-subtitle {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
 
   #cyberPreviewModal .cyber-modal-stage {
     padding: 10px;
     min-height: 220px;
+    max-height: 58dvh;
+  }
+
+  #cyberPreviewModal .cyber-modal-image {
+    max-height: calc(58dvh - 20px);
   }
 
   #cyberPreviewModal .cyber-modal-placeholder {
-    padding: 20px 36px;
+    padding: 20px 18px;
+    min-height: 230px;
+  }
+
+  #cyberPreviewModal .cyber-placeholder-hint {
+    word-break: break-word;
   }
 
   #cyberPreviewModal .cyber-modal-nav {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   #cyberPreviewModal .cyber-modal-prev { left: 8px; }
   #cyberPreviewModal .cyber-modal-next { right: 8px; }
+
+  #cyberPreviewModal .cyber-modal-footer {
+    padding: 11px 13px;
+  }
 
   #cyberPreviewModal .cyber-modal-footer-actions {
     width: 100%;
@@ -2348,22 +2509,29 @@ body[data-theme] #cyberPreviewModal.is-open {
   #cyberPreviewModal .cyber-modal-footer-actions .cyber-btn-github,
   #cyberPreviewModal .cyber-modal-footer-actions .cyber-btn-demo {
     flex: 1 1 0;
+    height: 40px;
   }
 }
 
 @media (max-width: 400px) {
+  #cybersecurity-projects,
+  body[data-theme] #cybersecurity-projects {
+    padding: 38px 10px;
+  }
+
   #cybersecurity-projects .cyber-card-main {
-    grid-template-columns: 70px minmax(0, 1fr);
+    grid-template-columns: 60px minmax(0, 1fr);
     gap: 9px;
   }
 
   #cybersecurity-projects .cyber-card-square {
-    width: 70px;
-    height: 70px;
+    width: 60px;
+    height: 60px;
     border-radius: 12px;
   }
 
-  #cybersecurity-projects .cyber-focus-list {
-    grid-template-columns: 1fr 1fr;
+  #cybersecurity-projects .cyber-card-square img.cyber-square-cdn-icon {
+    width: 34px;
+    height: 34px;
   }
 }

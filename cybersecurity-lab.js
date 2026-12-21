@@ -905,8 +905,8 @@
               ${
                 solved
                   ? `<div style="font-size:0.71rem;font-weight:700;color:#047857;">&#10003; Verified Flag: ${esc(p.answer)}</div>`
-                  : `<div style="display:flex;gap:6px;">
-                      <input type="text" class="cyber-ctf-input" data-ctf-input="${esc(p.id)}" placeholder="Enter answer..." aria-label="Answer for ${esc(p.title)}">
+                  : `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <input type="text" class="cyber-ctf-input" style="flex:1 1 160px;min-width:0;" data-ctf-input="${esc(p.id)}" placeholder="Enter answer..." aria-label="Answer for ${esc(p.title)}">
                       <button type="button" class="cyber-btn-sm cyber-btn-sm--primary" data-ctf-submit="${esc(p.id)}">Check</button>
                     </div>
                     <div style="font-size:0.66rem;color:#64748b;" data-ctf-msg="${esc(p.id)}">Hint: ${esc(p.hint)}</div>`
