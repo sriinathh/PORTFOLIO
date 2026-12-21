@@ -1,0 +1,2369 @@
+/* ============================================================================
+   CYBERSECURITY & ETHICAL HACKING PROJECTS — FIXED ARCTIC BLUE / WHITE THEME
+   Isolated CSS variables ensure this section and its preview modal ALWAYS keep
+   the clean Arctic Blue / White reference appearance regardless of the global
+   portfolio theme selector.
+   ============================================================================ */
+
+#cybersecurity-projects,
+body[data-theme] #cybersecurity-projects,
+#cyberPreviewModal,
+body[data-theme] #cyberPreviewModal {
+  --cyber-primary: #1677e8;
+  --cyber-primary-dark: #0f5ec4;
+  --cyber-secondary: #0ea5e9;
+  --cyber-accent: #6d28d9;
+  --cyber-accent-soft: #8b5cf6;
+  --cyber-primary-rgb: 22, 119, 232;
+  --cyber-secondary-rgb: 14, 165, 233;
+  --cyber-accent-rgb: 109, 40, 217;
+
+  --cyber-bg: #f3f7ff;
+  --cyber-surface: rgba(255, 255, 255, 0.94);
+  --cyber-card: #ffffff;
+  --cyber-card-hover: #f9fbff;
+  --cyber-border: #d7e4f8;
+  --cyber-border-strong: #86b6f6;
+  --cyber-text: #0f172a;
+  --cyber-navy: #1e293b;
+  --cyber-soft: #475569;
+  --cyber-muted: #64748b;
+  --cyber-pill-bg: #eff6ff;
+  --cyber-pill-border: #cce0fb;
+  --cyber-input-bg: #ffffff;
+  --cyber-shadow: 0 10px 26px rgba(24, 62, 128, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --cyber-shadow-hover: 0 16px 36px rgba(22, 119, 232, 0.14), 0 0 0 1px rgba(22, 119, 232, 0.24);
+  --cyber-highlight-grad: linear-gradient(100deg, #0ea5e9 0%, #2563eb 52%, #7c3aed 100%);
+  --cyber-banner-grad: linear-gradient(105deg, #0284c7 0%, #2563eb 48%, #7c3aed 100%);
+  --cyber-terminal-bg: #081224;
+  --cyber-terminal-border: rgba(56, 189, 248, 0.45);
+  --cyber-grid-color: rgba(37, 99, 235, 0.055);
+  --cyber-success: #10b981;
+  --cyber-warn: #f59e0b;
+
+  color-scheme: light;
+}
+
+#cybersecurity-projects,
+body[data-theme] #cybersecurity-projects {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(52px, 5.5vw, 80px) clamp(14px, 2.8vw, 42px);
+  color: var(--cyber-text) !important;
+  font-family: var(--ff-body, 'Poppins', 'Inter', system-ui, sans-serif);
+  background:
+    radial-gradient(ellipse 52% 40% at 6% 4%, rgba(186, 230, 253, 0.62), transparent 62%),
+    radial-gradient(ellipse 46% 36% at 95% 12%, rgba(221, 214, 254, 0.48), transparent 60%),
+    radial-gradient(ellipse 58% 42% at 50% 98%, rgba(219, 234, 254, 0.6), transparent 66%),
+    linear-gradient(180deg, #f2f7ff 0%, #f8fbff 54%, #eef5ff 100%) !important;
+  overflow-x: clip;
+}
+
+#cybersecurity-projects *,
+#cyberPreviewModal * {
+  box-sizing: border-box;
+}
+
+/* Subtle animated architectural grid background */
+#cybersecurity-projects .cyber-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--cyber-grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cyber-grid-color) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.55) 75%, transparent 100%);
+  animation: cyberGridDrift 28s linear infinite;
+}
+
+@keyframes cyberGridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 38px 38px; }
+}
+
+/* Staggered Hero Reveal Animations */
+#cybersecurity-projects.reveal.visible .cyber-badge {
+  animation: cyberFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#cybersecurity-projects.reveal.visible .cyber-heading {
+  animation: cyberFadeUp 0.55s 0.07s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#cybersecurity-projects.reveal.visible .cyber-subtitle {
+  animation: cyberFadeUp 0.55s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#cybersecurity-projects.reveal.visible .cyber-hero-visual {
+  animation: cyberFadeUp 0.65s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#cybersecurity-projects.reveal.visible .cyber-indicators {
+  animation: cyberFadeUp 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cyberFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#cybersecurity-projects .cyber-shell {
+  width: min(1420px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ============================================================================
+   HERO HEADER
+   ============================================================================ */
+#cybersecurity-projects .cyber-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.95fr);
+  gap: clamp(18px, 2.8vw, 38px);
+  align-items: center;
+}
+
+#cybersecurity-projects .cyber-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+
+#cybersecurity-projects .cyber-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--cyber-pill-border);
+  background: #ffffff;
+  color: var(--cyber-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 12px rgba(22, 119, 232, 0.1);
+}
+
+#cybersecurity-projects .cyber-badge svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-heading {
+  margin: 0;
+  font-family: var(--ff-head, 'Poppins', sans-serif);
+  font-size: clamp(1.95rem, 3.55vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #0f172a !important;
+}
+
+#cybersecurity-projects .cyber-heading-accent {
+  background: var(--cyber-highlight-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+#cybersecurity-projects .cyber-subtitle {
+  margin: 0;
+  max-width: 630px;
+  padding-left: 14px;
+  border-left: 3px solid var(--cyber-primary);
+  color: #334155 !important;
+  font-size: clamp(0.88rem, 1.08vw, 1rem);
+  line-height: 1.6;
+}
+
+#cybersecurity-projects .cyber-indicators {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-top: 2px;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+#cybersecurity-projects .cyber-indicators::-webkit-scrollbar {
+  display: none;
+}
+
+#cybersecurity-projects .cyber-indicator-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid var(--cyber-border);
+  box-shadow: 0 4px 12px rgba(24, 62, 128, 0.06);
+  flex: 1 1 0;
+  min-width: max-content;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+#cybersecurity-projects .cyber-indicator-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyber-border-strong);
+  box-shadow: 0 8px 18px rgba(22, 119, 232, 0.12);
+}
+
+#cybersecurity-projects .cyber-indicator-icon {
+  width: 29px;
+  height: 29px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--cyber-pill-bg);
+  color: var(--cyber-primary);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+#cybersecurity-projects .cyber-indicator-pill:hover .cyber-indicator-icon {
+  transform: scale(1.12) rotate(-5deg);
+  background: var(--cyber-primary);
+  color: #ffffff;
+}
+
+#cybersecurity-projects .cyber-indicator-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+#cybersecurity-projects .cyber-indicator-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.16;
+}
+
+#cybersecurity-projects .cyber-indicator-copy strong {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-indicator-copy span {
+  font-size: 0.66rem;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* Seamless stylish hero visual: hacker illustration blended into bg + overlapping 3D terminal */
+#cybersecurity-projects .cyber-hero-visual {
+  position: relative;
+  min-height: 250px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#cybersecurity-projects .cyber-illustration-img {
+  position: relative;
+  z-index: 1;
+  width: 112%;
+  max-width: 335px;
+  height: auto;
+  justify-self: center;
+  mix-blend-mode: multiply;
+  filter: brightness(1.05) contrast(1.06) saturate(1.12);
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 46%, rgba(0, 0, 0, 0.7) 66%, transparent 94%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 46%, rgba(0, 0, 0, 0.7) 66%, transparent 94%);
+  animation: cyberDynamicHero 5.5s ease-in-out infinite;
+  transition: transform 0.35s ease;
+}
+
+#cybersecurity-projects .cyber-illustration-img:hover {
+  transform: scale(1.03);
+}
+
+@keyframes cyberDynamicHero {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+#cybersecurity-projects .cyber-terminal-card {
+  position: relative;
+  z-index: 2;
+  margin-left: -34px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(10, 20, 42, 0.96) 0%, rgba(15, 28, 58, 0.94) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.52);
+  box-shadow:
+    0 22px 46px rgba(15, 23, 42, 0.3),
+    0 0 28px rgba(56, 189, 248, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transform: perspective(920px) rotateY(-5deg);
+  transition: transform 0.32s ease, box-shadow 0.32s ease;
+  font-family: var(--ff-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+}
+
+#cybersecurity-projects .cyber-terminal-card:hover {
+  transform: perspective(920px) rotateY(-1deg) translateY(-2px);
+  box-shadow:
+    0 26px 52px rgba(15, 23, 42, 0.34),
+    0 0 34px rgba(124, 58, 237, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#cybersecurity-projects .cyber-terminal-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  top: -4px;
+  background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.78) 50%, transparent 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  pointer-events: none;
+  animation: cyberScanLine 5s linear infinite;
+}
+
+@keyframes cyberScanLine {
+  0% { top: -4px; opacity: 0; }
+  8% { opacity: 0.85; }
+  88% { opacity: 0.85; }
+  100% { top: 102%; opacity: 0; }
+}
+
+#cybersecurity-projects .cyber-terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+#cybersecurity-projects .cyber-terminal-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+#cybersecurity-projects .cyber-terminal-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+#cybersecurity-projects .cyber-terminal-dots i:nth-child(1) { background: #ef4444; }
+#cybersecurity-projects .cyber-terminal-dots i:nth-child(2) { background: #f59e0b; }
+#cybersecurity-projects .cyber-terminal-dots i:nth-child(3) { background: #10b981; }
+
+#cybersecurity-projects .cyber-terminal-title {
+  font-size: 0.66rem;
+  color: #94a3b8;
+}
+
+#cybersecurity-projects .cyber-terminal-body {
+  padding: 12px 13px 14px;
+  font-size: 0.72rem;
+  line-height: 1.62;
+  color: #e2e8f0;
+  min-height: 158px;
+}
+
+#cybersecurity-projects .cyber-term-prompt {
+  color: #38bdf8;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  word-break: break-word;
+}
+
+#cybersecurity-projects .cyber-term-prompt .cmd {
+  color: #f8fafc;
+  font-weight: 500;
+}
+
+#cybersecurity-projects .cyber-term-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: #38bdf8;
+  vertical-align: -2px;
+  flex-shrink: 0;
+  animation: cyberBlink 0.95s steps(1, end) infinite;
+}
+
+@keyframes cyberBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+#cybersecurity-projects .cyber-term-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#cybersecurity-projects .cyber-term-lines li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+  font-size: 0.7rem;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#cybersecurity-projects .cyber-term-lines li.is-shown {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#cybersecurity-projects .cyber-term-check {
+  color: #34d399;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-term-lines li.is-active .cyber-term-check {
+  color: #38bdf8;
+}
+
+/* ============================================================================
+   MAIN 3-COLUMN WORKSPACE
+   ============================================================================ */
+#cybersecurity-projects .cyber-workspace {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+#cybersecurity-projects .cyber-panel {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--cyber-border);
+  box-shadow: var(--cyber-shadow);
+  padding: 14px;
+}
+
+/* Left Sidebar: Focus Areas + Kali Lab + Live Security Dashboard */
+#cybersecurity-projects .cyber-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  position: static;
+}
+
+#cybersecurity-projects .cyber-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#cybersecurity-projects .cyber-sidebar .cyber-panel-title {
+  padding-left: 9px;
+  border-left: 3px solid var(--cyber-primary);
+}
+
+#cybersecurity-projects .cyber-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+#cybersecurity-projects .cyber-panel-title svg {
+  width: 17px;
+  height: 17px;
+  color: var(--cyber-primary);
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-focus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#cybersecurity-projects .cyber-focus-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-focus-btn-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+#cybersecurity-projects .cyber-focus-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--cyber-primary);
+}
+
+#cybersecurity-projects .cyber-focus-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-focus-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--cyber-pill-bg);
+  color: var(--cyber-primary);
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-focus-btn:hover {
+  background: var(--cyber-pill-bg);
+  color: #0f172a;
+  border-color: var(--cyber-pill-border);
+  transform: translateX(2px);
+}
+
+#cybersecurity-projects .cyber-focus-btn.is-active {
+  background: linear-gradient(120deg, #1677e8, #2563eb);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 7px 18px rgba(22, 119, 232, 0.28);
+}
+
+#cybersecurity-projects .cyber-focus-btn.is-active svg,
+#cybersecurity-projects .cyber-focus-btn.is-active .cyber-focus-count {
+  color: #ffffff;
+}
+
+#cybersecurity-projects .cyber-focus-btn.is-active .cyber-focus-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Kali Lab Info Panel */
+#cybersecurity-projects .cyber-lab-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  border-radius: 16px;
+  border: 1px solid var(--cyber-pill-border);
+  background: linear-gradient(145deg, #eff6ff 0%, #f5f9ff 100%);
+}
+
+#cybersecurity-projects .cyber-lab-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #dbeafe;
+  color: var(--cyber-primary);
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-lab-emblem svg {
+  width: 22px;
+  height: 22px;
+}
+
+#cybersecurity-projects .cyber-lab-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#cybersecurity-projects .cyber-lab-copy strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+#cybersecurity-projects .cyber-lab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyber-success);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+#cybersecurity-projects .cyber-lab-copy span {
+  font-size: 0.68rem;
+  color: #64748b;
+  line-height: 1.32;
+}
+
+#cybersecurity-projects .cyber-sidebar-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#cybersecurity-projects .cyber-feature-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--cyber-border);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-feature-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyber-border-strong);
+  box-shadow: 0 10px 24px rgba(22, 119, 232, 0.1);
+}
+
+#cybersecurity-projects .cyber-emblem-blue { background: #dbeafe; color: #1677e8; }
+#cybersecurity-projects .cyber-emblem-purple { background: #f3e8ff; color: #6d28d9; }
+#cybersecurity-projects .cyber-emblem-cyan { background: #e0f2fe; color: #0284c7; }
+#cybersecurity-projects .cyber-emblem-emerald { background: #ecfdf5; color: #059669; }
+
+/* Center Column */
+#cybersecurity-projects .cyber-center {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#cybersecurity-projects .cyber-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#cybersecurity-projects .cyber-filters-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+#cybersecurity-projects .cyber-filters-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+#cybersecurity-projects .cyber-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--cyber-border);
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-filter-chip svg {
+  width: 13px;
+  height: 13px;
+  color: var(--cyber-primary);
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-filter-chip:hover {
+  border-color: var(--cyber-border-strong);
+  color: #0f172a;
+  background: #f8fbff;
+}
+
+#cybersecurity-projects .cyber-filter-chip.is-active {
+  background: linear-gradient(120deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 5px 14px rgba(22, 119, 232, 0.26);
+}
+
+#cybersecurity-projects .cyber-filter-chip.is-active svg {
+  color: #ffffff;
+}
+
+#cybersecurity-projects .cyber-chip-count {
+  opacity: 0.86;
+  font-size: 0.67rem;
+}
+
+#cybersecurity-projects .cyber-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 236px;
+  min-width: 180px;
+}
+
+#cybersecurity-projects .cyber-search-box svg {
+  position: absolute;
+  left: 11px;
+  width: 14px;
+  height: 14px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+#cybersecurity-projects .cyber-search-input {
+  width: 100%;
+  padding: 7px 52px 7px 32px;
+  border-radius: 999px;
+  border: 1px solid var(--cyber-border);
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.76rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-search-input::placeholder {
+  color: #94a3b8;
+}
+
+#cybersecurity-projects .cyber-search-input:focus {
+  border-color: var(--cyber-primary);
+  box-shadow: 0 0 0 3px rgba(22, 119, 232, 0.14);
+}
+
+#cybersecurity-projects .cyber-search-kbd {
+  position: absolute;
+  right: 9px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--cyber-border);
+  background: var(--cyber-pill-bg);
+  color: #64748b;
+  font-family: var(--ff-mono, monospace);
+  font-size: 0.6rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+#cybersecurity-projects .cyber-search-clear {
+  position: absolute;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cyber-pill-bg);
+  color: #0f172a;
+  font-size: 0.9rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+#cybersecurity-projects .cyber-results-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.73rem;
+  color: #64748b;
+  padding: 0 2px;
+}
+
+#cybersecurity-projects .cyber-results-meta strong {
+  color: #0f172a;
+}
+
+#cybersecurity-projects .cyber-reset-btn {
+  border: none;
+  background: transparent;
+  color: var(--cyber-primary);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+#cybersecurity-projects .cyber-reset-btn:hover {
+  background: var(--cyber-pill-bg);
+}
+
+/* 3-Column Compact Project Grid on desktop (3 projects per row) */
+#cybersecurity-projects .cyber-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#cybersecurity-projects .cyber-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--cyber-border);
+  box-shadow: var(--cyber-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, opacity 0.32s ease;
+}
+
+/* Animated thin blue accent line along top edge on hover */
+#cybersecurity-projects .cyber-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--cyber-highlight-grad);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s ease;
+  z-index: 3;
+}
+
+#cybersecurity-projects .cyber-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#cybersecurity-projects .cyber-card.is-featured {
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.18), 0 0 16px rgba(14, 165, 233, 0.12);
+}
+
+#cybersecurity-projects .cyber-card:hover {
+  transform: translateY(-3px);
+  background: #f9fcff;
+  border-color: #60a5fa;
+  box-shadow: var(--cyber-shadow-hover);
+}
+
+#cybersecurity-projects .cyber-card:hover::before {
+  transform: scaleX(1);
+}
+
+#cybersecurity-projects .cyber-featured-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px 4px;
+  border-radius: 0 0 12px 0;
+  background: linear-gradient(120deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 10px rgba(22, 119, 232, 0.26);
+}
+
+/* Compact Horizontal Main Row: Square Left Thumbnail + Right Info Column */
+#cybersecurity-projects .cyber-card-main {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+#cybersecurity-projects .cyber-card.is-featured .cyber-card-main {
+  margin-top: 8px;
+}
+
+#cybersecurity-projects .cyber-card-square {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border-radius: 17px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.25),
+    0 10px 22px rgba(15, 23, 42, 0.18);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+/* Glossy diagonal shimmer sweep across icon on card hover */
+#cybersecurity-projects .cyber-card-square::before {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.36) 50%, transparent 65%);
+  transform: translateX(-60%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#cybersecurity-projects .cyber-card:hover .cyber-card-square::before {
+  transform: translateX(65%);
+}
+
+#cybersecurity-projects .cyber-card:hover .cyber-card-square {
+  transform: translateY(-2px) scale(1.06) rotate(-3deg);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.25),
+    0 14px 26px rgba(22, 119, 232, 0.28);
+}
+
+#cybersecurity-projects .cyber-card-square img.cyber-square-cdn-icon {
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.32));
+  transition: transform 0.28s ease;
+}
+
+#cybersecurity-projects .cyber-card:hover .cyber-card-square img.cyber-square-cdn-icon {
+  transform: scale(1.08);
+}
+
+#cybersecurity-projects .cyber-square-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.42);
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+#cybersecurity-projects .cyber-square-play svg {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+}
+
+#cybersecurity-projects .cyber-card-square:hover .cyber-square-play,
+#cybersecurity-projects .cyber-card-square:focus-visible .cyber-square-play {
+  opacity: 1;
+}
+
+#cybersecurity-projects .cyber-square-glyph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+#cybersecurity-projects .cyber-square-glyph svg {
+  width: 40px;
+  height: 40px;
+}
+
+.cyber-icon-blue { background: linear-gradient(145deg, #0ea5e9, #1d4ed8 68%, #0f172a); }
+.cyber-icon-purple { background: linear-gradient(145deg, #a855f7, #6d28d9 68%, #1e1b4b); }
+.cyber-icon-red { background: linear-gradient(145deg, #ef4444, #991b1b 65%, #1f070a); }
+.cyber-icon-cyan { background: linear-gradient(145deg, #06b6d4, #0369a1 68%, #082f49); }
+.cyber-icon-emerald { background: linear-gradient(145deg, #10b981, #047857 68%, #06281e); }
+.cyber-icon-indigo { background: linear-gradient(145deg, #6366f1, #3730a3 68%, #0f172a); }
+.cyber-icon-violet { background: linear-gradient(145deg, #8b5cf6, #4c1d95 68%, #170d2c); }
+.cyber-icon-sky { background: linear-gradient(145deg, #38bdf8, #0284c7 68%, #0c2238); }
+.cyber-icon-teal { background: linear-gradient(145deg, #14b8a6, #0f766e 68%, #072624); }
+.cyber-icon-amber { background: linear-gradient(145deg, #f59e0b, #b45309 68%, #271303); }
+.cyber-icon-slate { background: linear-gradient(145deg, #475569, #1e293b 68%, #0f172a); }
+
+#cybersecurity-projects .cyber-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#cybersecurity-projects .cyber-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#cybersecurity-projects .cyber-card-titles {
+  min-width: 0;
+  flex: 1;
+}
+
+/* Cursor-tracking spotlight on cards + architectural precision chrome */
+#cybersecurity-projects .cyber-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(14, 165, 233, 0.10), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 0;
+}
+
+#cybersecurity-projects .cyber-card:hover::after {
+  opacity: 1;
+}
+
+#cybersecurity-projects .cyber-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+#cybersecurity-projects .cyber-card-idx {
+  font-family: var(--ff-mono, 'JetBrains Mono', monospace);
+  font-size: 0.61rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-card-heading-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+#cybersecurity-projects .cyber-card-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.18;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-status-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--ff-mono, 'JetBrains Mono', monospace);
+  font-size: 0.54rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-status-pill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#cybersecurity-projects .cyber-status-completed {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+#cybersecurity-projects .cyber-status-in-development {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+#cybersecurity-projects .cyber-status-planned {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+#cybersecurity-projects .cyber-btn-planned {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px dashed #bfdbfe;
+  background: #f8fbff;
+  color: #475569;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#cybersecurity-projects .cyber-btn-planned svg {
+  width: 13px;
+  height: 13px;
+  color: var(--cyber-primary);
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-card-subtitle {
+  margin: 1px 0 0;
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-ext-link {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  color: var(--cyber-primary);
+  border: 1px solid transparent;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-ext-link:hover {
+  background: var(--cyber-pill-bg);
+  border-color: var(--cyber-pill-border);
+  transform: translate(1px, -1px);
+}
+
+#cybersecurity-projects .cyber-ext-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+#cybersecurity-projects .cyber-card-desc {
+  margin: 1px 0 2px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #475569;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#cybersecurity-projects .cyber-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#cybersecurity-projects .cyber-tech-badge,
+#cyberPreviewModal .cyber-tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-size: 0.61rem;
+  font-weight: 600;
+  border: 1px solid var(--cyber-pill-border);
+  background: var(--cyber-pill-bg);
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-tech-badge::before,
+#cyberPreviewModal .cyber-tech-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyber-primary);
+}
+
+#cybersecurity-projects .cyber-tech-badge:nth-child(3n+2)::before,
+#cyberPreviewModal .cyber-tech-badge:nth-child(3n+2)::before { background: var(--cyber-accent); }
+#cybersecurity-projects .cyber-tech-badge:nth-child(3n)::before,
+#cyberPreviewModal .cyber-tech-badge:nth-child(3n)::before { background: var(--cyber-secondary); }
+
+#cybersecurity-projects .cyber-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#cybersecurity-projects .cyber-btn-github,
+#cybersecurity-projects .cyber-btn-demo,
+#cyberPreviewModal .cyber-btn-github,
+#cyberPreviewModal .cyber-btn-demo {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-btn-github,
+#cyberPreviewModal .cyber-btn-github {
+  border: 1px solid #cbdcf7;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+#cybersecurity-projects .cyber-btn-github:hover,
+#cyberPreviewModal .cyber-btn-github:hover {
+  background: #eff6ff;
+  border-color: var(--cyber-primary);
+  transform: translateY(-1px);
+}
+
+#cybersecurity-projects .cyber-btn-demo,
+#cyberPreviewModal .cyber-btn-demo {
+  border: 1px solid transparent;
+  background: linear-gradient(120deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 5px 12px rgba(22, 119, 232, 0.24);
+}
+
+#cybersecurity-projects .cyber-btn-demo:hover,
+#cyberPreviewModal .cyber-btn-demo:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 18px rgba(22, 119, 232, 0.34);
+}
+
+#cybersecurity-projects .cyber-btn-github svg,
+#cybersecurity-projects .cyber-btn-demo svg,
+#cyberPreviewModal .cyber-btn-github svg,
+#cyberPreviewModal .cyber-btn-demo svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Circular Play Preview Button matching reference screenshot */
+#cybersecurity-projects .cyber-btn-preview {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #d8b4fe;
+  background: #f3e8ff;
+  color: #6d28d9;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.12);
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+#cybersecurity-projects .cyber-btn-preview svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  transition: transform 0.22s ease;
+}
+
+#cybersecurity-projects .cyber-btn-preview:hover {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(109, 40, 217, 0.32);
+  transform: scale(1.08);
+}
+
+#cybersecurity-projects .cyber-btn-preview:hover svg {
+  transform: scale(1.12);
+}
+
+#cybersecurity-projects .cyber-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 20px;
+  border: 1px dashed #93c5fd;
+  background: #ffffff;
+  color: #475569;
+}
+
+#cybersecurity-projects .cyber-empty-state svg {
+  width: 28px;
+  height: 28px;
+  color: var(--cyber-primary);
+}
+
+#cybersecurity-projects .cyber-empty-state h3 {
+  margin: 10px 0 6px;
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+#cybersecurity-projects .cyber-empty-state p {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* ============================================================================
+   RIGHT SIDEBAR — UNIFIED LIVE SECURITY DASHBOARD CARD
+   ============================================================================ */
+#cybersecurity-projects .cyber-dashboard {
+  position: sticky;
+  top: 86px;
+}
+
+#cybersecurity-projects .cyber-dashboard-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#cybersecurity-projects .cyber-dash-divider {
+  height: 1px;
+  background: var(--cyber-border);
+  margin: 1px 0;
+}
+
+#cybersecurity-projects .cyber-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #10b981;
+  border: 1px solid #059669;
+  color: #ffffff;
+  font-size: 0.63rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-live-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: cyberPulse 2s ease-in-out infinite;
+}
+
+@keyframes cyberPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+
+#cybersecurity-projects .cyber-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#cybersecurity-projects .cyber-metric-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 9px 4px;
+  border-radius: 11px;
+  border: 1px solid var(--cyber-border);
+  background: #f4f8ff;
+}
+
+#cybersecurity-projects .cyber-metric-card svg {
+  width: 14px;
+  height: 14px;
+  color: var(--cyber-primary);
+  margin-bottom: 1px;
+}
+
+#cybersecurity-projects .cyber-metric-card:nth-child(2) svg { color: var(--cyber-accent); }
+#cybersecurity-projects .cyber-metric-card:nth-child(3) svg { color: var(--cyber-secondary); }
+#cybersecurity-projects .cyber-metric-card:nth-child(4) svg { color: var(--cyber-success); }
+
+#cybersecurity-projects .cyber-metric-value {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+#cybersecurity-projects .cyber-metric-label {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: #64748b;
+  line-height: 1.15;
+}
+
+#cybersecurity-projects .cyber-dash-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+#cybersecurity-projects .cyber-dash-subtitle span {
+  font-size: 0.63rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+#cybersecurity-projects .cyber-tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#cybersecurity-projects .cyber-tool-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#cybersecurity-projects .cyber-tool-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.73rem;
+}
+
+#cybersecurity-projects .cyber-tool-meta strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+#cybersecurity-projects .cyber-tool-meta span {
+  color: #64748b;
+  font-size: 0.66rem;
+}
+
+#cybersecurity-projects .cyber-tool-track {
+  height: 7px;
+  width: 100%;
+  border-radius: 999px;
+  background: #e2ecf9;
+  overflow: hidden;
+}
+
+#cybersecurity-projects .cyber-tool-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cyber-tone-blue { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+.cyber-tone-cyan { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+.cyber-tone-purple { background: linear-gradient(90deg, #7c3aed, #a855f7); }
+.cyber-tone-emerald { background: linear-gradient(90deg, #059669, #34d399); }
+.cyber-tone-amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.cyber-tone-indigo { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+
+#cybersecurity-projects .cyber-activity-item.is-static {
+  cursor: default;
+}
+
+#cybersecurity-projects .cyber-activity-item.is-static:hover {
+  transform: none;
+}
+
+#cyberPreviewModal .cyber-placeholder-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  max-width: 520px;
+}
+
+#cyberPreviewModal .cyber-placeholder-features li {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+#cybersecurity-projects .cyber-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#cybersecurity-projects .cyber-activity-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--cyber-border);
+  background: #f5f9ff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-activity-item:hover {
+  border-color: var(--cyber-border-strong);
+  background: #eff6ff;
+  transform: translateX(2px);
+}
+
+#cybersecurity-projects .cyber-activity-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+#cybersecurity-projects .cyber-activity-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--cyber-primary);
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-activity-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+#cybersecurity-projects .cyber-activity-copy strong {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-activity-copy span {
+  font-size: 0.66rem;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+#cybersecurity-projects .cyber-activity-date {
+  font-size: 0.61rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-dash-note {
+  margin: 10px 0 0;
+  font-size: 0.63rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+/* ============================================================================
+   BOTTOM PROJECT HIGHLIGHTS STRIP
+   ============================================================================ */
+#cybersecurity-projects .cyber-highlights {
+  display: grid;
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid var(--cyber-border);
+  box-shadow: var(--cyber-shadow);
+  overflow: hidden;
+}
+
+#cybersecurity-projects .cyber-highlights-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px;
+  padding: 13px 22px;
+  border-radius: 14px;
+  background: var(--cyber-banner-grad);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+}
+
+#cybersecurity-projects .cyber-highlights-banner svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-highlight-stat {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 16px;
+  border-left: 1px solid var(--cyber-border);
+  min-width: 0;
+  transition: background-color 0.22s ease;
+}
+
+#cybersecurity-projects .cyber-highlight-stat:hover {
+  background: #f5f9ff;
+}
+
+#cybersecurity-projects .cyber-highlight-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--cyber-pill-bg);
+  color: var(--cyber-primary);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+#cybersecurity-projects .cyber-highlight-stat:hover .cyber-highlight-icon {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+#cybersecurity-projects .cyber-highlight-stat:nth-child(3) .cyber-highlight-icon { color: var(--cyber-accent); background: #f3e8ff; }
+#cybersecurity-projects .cyber-highlight-stat:nth-child(4) .cyber-highlight-icon { color: var(--cyber-secondary); background: #e0f2fe; }
+#cybersecurity-projects .cyber-highlight-stat:nth-child(5) .cyber-highlight-icon { color: #059669; background: #ecfdf5; }
+#cybersecurity-projects .cyber-highlight-stat:nth-child(6) .cyber-highlight-icon { color: #d97706; background: #fffbeb; }
+
+#cybersecurity-projects .cyber-highlight-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+#cybersecurity-projects .cyber-highlight-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+#cybersecurity-projects .cyber-highlight-copy strong {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-highlight-copy span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================================
+   PREVIEW MODAL — FIXED ARCTIC BLUE / WHITE WITH DARKENED BACKDROP
+   ============================================================================ */
+#cyberPreviewModal,
+body[data-theme] #cyberPreviewModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+  background: rgba(10, 18, 36, 0.76);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+  font-family: var(--ff-body, 'Poppins', 'Inter', system-ui, sans-serif);
+}
+
+#cyberPreviewModal.is-open,
+body[data-theme] #cyberPreviewModal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#cyberPreviewModal .cyber-modal {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 30px 76px rgba(10, 20, 44, 0.45);
+  overflow: hidden;
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #0f172a;
+}
+
+#cyberPreviewModal.is-open .cyber-modal {
+  transform: translateY(0) scale(1);
+}
+
+#cyberPreviewModal .cyber-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  border-bottom: 1px solid #dbeafe;
+}
+
+#cyberPreviewModal .cyber-modal-title-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#cyberPreviewModal .cyber-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#cyberPreviewModal .cyber-modal-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+#cyberPreviewModal .cyber-modal-counter {
+  font-family: var(--ff-mono, monospace);
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1677e8;
+  border: 1px solid #bfdbfe;
+}
+
+#cyberPreviewModal .cyber-modal-subtitle {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cyberPreviewModal .cyber-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #cbdcf7;
+  background: #f1f6fe;
+  color: #0f172a;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+#cyberPreviewModal .cyber-modal-close:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+  transform: rotate(90deg);
+}
+
+#cyberPreviewModal .cyber-modal-stage-wrap {
+  position: relative;
+  background: #f1f6fd;
+}
+
+#cyberPreviewModal .cyber-modal-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(240px, 48vh, 520px);
+  max-height: 64vh;
+  padding: 16px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+#cyberPreviewModal .cyber-modal-image {
+  max-width: 100%;
+  max-height: calc(64vh - 32px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #dbeafe;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  animation: cyberFadeIn 0.25s ease;
+}
+
+@keyframes cyberFadeIn {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+#cyberPreviewModal .cyber-modal-placeholder {
+  width: 100%;
+  min-height: clamp(250px, 44vh, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 28px 48px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px dashed #93c5fd;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.2), transparent 60%),
+    linear-gradient(160deg, #f8fbff 0%, #eaf2ff 100%);
+  animation: cyberFadeIn 0.25s ease;
+}
+
+#cyberPreviewModal .cyber-placeholder-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1677e8;
+  font-family: var(--ff-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+#cyberPreviewModal .cyber-placeholder-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
+}
+
+#cyberPreviewModal .cyber-placeholder-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+#cyberPreviewModal .cyber-modal-placeholder h4 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+#cyberPreviewModal .cyber-modal-placeholder p {
+  margin: 0;
+  max-width: 460px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+#cyberPreviewModal .cyber-placeholder-hint {
+  font-family: var(--ff-mono, monospace);
+  font-size: 0.68rem;
+  color: #475569;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px dashed #93c5fd;
+  background: #ffffff;
+}
+
+#cyberPreviewModal .cyber-modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #cbdcf7;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+#cyberPreviewModal .cyber-modal-nav:hover:not(:disabled) {
+  background: #1677e8;
+  border-color: #1677e8;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+#cyberPreviewModal .cyber-modal-nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#cyberPreviewModal .cyber-modal-prev { left: 14px; }
+#cyberPreviewModal .cyber-modal-next { right: 14px; }
+
+#cyberPreviewModal .cyber-modal-nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+#cyberPreviewModal .cyber-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid #dbeafe;
+  background: #ffffff;
+}
+
+#cyberPreviewModal .cyber-modal-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#cyberPreviewModal .cyber-modal-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: #bfdbfe;
+  cursor: pointer;
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+#cyberPreviewModal .cyber-modal-dot.is-active {
+  width: 24px;
+  background: #1677e8;
+}
+
+#cyberPreviewModal .cyber-modal-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  #cybersecurity-projects .cyber-bg-grid,
+  #cybersecurity-projects .cyber-terminal-card::after,
+  #cybersecurity-projects .cyber-illustration-img,
+  #cybersecurity-projects .cyber-term-cursor,
+  #cybersecurity-projects .cyber-live-pill::before,
+  #cybersecurity-projects.reveal.visible .cyber-badge,
+  #cybersecurity-projects.reveal.visible .cyber-heading,
+  #cybersecurity-projects.reveal.visible .cyber-subtitle,
+  #cybersecurity-projects.reveal.visible .cyber-hero-visual,
+  #cybersecurity-projects.reveal.visible .cyber-indicators {
+    animation: none !important;
+  }
+
+  #cybersecurity-projects .cyber-card,
+  #cybersecurity-projects .cyber-tool-fill,
+  #cybersecurity-projects .cyber-card-thumb img,
+  #cyberPreviewModal,
+  #cyberPreviewModal .cyber-modal {
+    transition: none !important;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================================ */
+@media (max-width: 1260px) {
+  #cybersecurity-projects .cyber-workspace {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+
+  #cybersecurity-projects .cyber-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #cybersecurity-projects .cyber-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #cybersecurity-projects .cyber-highlights-banner {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  #cybersecurity-projects .cyber-highlight-stat:nth-child(3n+2) {
+    border-left: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  #cybersecurity-projects .cyber-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  #cybersecurity-projects .cyber-hero {
+    grid-template-columns: 1fr;
+  }
+
+  #cybersecurity-projects .cyber-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  #cybersecurity-projects .cyber-sidebar {
+    position: static;
+  }
+
+  #cybersecurity-projects .cyber-focus-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #cybersecurity-projects .cyber-sidebar-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #cybersecurity-projects .cyber-dashboard-card {
+    grid-template-columns: 1fr;
+  }
+
+  #cybersecurity-projects .cyber-dash-divider {
+    display: block;
+  }
+}
+
+/* Mobile Layout — 360px, 375px, 390px, 412px & Samsung Galaxy S24 */
+@media (max-width: 768px) {
+  #cybersecurity-projects,
+  body[data-theme] #cybersecurity-projects {
+    padding: 44px 13px;
+  }
+
+  #cybersecurity-projects .cyber-shell {
+    gap: 15px;
+  }
+
+  #cybersecurity-projects .cyber-heading {
+    font-size: clamp(1.62rem, 6.6vw, 2.2rem);
+  }
+
+  #cybersecurity-projects .cyber-subtitle {
+    font-size: 0.85rem;
+    padding-left: 11px;
+  }
+
+  /* Horizontal scrolling focus-area indicators on mobile */
+  #cybersecurity-projects .cyber-indicators {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #cybersecurity-projects .cyber-indicators::-webkit-scrollbar {
+    display: none;
+  }
+
+  #cybersecurity-projects .cyber-hero-visual {
+    grid-template-columns: 1fr;
+    padding: 4px 0;
+    gap: 10px;
+  }
+
+  #cybersecurity-projects .cyber-illustration-img {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  #cybersecurity-projects .cyber-terminal-card {
+    margin-left: 0;
+    transform: none;
+  }
+
+  #cybersecurity-projects .cyber-terminal-body {
+    min-height: 138px;
+    font-size: 0.68rem;
+  }
+
+  /* Focus Areas compact scrollable grid on mobile */
+  #cybersecurity-projects .cyber-focus-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  #cybersecurity-projects .cyber-sidebar-features {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  #cybersecurity-projects .cyber-focus-btn {
+    padding: 9px 10px;
+    font-size: 0.74rem;
+  }
+
+  #cybersecurity-projects .cyber-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+
+  /* Horizontally scrolling category filter chips */
+  #cybersecurity-projects .cyber-filters-scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: none;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #cybersecurity-projects .cyber-filters-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  #cybersecurity-projects .cyber-search-box {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #cybersecurity-projects .cyber-search-kbd {
+    display: none;
+  }
+
+  #cybersecurity-projects .cyber-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  #cybersecurity-projects .cyber-card {
+    padding: 13px;
+  }
+
+  #cybersecurity-projects .cyber-card-square {
+    width: 78px;
+    height: 78px;
+    border-radius: 14px;
+  }
+
+  #cybersecurity-projects .cyber-card-main {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  #cybersecurity-projects .cyber-card-actions {
+    gap: 8px;
+  }
+
+  #cybersecurity-projects .cyber-btn-github,
+  #cybersecurity-projects .cyber-btn-demo {
+    height: 38px;
+  }
+
+  #cybersecurity-projects .cyber-btn-preview {
+    width: 38px;
+    height: 38px;
+  }
+
+  #cybersecurity-projects .cyber-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #cybersecurity-projects .cyber-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #cybersecurity-projects .cyber-highlights-banner {
+    grid-column: 1 / -1;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+  }
+
+  #cybersecurity-projects .cyber-highlight-stat {
+    border-left: none;
+    border-top: 1px solid var(--cyber-border);
+    padding: 12px 12px;
+  }
+
+  #cybersecurity-projects .cyber-highlight-stat:nth-child(even) {
+    border-right: 1px solid var(--cyber-border);
+  }
+
+  #cybersecurity-projects .cyber-highlight-stat:last-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+    border-right: none;
+  }
+
+  #cyberPreviewModal {
+    padding: 10px;
+  }
+
+  #cyberPreviewModal .cyber-modal {
+    max-height: 94vh;
+    border-radius: 18px;
+  }
+
+  #cyberPreviewModal .cyber-modal-stage {
+    padding: 10px;
+    min-height: 220px;
+  }
+
+  #cyberPreviewModal .cyber-modal-placeholder {
+    padding: 20px 36px;
+  }
+
+  #cyberPreviewModal .cyber-modal-nav {
+    width: 34px;
+    height: 34px;
+  }
+
+  #cyberPreviewModal .cyber-modal-prev { left: 8px; }
+  #cyberPreviewModal .cyber-modal-next { right: 8px; }
+
+  #cyberPreviewModal .cyber-modal-footer-actions {
+    width: 100%;
+  }
+
+  #cyberPreviewModal .cyber-modal-footer-actions .cyber-btn-github,
+  #cyberPreviewModal .cyber-modal-footer-actions .cyber-btn-demo {
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 400px) {
+  #cybersecurity-projects .cyber-card-main {
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  #cybersecurity-projects .cyber-card-square {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+  }
+
+  #cybersecurity-projects .cyber-focus-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

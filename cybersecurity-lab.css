@@ -1,0 +1,808 @@
+/* ============================================================================
+   SECURITY INTELLIGENCE LAB, EXTRA PANELS & DYNAMIC ARENAS
+   Strictly scoped under #cybersecurity-projects to preserve fixed Arctic Blue /
+   White theme regardless of the portfolio's global theme switcher.
+   ============================================================================ */
+
+#cybersecurity-projects .cyber-lab-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+#cybersecurity-projects .cyber-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#cybersecurity-projects .cyber-subhead-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#cybersecurity-projects .cyber-subhead-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--cyber-pill-border);
+  color: var(--cyber-primary);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#cybersecurity-projects .cyber-subhead h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+}
+
+#cybersecurity-projects .cyber-subhead p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #475569;
+}
+
+/* --- 5 Interactive Feature Cards Grid --- */
+#cybersecurity-projects .cyber-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+#cybersecurity-projects .cyber-lab-module {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px;
+  border-radius: 19px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--cyber-border);
+  box-shadow: var(--cyber-shadow);
+  min-width: 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#cybersecurity-projects .cyber-lab-module:hover {
+  border-color: var(--cyber-border-strong);
+  box-shadow: var(--cyber-shadow-hover);
+}
+
+#cybersecurity-projects .cyber-lab-module--wide {
+  grid-column: 1 / -1;
+}
+
+#cybersecurity-projects .cyber-module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#cybersecurity-projects .cyber-module-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+#cybersecurity-projects .cyber-module-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--cyber-pill-bg);
+  color: var(--cyber-primary);
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-module-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+#cybersecurity-projects .cyber-sim-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--cyber-border);
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-btn-sm:hover {
+  background: var(--cyber-pill-bg);
+  border-color: var(--cyber-primary);
+}
+
+#cybersecurity-projects .cyber-btn-sm--primary {
+  background: linear-gradient(120deg, #0ea5e9, #2563eb);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+#cybersecurity-projects .cyber-btn-sm--primary:hover {
+  background: linear-gradient(120deg, #0284c7, #1d4ed8);
+  transform: translateY(-1px);
+}
+
+/* A. Interactive Security Terminal */
+#cybersecurity-projects .cyber-console {
+  border-radius: 14px;
+  background: #081224;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #e2e8f0;
+  font-family: var(--ff-mono, 'JetBrains Mono', monospace);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#cybersecurity-projects .cyber-console-output {
+  height: 195px;
+  overflow-y: auto;
+  padding: 12px 13px;
+  font-size: 0.73rem;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#cybersecurity-projects .cyber-console-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#cybersecurity-projects .cyber-console-line.is-cmd {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+#cybersecurity-projects .cyber-console-line.is-muted {
+  color: #94a3b8;
+}
+
+#cybersecurity-projects .cyber-console-form {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+#cybersecurity-projects .cyber-console-form span {
+  color: #34d399;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+#cybersecurity-projects .cyber-console-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.74rem;
+}
+
+#cybersecurity-projects .cyber-quick-cmds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#cybersecurity-projects .cyber-quick-btn {
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--cyber-border);
+  background: #f5f9ff;
+  color: #1e293b;
+  font-family: var(--ff-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#cybersecurity-projects .cyber-quick-btn:hover {
+  border-color: var(--cyber-primary);
+  color: var(--cyber-primary);
+}
+
+/* B. Network Explorer */
+#cybersecurity-projects .cyber-net-svg-wrap {
+  border-radius: 14px;
+  border: 1px solid var(--cyber-border);
+  background: linear-gradient(155deg, #f8fbff 0%, #eef5ff 100%);
+  padding: 8px;
+  overflow: hidden;
+}
+
+#cybersecurity-projects .cyber-net-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#cybersecurity-projects .cyber-net-node {
+  cursor: pointer;
+}
+
+#cybersecurity-projects .cyber-net-node circle {
+  transition: transform 0.2s ease, stroke-width 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-net-node:hover circle {
+  stroke-width: 3;
+}
+
+#cybersecurity-projects .cyber-net-detail {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5f9ff;
+  border: 1px solid var(--cyber-border);
+  font-size: 0.75rem;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#cybersecurity-projects .cyber-net-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#cybersecurity-projects .cyber-net-detail-head strong {
+  color: #0f172a;
+  font-size: 0.8rem;
+}
+
+/* C. Scan Simulator */
+#cybersecurity-projects .cyber-scan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#cybersecurity-projects .cyber-scan-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2ecf9;
+  overflow: hidden;
+}
+
+#cybersecurity-projects .cyber-scan-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0ea5e9, #2563eb, #7c3aed);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+#cybersecurity-projects .cyber-scan-results {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 185px;
+  overflow-y: auto;
+}
+
+#cybersecurity-projects .cyber-finding-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--cyber-border);
+  background: #f8fbff;
+  font-size: 0.73rem;
+}
+
+#cybersecurity-projects .cyber-sev-badge {
+  font-size: 0.61rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.cyber-sev-critical,
+.cyber-sev-high { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.cyber-sev-medium { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.cyber-sev-low { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+/* D. Hash Intelligence */
+#cybersecurity-projects .cyber-hash-input,
+#cybersecurity-projects .cyber-verify-input,
+#cybersecurity-projects .cyber-chat-input,
+#cybersecurity-projects .cyber-mitre-search,
+#cybersecurity-projects .cyber-ctf-input {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--cyber-border);
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.76rem;
+  outline: none;
+}
+
+#cybersecurity-projects .cyber-hash-input:focus,
+#cybersecurity-projects .cyber-verify-input:focus,
+#cybersecurity-projects .cyber-chat-input:focus,
+#cybersecurity-projects .cyber-mitre-search:focus,
+#cybersecurity-projects .cyber-ctf-input:focus {
+  border-color: var(--cyber-primary);
+  box-shadow: 0 0 0 3px rgba(22, 119, 232, 0.14);
+}
+
+#cybersecurity-projects .cyber-hash-outputs {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#cybersecurity-projects .cyber-hash-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: #f5f9ff;
+  border: 1px solid var(--cyber-border);
+}
+
+#cybersecurity-projects .cyber-hash-alg {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--cyber-primary);
+}
+
+#cybersecurity-projects .cyber-hash-val {
+  font-family: var(--ff-mono, monospace);
+  font-size: 0.68rem;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-verify-status {
+  font-size: 0.71rem;
+  font-weight: 600;
+  min-height: 18px;
+}
+
+/* E. AI Security Assistant */
+#cybersecurity-projects .cyber-chat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 180px;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 12px;
+  background: #f5f9ff;
+  border: 1px solid var(--cyber-border);
+}
+
+#cybersecurity-projects .cyber-chat-msg {
+  max-width: 88%;
+  padding: 8px 11px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  line-height: 1.48;
+}
+
+#cybersecurity-projects .cyber-chat-msg.is-bot {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid var(--cyber-border);
+  color: #0f172a;
+}
+
+#cybersecurity-projects .cyber-chat-msg.is-user {
+  align-self: flex-end;
+  background: linear-gradient(120deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+}
+
+#cybersecurity-projects .cyber-chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+/* --- 4 Additional Security Dashboard Panels --- */
+#cybersecurity-projects .cyber-intel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+#cybersecurity-projects .cyber-cve-list,
+#cybersecurity-projects .cyber-mitre-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+#cybersecurity-projects .cyber-accordion-item {
+  border-radius: 12px;
+  border: 1px solid var(--cyber-border);
+  background: #f8fbff;
+  padding: 9px 11px;
+}
+
+#cybersecurity-projects .cyber-accordion-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+#cybersecurity-projects .cyber-accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+
+#cybersecurity-projects .cyber-accordion-body {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--cyber-border);
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+#cybersecurity-projects .cyber-advisory-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  color: var(--cyber-primary);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-decoration: none;
+}
+
+#cybersecurity-projects .cyber-analytics-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#cybersecurity-projects .cyber-ana-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 26px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+}
+
+#cybersecurity-projects .cyber-ana-label {
+  color: #1e293b;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cybersecurity-projects .cyber-ana-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2ecf9;
+  overflow: hidden;
+}
+
+#cybersecurity-projects .cyber-ana-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9, #2563eb);
+}
+
+#cybersecurity-projects .cyber-ana-val {
+  font-weight: 700;
+  color: #0f172a;
+  text-align: right;
+}
+
+#cybersecurity-projects .cyber-env-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+#cybersecurity-projects .cyber-env-btn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--cyber-border);
+  background: #f5f9ff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#cybersecurity-projects .cyber-env-btn.is-active {
+  background: linear-gradient(120deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* --- 3 Extra Dynamic Sections (Map, Timeline, CTF Arena) --- */
+#cybersecurity-projects .cyber-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+#cybersecurity-projects .cyber-map-wrap {
+  border-radius: 14px;
+  border: 1px solid var(--cyber-border);
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fbff 100%);
+  padding: 8px;
+}
+
+#cybersecurity-projects .cyber-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#cybersecurity-projects .cyber-map-marker {
+  cursor: pointer;
+}
+
+/* SOC telemetry animations (edge packet flow, arc flow, sonar pulse) */
+#cybersecurity-projects .cyber-edge-flow,
+#cybersecurity-projects .cyber-arc-flow {
+  animation: cyberDashFlow 1.6s linear infinite;
+}
+
+@keyframes cyberDashFlow {
+  to { stroke-dashoffset: -14; }
+}
+
+#cybersecurity-projects .cyber-sonar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cyberSonarPulse 2.4s ease-out infinite;
+}
+
+@keyframes cyberSonarPulse {
+  0% { transform: scale(0.75); opacity: 0.7; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+#cybersecurity-projects .cyber-hash-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-family: var(--ff-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  color: #64748b;
+}
+
+#cybersecurity-projects .cyber-hash-meta strong {
+  color: #0f172a;
+}
+
+#cybersecurity-projects .cyber-donut-wrap {
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+#cybersecurity-projects .cyber-donut-svg {
+  width: 94px;
+  height: 94px;
+  display: block;
+}
+
+#cybersecurity-projects .cyber-donut-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+#cybersecurity-projects .cyber-ana-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#cybersecurity-projects .cyber-ana-label i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+#cybersecurity-projects .cyber-mod-code {
+  font-family: var(--ff-mono, 'JetBrains Mono', monospace);
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cybersecurity-projects .cyber-edge-flow,
+  #cybersecurity-projects .cyber-arc-flow,
+  #cybersecurity-projects .cyber-sonar {
+    animation: none !important;
+  }
+}
+
+#cybersecurity-projects .cyber-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+#cybersecurity-projects .cyber-tl-item {
+  position: relative;
+  padding-left: 14px;
+  border-left: 2px solid #bfdbfe;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#cybersecurity-projects .cyber-tl-item::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyber-primary);
+}
+
+#cybersecurity-projects .cyber-tl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#cybersecurity-projects .cyber-tl-date {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--cyber-primary);
+}
+
+#cybersecurity-projects .cyber-tl-item strong {
+  font-size: 0.77rem;
+  color: #0f172a;
+}
+
+#cybersecurity-projects .cyber-tl-item p {
+  margin: 0;
+  font-size: 0.7rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+#cybersecurity-projects .cyber-ctf-card {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--cyber-border);
+  background: #f8fbff;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#cybersecurity-projects .cyber-ctf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#cybersecurity-projects .cyber-ctf-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--cyber-border);
+  background: #ffffff;
+  color: #64748b;
+}
+
+#cybersecurity-projects .cyber-ctf-badge.is-unlocked {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+@media (max-width: 1120px) {
+  #cybersecurity-projects .cyber-extra-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  #cybersecurity-projects .cyber-lab-grid,
+  #cybersecurity-projects .cyber-intel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  #cybersecurity-projects .cyber-lab-module {
+    padding: 13px;
+  }
+
+  #cybersecurity-projects .cyber-hash-row {
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+
+  #cybersecurity-projects .cyber-ana-row {
+    grid-template-columns: 108px minmax(0, 1fr) 24px;
+  }
+}
