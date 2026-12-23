@@ -1,9 +1,8 @@
 /**
- * Runtime Cybersecurity & Ethical Hacking Projects Data (15 Projects)
+ * Runtime Cybersecurity & Ethical Hacking Projects Data
  * -------------------------------------------------------------------
  * Loaded directly by index.html (mirrors `src/data/cybersecurityProjects.ts`).
- * Projects 01-12 have verified GitHub repositories; LogSentry, CloudFence,
- * and APIShield are planned/in-development concepts with no invented URLs.
+ * Projects 01-12 have verified GitHub repositories.
  */
 window.CYBERSECURITY_DATA = {
   projects: [
@@ -323,88 +322,14 @@ window.CYBERSECURITY_DATA = {
       screenshots: [],
       updatedAt: "2026-12-03"
     },
-    {
-      id: "deepfake-detector",
-      number: "15",
-      name: "DeepFake Detector",
-      subtitle: "AI Deepfake Detection (CNN + Transformer)",
-      github: "https://github.com/sriinathh/DeepFakeDetector",
-      status: "Completed",
-      category: "AI Security",
-      focusAreas: ["AI Security", "Security Automation"],
-      filters: ["AI Security", "Web Security"],
-      iconTheme: "violet",
-      iconKey: "radar",
-      iconUrl: "https://api.iconify.design/solar/eye-scan-bold-duotone.svg?color=%23ffffff",
-      description:
-        "AI-powered deepfake detection platform leveraging CNN + Transformer architectures, engineered with Python 3.11+, PyTorch 2.4+, FastAPI, and React 18 / TypeScript.",
-      technologies: ["Python", "PyTorch", "FastAPI", "React 18", "TypeScript", "CNN / ViT"],
-      screenshots: [],
-      updatedAt: "2026-09-29"
-    },
-    {
-      id: "logsentry",
-      number: "16",
-      name: "LogSentry",
-      subtitle: "Proposed Log Ingestion & Anomaly Alerting Engine",
-      github: null,
-      status: "In Development",
-      category: "Security Automation",
-      focusAreas: ["Security Automation", "Network Security", "Vulnerability Assessment"],
-      filters: ["Security Automation", "Network Security"],
-      iconTheme: "blue",
-      iconKey: "layers",
-      iconUrl: "https://api.iconify.design/solar/document-text-bold-duotone.svg?color=%23ffffff",
-      description:
-        "In-development security automation concept focused on structured Linux/container log parsing, rule-based anomaly flagging, and clean audit summaries for local lab environments.",
-      technologies: ["Python", "Linux", "Docker", "Syslog"],
-      screenshots: [],
-      updatedAt: "In Development"
-    },
-    {
-      id: "cloudfence",
-      number: "17",
-      name: "CloudFence",
-      subtitle: "Proposed Cloud Posture & IAM Baseline Auditor",
-      github: null,
-      status: "Planned",
-      category: "Cloud Security",
-      focusAreas: ["Security Automation", "Vulnerability Assessment"],
-      filters: ["Cloud Security", "Security Automation"],
-      iconTheme: "cyan",
-      iconKey: "globe",
-      iconUrl: "https://api.iconify.design/solar/cloud-check-bold-duotone.svg?color=%23ffffff",
-      description:
-        "Planned cloud security utility designed to check IAM least-privilege policies, storage access posture, and containerized baseline configurations in authorized sandbox accounts.",
-      technologies: ["Python", "Docker", "IAM", "Cloud Security"],
-      screenshots: [],
-      updatedAt: "Planned"
-    },
-    {
-      id: "apishield",
-      number: "18",
-      name: "APIShield",
-      subtitle: "Proposed API Security Posture & Auth Checklist Suite",
-      github: null,
-      status: "Planned",
-      category: "Web Security",
-      focusAreas: ["Vulnerability Assessment", "Security Automation"],
-      filters: ["Web Security", "Security Automation"],
-      iconTheme: "indigo",
-      iconKey: "shield",
-      iconUrl: "https://api.iconify.design/solar/shield-network-bold-duotone.svg?color=%23ffffff",
-      description:
-        "Planned API security testing toolkit targeting OWASP API Top 10 posture checks, JWT/auth boundary verification, and rate-limit configuration auditing in local FastAPI labs.",
-      technologies: ["Python", "FastAPI", "OWASP API", "Docker"],
-      screenshots: [],
-      updatedAt: "Planned"
-    }
   ],
 
   focusAreas: [
+    { id: "All Projects", label: "All Projects", icon: "layers" },
     { id: "Kali Linux", label: "Kali Linux", icon: "terminal" },
     { id: "Penetration Testing", label: "Penetration Testing", icon: "target" },
-    { id: "Vulnerability Assessment", label: "Vulnerability Assessment", icon: "bug" },
+    { id: "Web Security", label: "Web Security", icon: "globe" },
+    { id: "Vulnerability Assessment", label: "Vulnerability Analysis", icon: "bug" },
     { id: "Network Security", label: "Network Security", icon: "network" },
     { id: "Security Automation", label: "Security Automation", icon: "cog" },
     { id: "AI Security", label: "AI Security", icon: "brain" },
@@ -474,12 +399,5 @@ window.CYBERSECURITY_DATA = {
       tag: "SOC",
       url: "https://github.com/sriinathh/cyber-dashboard"
     },
-    {
-      project: "LogSentry · CloudFence · APIShield",
-      summary: "Added to upcoming security roadmap",
-      date: "Planned",
-      tag: "Roadmap",
-      url: null
-    }
   ]
 };

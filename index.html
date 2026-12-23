@@ -20529,7 +20529,6 @@
   <link rel="stylesheet" href="./milestones.css">
   <link rel="stylesheet" href="./services-work-availability.css">
   <link rel="stylesheet" href="./cybersecurity-projects.css">
-  <link rel="stylesheet" href="./cybersecurity-lab.css">
 
 </head>
 
@@ -21670,7 +21669,8 @@
           </div>
 
           <h2 class="cyber-heading" id="cyber-heading">
-            Cybersecurity &amp; <span class="cyber-heading-accent">Ethical Hacking</span>
+            <span>Cybersecurity</span>
+            <span class="cyber-heading-accent">&amp; Ethical Hacking</span>
           </h2>
 
           <p class="cyber-subtitle">
@@ -21683,10 +21683,10 @@
         <div class="cyber-hero-visual" aria-label="Kali Linux terminal simulation and cybersecurity illustration">
           <img
             class="cyber-illustration-img"
-            src="assets/cyber-hero-illustration.jpg"
+            src="assets/cyber-hero-reference.png"
             alt="Cybersecurity engineer illustration with Kali Linux emblem and laptop"
-            width="280"
-            height="280"
+            width="948"
+            height="315"
             loading="eager"
             decoding="async"
           >
@@ -21694,22 +21694,20 @@
           <div class="cyber-terminal-card" role="region" aria-label="Interactive Kali Linux workflow preview">
             <div class="cyber-terminal-bar">
               <span class="cyber-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="cyber-terminal-title">srinath@kali: ~/cyber-lab</span>
+              <span class="cyber-terminal-title" id="cyberTermTitle">srinath@kali: ~/VULNEXA</span>
             </div>
             <div class="cyber-terminal-body">
               <div class="cyber-term-prompt">
-                <span>$</span>
-                <span class="cmd" id="cyberTermCmd">vulnexa scan --manifest requirements.lock</span>
+                  <span>srinath@kali:~$</span>
+                  <span class="cmd" id="cyberTermCmd"></span>
                 <span class="cyber-term-cursor" aria-hidden="true"></span>
               </div>
               <ul class="cyber-term-lines" id="cyberTermLines">
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Reconnaissance...</span></li>
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Vulnerability Scan...</span>
-                </li>
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Header &amp; TLS
-                    Audit...</span></li>
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Packet Analysis...</span></li>
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Report Exported</span></li>
+                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Reconnaissance</span></li>
+                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Vulnerability Scan</span></li>
+                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Exploitation</span></li>
+                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Post Exploitation</span></li>
+                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Reporting</span></li>
               </ul>
             </div>
           </div>
@@ -21725,7 +21723,7 @@
                 <line x1="12" y1="19" x2="20" y2="19" />
               </svg>
             </span>
-            <span class="cyber-indicator-copy"><strong>Kali Linux</strong><span>Lab Environment</span></span>
+            <span class="cyber-indicator-copy"><strong>Kali Linux Lab Environment</strong></span>
           </div>
           <div class="cyber-indicator-pill">
             <span class="cyber-indicator-icon" aria-hidden="true">
@@ -21736,7 +21734,7 @@
                 <circle cx="12" cy="12" r="1.5" fill="currentColor" />
               </svg>
             </span>
-            <span class="cyber-indicator-copy"><strong>Penetration Testing</strong><span>Authorized Recon</span></span>
+            <span class="cyber-indicator-copy"><strong>Penetration Testing</strong></span>
           </div>
           <div class="cyber-indicator-pill">
             <span class="cyber-indicator-icon" aria-hidden="true">
@@ -21746,7 +21744,7 @@
                 <path d="m9 12 2 2 4-4" />
               </svg>
             </span>
-            <span class="cyber-indicator-copy"><strong>Vulnerability Assessment</strong><span>CVSS &amp; Audits</span></span>
+            <span class="cyber-indicator-copy"><strong>Vulnerability Assessment</strong></span>
           </div>
           <div class="cyber-indicator-pill">
             <span class="cyber-indicator-icon" aria-hidden="true">
@@ -21756,7 +21754,7 @@
                 <polyline points="8 6 2 12 8 18" />
               </svg>
             </span>
-            <span class="cyber-indicator-copy"><strong>Security Automation</strong><span>CLI &amp; Pipelines</span></span>
+            <span class="cyber-indicator-copy"><strong>Security Automation</strong></span>
           </div>
           <div class="cyber-indicator-pill">
             <span class="cyber-indicator-icon" aria-hidden="true">
@@ -21769,16 +21767,16 @@
                 <path d="M8 20h8" />
               </svg>
             </span>
-            <span class="cyber-indicator-copy"><strong>CTF / Labs</strong><span>Hands-on Practice</span></span>
+            <span class="cyber-indicator-copy"><strong>CTF / Labs</strong></span>
           </div>
         </div>
       </header>
 
-      <!-- Main 3-Column Workspace -->
+      <!-- Main Workspace -->
       <div class="cyber-workspace">
         <!-- Left Sidebar: Focus Areas -->
-        <aside class="cyber-sidebar" aria-label="Cybersecurity focus areas">
-          <div class="cyber-panel">
+        <aside class="cyber-sidebar cyber-left-sidebar" aria-label="Cybersecurity focus areas">
+          <div class="cyber-panel cyber-focus-panel">
             <div class="cyber-panel-heading">
               <h3 class="cyber-panel-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -21792,7 +21790,6 @@
             </div>
             <div class="cyber-focus-list" id="cyberFocusList"></div>
           </div>
-
           <div class="cyber-panel cyber-lab-card">
             <div class="cyber-lab-emblem" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
@@ -21803,12 +21800,11 @@
             </div>
             <div class="cyber-lab-copy">
               <strong><span class="cyber-lab-dot" aria-hidden="true"></span>Kali Linux Lab</strong>
-              <span>My Primary Testing Environment</span>
+              <span>Primary Testing Environment</span>
             </div>
           </div>
 
-          <!-- Live Security Dashboard (below Kali Linux Lab on desktop) -->
-          <div class="cyber-panel cyber-dashboard-card" aria-label="Security portfolio overview dashboard">
+          <div class="cyber-panel cyber-dashboard-card">
             <div class="cyber-dash-block">
               <div class="cyber-panel-heading">
                 <h3 class="cyber-panel-title">
@@ -21816,31 +21812,20 @@
                     stroke-linejoin="round" aria-hidden="true">
                     <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                   </svg>
-                  Live Security Dashboard
+                  Project Dashboard
                 </h3>
-                <span class="cyber-live-pill">Verified</span>
+                <span class="cyber-live-pill">Portfolio</span>
               </div>
               <div class="cyber-metrics-grid" id="cyberMetricsGrid"></div>
             </div>
-
             <div class="cyber-dash-divider" aria-hidden="true"></div>
-
             <div class="cyber-dash-block">
-              <h4 class="cyber-dash-subtitle">
-                Tool Activity
-                <span>Familiarity</span>
-              </h4>
+              <h4 class="cyber-dash-subtitle">Tool Activity <span>Familiarity</span></h4>
               <div class="cyber-tools-list" id="cyberToolsList"></div>
-              <p class="cyber-dash-note">Bars indicate hands-on tool familiarity, not live scan results.</p>
             </div>
-
             <div class="cyber-dash-divider" aria-hidden="true"></div>
-
             <div class="cyber-dash-block">
-              <h4 class="cyber-dash-subtitle">
-                Recent Activity
-                <span>Timeline</span>
-              </h4>
+              <h4 class="cyber-dash-subtitle">Recent Activity <span>Timeline</span></h4>
               <div class="cyber-activity-list" id="cyberActivityList"></div>
             </div>
           </div>
@@ -21869,250 +21854,65 @@
 
           <div class="cyber-grid" id="cyberProjectGrid"></div>
         </div>
-      </div>
 
-      <!-- SECURITY INTELLIGENCE LAB & EXTRA PANELS -->
-      <div class="cyber-lab-section" id="cyberLabRoot">
-        <div class="cyber-subhead">
-          <div class="cyber-subhead-copy">
-            <span class="cyber-subhead-badge">Interactive Utilities</span>
-            <h3>Security Intelligence Lab</h3>
-            <p>Interactive tools, real-time insights and security research utilities.</p>
-          </div>
-        </div>
-
-        <!-- 5 Interactive Feature Cards -->
-        <div class="cyber-lab-grid">
-          <!-- A. Security Terminal -->
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">
-                <span class="cyber-module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                </span>
-                Security Terminal
-              </h4>
-              <button type="button" class="cyber-btn-sm" id="cyberLabConsoleClear">Clear</button>
-            </div>
-            <div class="cyber-console">
-              <div class="cyber-console-output" id="cyberLabConsoleOut" aria-live="polite">
-                <div class="cyber-console-line is-muted">Srinath.dev Security Shell v2.0 — Type 'help' to inspect commands.</div>
+        <!-- Right Column: Security Terminal + AI Security Assistant -->
+        <aside class="cyber-sidebar cyber-right-sidebar" aria-label="Security tools">
+          <section class="cyber-panel cyber-console-panel" aria-labelledby="cyber-console-title">
+            <div class="cyber-console-heading">
+              <div>
+                <span class="cyber-console-status" aria-hidden="true"></span>
+                <h3 id="cyber-console-title">Security Terminal</h3>
               </div>
-              <form class="cyber-console-form" id="cyberLabConsoleForm">
-                <span>$</span>
-                <input type="text" id="cyberLabConsoleInput" class="cyber-console-input" placeholder="help | about | projects | skills | tools | contact" aria-label="Security terminal command input">
-              </form>
+              <span class="cyber-console-mode">DEMO</span>
             </div>
-            <div class="cyber-quick-cmds" aria-label="Quick terminal commands">
-              <button type="button" class="cyber-quick-btn" data-term-cmd="help">help</button>
-              <button type="button" class="cyber-quick-btn" data-term-cmd="about">about</button>
-              <button type="button" class="cyber-quick-btn" data-term-cmd="projects">projects</button>
-              <button type="button" class="cyber-quick-btn" data-term-cmd="skills">skills</button>
-              <button type="button" class="cyber-quick-btn" data-term-cmd="tools">tools</button>
-              <button type="button" class="cyber-quick-btn" data-term-cmd="contact">contact</button>
+            <div class="cyber-console-screen" id="cyberTerminalOutput" role="log" aria-live="polite">
+              <div><span class="cyber-console-prompt">srinath@kali</span><span class="cyber-console-dim">:</span><span class="cyber-console-path">~</span><span>$</span> <span>Welcome to Srinath Security Lab</span></div>
+              <div class="cyber-console-muted">Type <span>help</span> or run the demo.</div>
             </div>
-          </article>
-
-          <!-- B. Network Explorer -->
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">
-                <span class="cyber-module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4"/><path d="M5 16v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg>
-                </span>
-                Network Explorer
-              </h4>
-              <span class="cyber-sim-tag">Simulated Topology</span>
-            </div>
-            <div class="cyber-net-svg-wrap">
-              <svg class="cyber-net-svg" id="cyberNetSvg" viewBox="0 0 560 225" role="img" aria-label="Interactive lab network topology"></svg>
-            </div>
-            <div class="cyber-net-detail" id="cyberNetDetail" aria-live="polite"></div>
-          </article>
-
-          <!-- C. Scan Simulator -->
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">
-                <span class="cyber-module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 17 7"/></svg>
-                </span>
-                Scan Simulator
-              </h4>
-              <span class="cyber-sim-tag">Lab Simulation</span>
-            </div>
-            <div class="cyber-scan-controls">
-              <button type="button" class="cyber-btn-sm cyber-btn-sm--primary" id="cyberScanStart">Start Scan</button>
-              <button type="button" class="cyber-btn-sm" id="cyberScanDownload" disabled>Download Sample Report</button>
-              <span id="cyberScanStatus" style="font-size:0.71rem;color:#64748b;">Ready — runs simulated lab checks only.</span>
-            </div>
-            <div class="cyber-scan-track">
-              <div class="cyber-scan-fill" id="cyberScanBar"></div>
-            </div>
-            <div class="cyber-scan-results" id="cyberScanResults" aria-live="polite"></div>
-          </article>
-
-          <!-- D. Hash Intelligence -->
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">
-                <span class="cyber-module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
-                </span>
-                Hash Intelligence
-              </h4>
-              <span class="cyber-sim-tag">Web Crypto + MD5</span>
-            </div>
-            <input type="text" id="cyberHashInput" class="cyber-hash-input" value="Srinath.dev" placeholder="Enter text to compute SHA-256, SHA-1 &amp; MD5..." aria-label="Text to hash">
-            <div class="cyber-hash-outputs">
-              <div class="cyber-hash-row">
-                <span class="cyber-hash-alg">SHA-256</span>
-                <span class="cyber-hash-val" id="cyberHashSha256"></span>
-                <button type="button" class="cyber-btn-sm" data-copy-target="cyberHashSha256">Copy</button>
-              </div>
-              <div class="cyber-hash-row">
-                <span class="cyber-hash-alg">SHA-1</span>
-                <span class="cyber-hash-val" id="cyberHashSha1"></span>
-                <button type="button" class="cyber-btn-sm" data-copy-target="cyberHashSha1">Copy</button>
-              </div>
-              <div class="cyber-hash-row">
-                <span class="cyber-hash-alg">MD5</span>
-                <span class="cyber-hash-val" id="cyberHashMd5"></span>
-                <button type="button" class="cyber-btn-sm" data-copy-target="cyberHashMd5">Copy</button>
-              </div>
-            </div>
-            <input type="text" id="cyberHashVerify" class="cyber-verify-input" placeholder="Verify against an expected hash..." aria-label="Verify hash">
-            <div class="cyber-hash-meta" id="cyberHashMeta" aria-live="polite"></div>
-            <div class="cyber-verify-status" id="cyberHashVerifyStatus" aria-live="polite"></div>
-          </article>
-
-          <!-- E. AI Security Assistant -->
-          <article class="cyber-lab-module cyber-lab-module--wide">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">
-                <span class="cyber-module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </span>
-                AI Security Assistant
-              </h4>
-              <span class="cyber-sim-tag">MOD-05 // COPILOT</span>
-            </div>
-            <div class="cyber-chat-box" id="cyberChatBox" aria-live="polite">
-              <div class="cyber-chat-msg is-bot">Ask me about any of my 18 cybersecurity projects, technologies (Go, Python, C++20, React, Django, PyTorch), or upcoming roadmap tools!</div>
-            </div>
-            <div class="cyber-quick-cmds">
-              <button type="button" class="cyber-quick-btn" data-chat-ask="Explain VULNEXA">Explain VULNEXA</button>
-              <button type="button" class="cyber-quick-btn" data-chat-ask="What does Social-Phish do?">What does Social-Phish do?</button>
-              <button type="button" class="cyber-quick-btn" data-chat-ask="Which projects use Python?">Which projects use Python?</button>
-              <button type="button" class="cyber-quick-btn" data-chat-ask="What is planned or in development?">Planned projects?</button>
-            </div>
-            <form class="cyber-chat-form" id="cyberChatForm">
-              <input type="text" id="cyberChatInput" class="cyber-chat-input" placeholder="Ask about VULNEXA, SENTRIX, NetScope, VAULTX, Social-Phish..." aria-label="Ask AI Security Assistant">
-              <button type="submit" class="cyber-btn-sm cyber-btn-sm--primary">Ask</button>
+            <form class="cyber-console-form" id="cyberTerminalForm">
+              <label class="cyber-console-input-wrap" for="cyberTerminalInput">
+                <span class="cyber-console-prompt">srinath@kali</span><span class="cyber-console-dim">:</span><span class="cyber-console-path">~</span><span>$</span>
+                <input id="cyberTerminalInput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command">
+              </label>
             </form>
-          </article>
-        </div>
-
-        <!-- 4 Additional Security Dashboard Panels -->
-        <div class="cyber-intel-grid">
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">
-                <span class="cyber-module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </span>
-                Vulnerability Intelligence Feed
-              </h4>
-              <button type="button" class="cyber-btn-sm" id="cyberCveRefresh">Refresh NVD</button>
+            <div class="cyber-console-actions">
+              <button type="button" id="cyberTerminalDemo">Run Demo</button>
+              <button type="button" id="cyberTerminalExamples">Examples</button>
+              <button type="button" id="cyberTerminalClear">Clear</button>
             </div>
-            <div id="cyberCveStatus" style="font-size:0.69rem;color:#64748b;">Verified public CVE advisories (NVD).</div>
-            <div class="cyber-cve-list" id="cyberCveList"></div>
-          </article>
+          </section>
 
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">
-                <span class="cyber-module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                </span>
-                MITRE ATT&amp;CK Explorer
-              </h4>
-              <span class="cyber-sim-tag">Tactics &amp; Mapping</span>
-            </div>
-            <input type="search" id="cyberMitreSearch" class="cyber-mitre-search" placeholder="Filter tactics, techniques or linked projects..." aria-label="Filter MITRE ATT&CK techniques">
-            <div class="cyber-mitre-list" id="cyberMitreList"></div>
-          </article>
-
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">
-                <span class="cyber-module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                </span>
-                Project Analytics
-              </h4>
-              <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <button type="button" class="cyber-btn-sm cyber-btn-sm--primary" data-analytics-mode="categories">Categories</button>
-                <button type="button" class="cyber-btn-sm" data-analytics-mode="tech">Stack</button>
-                <button type="button" class="cyber-btn-sm" data-analytics-mode="status">Status</button>
+          <section class="cyber-panel cyber-assistant-panel" aria-labelledby="cyber-assistant-title">
+            <div class="cyber-assistant-heading">
+              <div class="cyber-assistant-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
               </div>
-            </div>
-            <div class="cyber-analytics-bars" id="cyberAnalyticsBars"></div>
-          </article>
-
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">
-                <span class="cyber-module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/></svg>
-                </span>
-                Lab Environment
-              </h4>
-              <span class="cyber-sim-tag">Click a tool</span>
-            </div>
-            <div class="cyber-env-pills" id="cyberEnvPills"></div>
-            <div class="cyber-net-detail" id="cyberEnvDetail" aria-live="polite"></div>
-          </article>
-        </div>
-
-        <!-- 3 Extra Dynamic Sections -->
-        <div class="cyber-extra-grid">
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">Global Cyber Threat Map</h4>
-              <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <button type="button" class="cyber-btn-sm cyber-btn-sm--primary" data-map-sev="All">All</button>
-                <button type="button" class="cyber-btn-sm" data-map-sev="High">High</button>
-                <button type="button" class="cyber-btn-sm" data-map-sev="Medium">Med</button>
-                <button type="button" class="cyber-btn-sm" data-map-sev="Low">Low</button>
+              <div>
+                <h3 id="cyber-assistant-title">AI Security Assistant</h3>
+                <span><i aria-hidden="true"></i> Local demo online</span>
               </div>
+              <button type="button" id="cyberAssistantClear" aria-label="Clear chat" title="Clear chat">&times;</button>
             </div>
-            <div class="cyber-map-wrap">
-              <svg class="cyber-map-svg" id="cyberThreatMapSvg" viewBox="0 0 560 220" role="img" aria-label="Sample global threat map"></svg>
+            <div class="cyber-assistant-chat" id="cyberAssistantChat" role="log" aria-live="polite">
+              <div class="cyber-chat-message is-assistant"><strong>Assistant</strong><p>Ask me about my projects, Kali Linux, OSINT, or OWASP security topics.</p></div>
             </div>
-            <div class="cyber-net-detail" id="cyberThreatMapDetail" aria-live="polite"></div>
-          </article>
+            <div class="cyber-suggested-questions" id="cyberSuggestedQuestions" aria-label="Suggested questions">
+              <button type="button">What is VULNEXA?</button>
+              <button type="button">Explain OSINT.</button>
+              <button type="button">Kali Linux setup.</button>
+              <button type="button">OWASP Top 10.</button>
+              <button type="button">Best pentest tools.</button>
+              <button type="button">Explain my projects.</button>
+            </div>
+            <form class="cyber-assistant-form" id="cyberAssistantForm">
+              <input id="cyberAssistantInput" type="text" placeholder="Ask about cybersecurity..." aria-label="Ask the AI security assistant">
+              <button type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
+          </section>
+        </aside>
 
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">Security Research Timeline</h4>
-              <span class="cyber-sim-tag">Verified Dates</span>
-            </div>
-            <div class="cyber-timeline-list" id="cyberTimelineList"></div>
-          </article>
-
-          <article class="cyber-lab-module">
-            <div class="cyber-module-header">
-              <h4 class="cyber-module-title">CTF Challenge Arena</h4>
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="cyber-sim-tag" id="cyberCtfScore">0 / 80 pts</span>
-                <button type="button" class="cyber-btn-sm" id="cyberCtfReset">Reset</button>
-              </div>
-            </div>
-            <div class="cyber-ctf-badges" id="cyberCtfBadges"></div>
-            <div style="display:flex;flex-direction:column;gap:8px;max-height:230px;overflow-y:auto;" id="cyberCtfContainer"></div>
-          </article>
-        </div>
       </div>
 
       <!-- Full-Width Bottom Project Highlights Strip -->
@@ -22494,100 +22294,102 @@
   <div class="section-divider"></div>
 
   <!-- ACHIEVEMENTS -->
-  <section id="achievements" class="milestones-section reveal" data-presentation="hero-cards"
-    aria-labelledby="milestones-title">
+  <section id="achievements" class="milestones-section reveal" aria-labelledby="milestones-title">
     <div class="milestones-backdrop" aria-hidden="true">
-      <span class="milestones-wave milestones-wave-left"></span>
-      <span class="milestones-wave milestones-wave-right"></span>
-      <span class="milestones-grid"></span>
+      <svg class="milestones-wave-svg milestones-wave-left" viewBox="0 0 600 220" fill="none" preserveAspectRatio="none">
+        <path d="M-40 160 C120 40, 260 210, 460 80 C520 40, 580 70, 640 30" stroke="url(#msWaveGradA)" stroke-width="1.4" opacity="0.65"/>
+        <path d="M-40 185 C140 70, 280 220, 480 105 C540 70, 590 95, 640 60" stroke="url(#msWaveGradB)" stroke-width="1" opacity="0.4"/>
+        <path d="M-40 135 C100 10, 240 180, 440 55 C510 15, 570 45, 640 10" stroke="url(#msWaveGradA)" stroke-width="0.9" opacity="0.32"/>
+        <defs>
+          <linearGradient id="msWaveGradA" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#a855f7"/>
+            <stop offset="55%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="msWaveGradB" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#c084fc"/>
+            <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <svg class="milestones-wave-svg milestones-wave-right" viewBox="0 0 600 220" fill="none" preserveAspectRatio="none">
+        <path d="M-40 140 C120 20, 280 190, 480 65 C540 30, 590 60, 640 20" stroke="url(#msWaveGradR)" stroke-width="1.3" opacity="0.55"/>
+        <path d="M-40 175 C130 60, 300 215, 500 95 C560 60, 600 80, 640 50" stroke="url(#msWaveGradR)" stroke-width="0.9" opacity="0.32"/>
+        <defs>
+          <linearGradient id="msWaveGradR" x1="600" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="55%" stop-color="#818cf8"/>
+            <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
     </div>
+
     <div class="milestones-shell">
       <header class="milestones-header">
         <div class="milestones-kicker">
-          <span aria-hidden="true">✦</span>
-          <span>Milestones &amp; Honors</span>
+          <span class="milestones-kicker-line" aria-hidden="true"></span>
+          <span>MILESTONES &amp; HONORS</span>
+          <span class="milestones-kicker-line" aria-hidden="true"></span>
         </div>
-        <h2 id="milestones-title">Milestones <span>&amp; Honors</span></h2>
+        <h2 id="milestones-title">Achievements &amp; <span class="milestones-title-accent">Recognition</span></h2>
         <p>Recognitions, projects, and key highlights from my learning and building journey.</p>
       </header>
 
-      <div class="milestones-main-grid">
-        <aside class="milestones-profile-card" aria-label="Professional profile">
-          <div class="milestones-profile-accent" aria-hidden="true"></div>
-          <div class="milestones-profile-photo-wrap">
-            <img id="milestonesProfilePhoto" alt="" width="1742" height="903" loading="lazy" decoding="async">
-            <span class="milestones-linkedin-mark" aria-hidden="true">in</span>
-          </div>
-          <h3 id="milestonesProfileName"></h3>
-          <p class="milestones-profile-headline" id="milestonesProfileHeadline"></p>
-          <p class="milestones-profile-location"><span aria-hidden="true">⌖</span><span
-              id="milestonesProfileLocation"></span></p>
-          <p class="milestones-profile-intro" id="milestonesProfileIntro"></p>
-          <div class="milestones-profile-actions" id="milestonesProfileActions"></div>
-          <div class="milestones-social-links" id="milestonesSocialLinks" role="group" aria-label="Social profiles">
-          </div>
-        </aside>
+      <!-- 4 Achievement Statistics Cards -->
+      <div class="milestones-stat-grid" id="milestonesStats" aria-label="Achievement statistics"></div>
 
-        <div class="milestones-center-column">
-          <div class="milestones-stat-grid" id="milestonesStats" aria-label="Achievement statistics"></div>
+      <!-- Featured Achievement Card -->
+      <article class="milestones-featured-card" id="milestonesFeatured" aria-label="Featured Achievement"></article>
 
-          <section class="milestones-achievement-panel" aria-labelledby="milestones-achievement-heading">
-            <div class="milestones-panel-heading">
-              <div>
-                <h3 id="milestones-achievement-heading"><span aria-hidden="true">✦</span> Featured Achievements</h3>
-                <p>Selected wins, work, and learning milestones</p>
-              </div>
-              <button class="milestones-view-all" type="button" data-achievement-filter="all">View all <span
-                  aria-hidden="true">→</span></button>
-            </div>
-            <div class="milestones-filter-list" id="milestonesFilters" role="group" aria-label="Filter achievements">
-            </div>
-            <div class="milestones-carousel" id="milestonesCarousel" aria-label="Featured achievements carousel">
-              <button class="milestones-carousel-arrow" type="button" data-carousel-direction="-1"
-                aria-label="Previous achievements">‹</button>
-              <div class="milestones-carousel-viewport" id="milestonesCarouselViewport" tabindex="0"
-                aria-label="Achievement cards; use arrow keys to navigate">
-                <div class="milestones-carousel-track" id="milestonesCarouselTrack"></div>
-              </div>
-              <button class="milestones-carousel-arrow" type="button" data-carousel-direction="1"
-                aria-label="Next achievements">›</button>
-            </div>
-            <div class="milestones-carousel-footer">
-              <div class="milestones-pagination" id="milestonesPagination" role="group"
-                aria-label="Achievement carousel pages"></div>
-              <p class="milestones-carousel-status" id="milestonesCarouselStatus" aria-live="polite"></p>
-            </div>
-          </section>
+      <!-- Achievement Collection -->
+      <section class="milestones-block" aria-labelledby="milestones-achievement-heading">
+        <div class="milestones-block-head">
+          <h3 class="milestones-block-title" id="milestones-achievement-heading">
+            <span class="milestones-heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1-2-2V5h4"/><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>
+            </span>
+            <span>Achievement Collection</span>
+            <span class="ms-ach-count" id="milestonesCollectionCount" aria-live="polite"></span>
+          </h3>
+          <div class="milestones-filter-list" id="milestonesFilters" role="group" aria-label="Filter achievements"></div>
         </div>
-
-        <aside class="milestones-cert-panel" aria-labelledby="milestones-cert-heading">
-          <div class="milestones-panel-heading milestones-cert-heading">
-            <div>
-              <h3 id="milestones-cert-heading"><span aria-hidden="true">✧</span> Certifications &amp; Honors</h3>
-              <p>Credential details and availability</p>
-            </div>
-          </div>
-          <div class="milestones-cert-list" id="milestonesCertifications"></div>
-          <p class="milestones-cert-note">Certificate files and verification links are shown only when available.</p>
-        </aside>
-      </div>
-
-      <section class="milestones-journey-panel" aria-labelledby="milestones-journey-heading">
-        <div class="milestones-journey-heading">
-          <h3 id="milestones-journey-heading"><span aria-hidden="true">▥</span> My Journey Timeline</h3>
-          <p><span aria-hidden="true">↗</span> A quick look at key milestones</p>
-        </div>
-        <ol class="milestones-timeline" id="milestonesTimeline"></ol>
+        <div class="milestones-collection-grid" id="milestonesCollection" aria-live="polite"></div>
       </section>
 
-      <section class="milestones-style-panel" aria-labelledby="milestones-style-heading">
-        <div class="milestones-style-heading">
-          <h3 id="milestones-style-heading"><span aria-hidden="true">✦</span> More Styles for Your Portfolio</h3>
-          <p>Choose a presentation; your honors and links stay the same.</p>
+      <!-- Certifications & Honors -->
+      <section class="milestones-block" aria-labelledby="milestones-cert-heading">
+        <div class="milestones-block-head">
+          <h3 class="milestones-block-title" id="milestones-cert-heading">
+            <span class="milestones-heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </span>
+            <span>Certifications &amp; Honors</span>
+          </h3>
+          <button class="milestones-view-all-btn" type="button" id="milestonesViewAllCerts">
+            <span>View All</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
         </div>
-        <div class="milestones-style-options" id="milestonesStyleOptions" role="group"
-          aria-label="Milestones presentation style"></div>
-        <p class="milestones-style-status" id="milestonesStyleStatus" aria-live="polite"></p>
+        <div class="milestones-cert-grid" id="milestonesCertifications"></div>
+      </section>
+
+      <!-- My Journey Timeline -->
+      <section class="milestones-block milestones-journey-block" aria-labelledby="milestones-journey-heading">
+        <div class="milestones-block-head">
+          <h3 class="milestones-block-title" id="milestones-journey-heading">
+            <span class="milestones-heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </span>
+            <span>My Journey Timeline</span>
+          </h3>
+        </div>
+        <div class="milestones-timeline-wrap">
+          <div class="milestones-timeline-track" aria-hidden="true">
+            <span class="milestones-timeline-progress" id="milestonesTimelineProgress"></span>
+          </div>
+          <ol class="milestones-timeline" id="milestonesTimeline"></ol>
+        </div>
       </section>
     </div>
   </section>
@@ -22596,7 +22398,7 @@
     <div class="milestones-modal-backdrop" data-modal-dismiss></div>
     <section class="milestones-dialog" role="dialog" aria-modal="true" aria-labelledby="milestonesModalTitle"
       aria-describedby="milestonesModalDescription" tabindex="-1">
-      <button class="milestones-modal-close" type="button" aria-label="Close details">×</button>
+      <button class="milestones-modal-close" type="button" aria-label="Close details">&times;</button>
       <div class="milestones-modal-preview" id="milestonesModalPreview"></div>
       <p class="milestones-modal-eyebrow" id="milestonesModalEyebrow"></p>
       <h3 id="milestonesModalTitle"></h3>
@@ -22635,7 +22437,7 @@
                 <p class="sw-panel-kicker">Let's work together</p>
                 <h3 id="sw-availability-heading">Work Availability</h3>
               </div>
-              <span class="sw-status-indicator" id="swStatusIndicator" aria-hidden="true"></span>
+              <span class="sw-status-indicator" id="swStatusIndicator" aria-hidden="true" data-state="not-configured"></span>
             </div>
             <div class="sw-status-line">
               <span>Current status</span>
@@ -26893,8 +26695,6 @@
   </div>
   <script src="./cybersecurity-projects-data.js"></script>
   <script src="./cybersecurity-projects.js"></script>
-  <script src="./cybersecurity-lab-data.js"></script>
-  <script src="./cybersecurity-lab.js"></script>
 </body>
 
 </html>

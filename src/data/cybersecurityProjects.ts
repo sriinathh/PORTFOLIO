@@ -1,12 +1,8 @@
 /**
- * Centralized Cybersecurity & Ethical Hacking Projects Configuration (15 Projects)
+ * Centralized Cybersecurity & Ethical Hacking Projects Configuration
  * ------------------------------------------------------------------------------
  * Uses your exact Cloudinary screenshot URLs for projects 01-09 & 11.
- * VAULTX, Social-Phish, LogSentry, CloudFence, and APIShield use clean
- * placeholders until screenshots are supplied.
- *
- * LogSentry, CloudFence, and APIShield are proposed/in-development projects
- * with no invented GitHub URLs, demos, or screenshots.
+ * VAULTX and Social-Phish use clean placeholders until screenshots are supplied.
  *
  * NOTE: Keep `cybersecurity-projects-data.js` in sync with this file so changes
  * appear live in the static HTML/JS portfolio.
@@ -399,82 +395,6 @@ export const CYBERSECURITY_PROJECTS: CybersecurityProject[] = [
     screenshots: [],
     updatedAt: "2026-12-03",
   },
-  {
-    id: "deepfake-detector",
-    number: "15",
-    name: "DeepFake Detector",
-    subtitle: "AI Deepfake Detection (CNN + Transformer)",
-    github: "https://github.com/sriinathh/DeepFakeDetector",
-    status: "Completed",
-    category: "AI Security",
-    focusAreas: ["AI Security", "Security Automation"],
-    filters: ["AI Security", "Web Security"],
-    iconTheme: "violet",
-    iconKey: "radar",
-    iconUrl: "https://api.iconify.design/solar/eye-scan-bold-duotone.svg?color=%23ffffff",
-    description:
-      "AI-powered deepfake detection platform leveraging CNN + Transformer architectures, engineered with Python 3.11+, PyTorch 2.4+, FastAPI, and React 18 / TypeScript.",
-    technologies: ["Python", "PyTorch", "FastAPI", "React 18", "TypeScript", "CNN / ViT"],
-    screenshots: [],
-    updatedAt: "2026-09-29",
-  },
-  {
-    id: "logsentry",
-    number: "16",
-    name: "LogSentry",
-    subtitle: "Proposed Log Ingestion & Anomaly Alerting Engine",
-    github: null,
-    status: "In Development",
-    category: "Security Automation",
-    focusAreas: ["Security Automation", "Network Security", "Vulnerability Assessment"],
-    filters: ["Security Automation", "Network Security"],
-    iconTheme: "blue",
-    iconKey: "layers",
-    iconUrl: "https://api.iconify.design/solar/document-text-bold-duotone.svg?color=%23ffffff",
-    description:
-      "In-development security automation concept focused on structured Linux/container log parsing, rule-based anomaly flagging, and clean audit summaries for local lab environments.",
-    technologies: ["Python", "Linux", "Docker", "Syslog"],
-    screenshots: [],
-    updatedAt: "In Development",
-  },
-  {
-    id: "cloudfence",
-    number: "17",
-    name: "CloudFence",
-    subtitle: "Proposed Cloud Posture & IAM Baseline Auditor",
-    github: null,
-    status: "Planned",
-    category: "Cloud Security",
-    focusAreas: ["Security Automation", "Vulnerability Assessment"],
-    filters: ["Cloud Security", "Security Automation"],
-    iconTheme: "cyan",
-    iconKey: "globe",
-    iconUrl: "https://api.iconify.design/solar/cloud-check-bold-duotone.svg?color=%23ffffff",
-    description:
-      "Planned cloud security utility designed to check IAM least-privilege policies, storage access posture, and containerized baseline configurations in authorized sandbox accounts.",
-    technologies: ["Python", "Docker", "IAM", "Cloud Security"],
-    screenshots: [],
-    updatedAt: "Planned",
-  },
-  {
-    id: "apishield",
-    number: "18",
-    name: "APIShield",
-    subtitle: "Proposed API Security Posture & Auth Checklist Suite",
-    github: null,
-    status: "Planned",
-    category: "Web Security",
-    focusAreas: ["Vulnerability Assessment", "Security Automation"],
-    filters: ["Web Security", "Security Automation"],
-    iconTheme: "indigo",
-    iconKey: "shield",
-    iconUrl: "https://api.iconify.design/solar/shield-network-bold-duotone.svg?color=%23ffffff",
-    description:
-      "Planned API security testing toolkit targeting OWASP API Top 10 posture checks, JWT/auth boundary verification, and rate-limit configuration auditing in local FastAPI labs.",
-    technologies: ["Python", "FastAPI", "OWASP API", "Docker"],
-    screenshots: [],
-    updatedAt: "Planned",
-  },
 ];
 
 export const TOOL_FAMILIARITY: ToolFamiliarityItem[] = [
@@ -521,12 +441,5 @@ export const RECENT_CYBER_ACTIVITY: CyberActivityItem[] = [
     date: "Dec 19, 2026",
     tag: "Crypto",
     url: "https://github.com/sriinathh/NOCTRYX",
-  },
-  {
-    project: "LogSentry / CloudFence / APIShield",
-    summary: "Added to upcoming security roadmap",
-    date: "Planned",
-    tag: "Roadmap",
-    url: null,
   },
 ];

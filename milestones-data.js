@@ -11,33 +11,61 @@ window.srinathMilestones = {
     resume: './Resume.pdf'
   },
   statistics: [
-    { label: 'Projects Built', value: 10, suffix: '+', icon: '</>', note: 'Projects featured in this portfolio' },
-    { label: 'Hackathon Wins', value: 1, suffix: '', icon: '🏆', note: 'BITS Pilani · 1st place' },
-    { label: 'Certifications', value: 2, suffix: ' listed', icon: '✦', note: 'Certificate proof is not available here' },
-    { label: 'DSA Problems Solved', value: 300, suffix: '+', icon: '⌘', note: 'LeetCode and Coding Ninjas' }
+    { label: 'Projects Built', value: 10, suffix: '+', iconKey: 'code', note: 'Projects featured in this portfolio' },
+    { label: 'Hackathon Win', value: 1, suffix: '', iconKey: 'trophy', note: 'BITS Pilani · 1st place' },
+    { label: 'Certifications', value: 2, suffix: '', iconKey: 'cert', note: 'MongoDB & Microsoft credentials listed' },
+    { label: 'DSA Problems Solved', value: 300, suffix: '+', iconKey: 'layers', note: 'LeetCode and Coding Ninjas' }
   ],
+  featured: {
+    id: 'bits-pilani-winner',
+    eyebrow: 'Featured Achievement',
+    titleMain: 'BITS Pilani National',
+    titleLine2: 'AI/ML Hackathon –',
+    titleAccent: 'Winner',
+    fullTitle: 'BITS Pilani National AI/ML Hackathon – Winner',
+    description:
+      'Won first place with an AI-driven solution, taking the idea from system design through a working prototype and live demonstration.',
+    details:
+      'Recognized for AI/ML innovation, system design, and rapid prototyping with a working prototype and live demonstration at the BITS Pilani National AI/ML Hackathon.',
+    date: 'Oct 2024',
+    categoryLabel: 'Hackathon',
+    rankLabel: 'Winner',
+    tags: ['AI/ML', 'Rapid Prototyping', '1st Place'],
+    trophyImage: './assets/achievements-trophy.jpg',
+    previewFile: null,
+    downloadFile: null,
+    verificationUrl: null,
+    issuer: 'BITS Pilani',
+    credentialId: null
+  },
   achievements: [
     {
       id: 'bits-pilani-winner',
       type: 'achievement',
+      featuredInRow: true,
       category: 'hackathons',
       categoryLabel: 'Hackathon',
-      icon: '🏆',
+      date: 'Oct 2024',
+      iconKey: 'trophy',
+      tone: 'gold',
       badge: '1st Place Winner',
-      title: 'BITS Pilani National AI/ML Hackathon Winner',
-      description: 'Won first place with an AI-driven solution, taking the idea from system design through a working prototype and live demonstration.',
-      details: 'Recognized for AI/ML innovation and rapid prototyping at the BITS Pilani hackathon.',
+      title: 'BITS Pilani National AI/ML Hackathon – Winner',
+      description: 'Won first place with an AI-driven solution, from system design to a working prototype.',
+      details: 'Recognized for AI/ML innovation and rapid prototyping at the BITS Pilani National AI/ML Hackathon.',
       tags: ['AI/ML', 'Rapid Prototyping', '1st Place']
     },
     {
       id: 'smartsensrty-safety',
       type: 'achievement',
-      category: 'other',
-      categoryLabel: 'Featured Project',
-      icon: '📱',
+      featuredInRow: true,
+      category: 'projects',
+      categoryLabel: 'Project',
+      date: '2024',
+      iconKey: 'shield',
+      tone: 'blue',
       badge: 'Safety Technology',
-      title: 'SmartSensrty — Real-Time Safety System',
-      description: 'A personal safety application built around low-latency location telemetry and rapid emergency alerting.',
+      title: 'SmartSensrty – Real-Time Safety System',
+      description: 'A personal safety application with real-time location tracking and emergency alerting.',
       details: 'The portfolio describes background location telemetry, multi-channel alerts, and native Android resilience.',
       tags: ['Live Telemetry', 'Android', 'Personal Safety'],
       link: 'https://github.com/sriinathh/SmartSensrty',
@@ -46,9 +74,12 @@ window.srinathMilestones = {
     {
       id: 'tcs-codevita-season-xiii',
       type: 'achievement',
+      featuredInRow: true,
       category: 'competitions',
       categoryLabel: 'Competition',
-      icon: '⌘',
+      date: '2024',
+      iconKey: 'code',
+      tone: 'purple',
       badge: 'Global Rank 2934',
       title: 'TCS CodeVita Season XIII',
       description: 'Achieved global rank 2934 in TCS CodeVita Season XIII.',
@@ -58,9 +89,12 @@ window.srinathMilestones = {
     {
       id: 'dsa-problems-solved',
       type: 'achievement',
+      featuredInRow: false,
       category: 'other',
-      categoryLabel: 'Problem Solving',
-      icon: '🧩',
+      categoryLabel: 'Other Honor',
+      date: 'Ongoing',
+      iconKey: 'layers',
+      tone: 'cyan',
       badge: '300+ Solved',
       title: '300+ DSA Problems Solved',
       description: 'Solved more than 300 problems across LeetCode and Coding Ninjas, practicing algorithms and time/space optimization.',
@@ -70,9 +104,12 @@ window.srinathMilestones = {
     {
       id: 'open-source-builder',
       type: 'achievement',
-      category: 'open-source',
+      featuredInRow: false,
+      category: 'other',
       categoryLabel: 'Open Source',
-      icon: '◈',
+      date: '2025',
+      iconKey: 'users',
+      tone: 'green',
       badge: 'Project Contributions',
       title: 'Building and Sharing Open-Source Software',
       description: 'Develops and publishes full-stack, AI, and cybersecurity projects for others to explore.',
@@ -86,7 +123,7 @@ window.srinathMilestones = {
     {
       id: 'mongodb-associate-developer',
       category: 'certifications',
-      icon: '🍃',
+      orgKey: 'mongodb',
       title: 'MongoDB Certified Associate Developer (C100DEV)',
       issuer: 'MongoDB',
       issueDate: null,
@@ -94,12 +131,12 @@ window.srinathMilestones = {
       verificationUrl: null,
       previewFile: null,
       downloadFile: null,
-      details: 'The credential title was supplied, but its certificate file, issue date, credential ID, and verification URL are not available in the portfolio.'
+      details: 'The credential title was supplied, but its certificate file, issue date, credential ID, and verification URL are not available in the portfolio yet.'
     },
     {
       id: 'microsoft-generative-ai',
       category: 'certifications',
-      icon: '▦',
+      orgKey: 'microsoft',
       title: 'Microsoft Fundamentals of Generative AI',
       issuer: 'Microsoft',
       issueDate: null,
@@ -107,65 +144,70 @@ window.srinathMilestones = {
       verificationUrl: null,
       previewFile: null,
       downloadFile: null,
-      details: 'The credential title was supplied, but its certificate file, issue date, credential ID, and verification URL are not available in the portfolio.'
+      details: 'The credential title was supplied, but its certificate file, issue date, credential ID, and verification URL are not available in the portfolio yet.'
     },
     {
       id: 'tcs-codevita-recognition',
       category: 'competitions',
-      icon: '⌘',
-      title: 'TCS CodeVita Season XIII — Global Rank 2934',
-      issuer: 'TCS CodeVita',
+      orgKey: 'tcs',
+      title: 'TCS CodeVita Season XIII',
+      issuer: 'TCS',
       issueDate: null,
       credentialId: null,
       verificationUrl: null,
       previewFile: null,
       downloadFile: null,
-      details: 'Competition recognition supplied in the request. No certificate file, issue date, credential ID, or verification URL is available in the portfolio.'
+      details: 'Competition recognition (Global Rank 2934). No certificate file, issue date, credential ID, or verification URL is available in the portfolio yet.'
     },
     {
       id: 'bits-pilani-hackathon',
       category: 'hackathons',
-      icon: '🏆',
-      title: 'BITS Pilani National AI/ML Hackathon — Winner',
+      orgKey: 'bits-pilani',
+      title: 'BITS Pilani National AI/ML Hackathon',
       issuer: 'BITS Pilani',
-      issueDate: null,
+      issueDate: 'Oct 2024',
       credentialId: null,
       verificationUrl: null,
       previewFile: null,
       downloadFile: null,
-      details: 'Hackathon recognition carried over from the existing portfolio. No certificate file, issue date, credential ID, or verification URL is available in the portfolio.'
+      details: 'Hackathon Winner recognition (1st Place). No certificate file, credential ID, or verification URL is available in the portfolio yet.'
     }
   ],
   timeline: [
     {
       year: '2023',
       title: 'Started My Journey',
-      icon: '⚑',
-      description: 'Began a B.Tech in Computer Science and Engineering at MLR Institute of Technology.'
+      iconKey: 'cap',
+      highlight: false,
+      description: 'Began my B.Tech in CSE at MLR Institute of Technology.'
     },
     {
       year: '2024',
       title: 'Built & Innovated',
-      icon: '</>',
-      description: 'Expanded hands-on work across full-stack applications, mobile development, AI, and security.'
+      iconKey: 'code',
+      highlight: false,
+      description: 'Worked on real-world projects and explored AI, web, and security domains.'
     },
     {
       year: '2024',
       title: 'Recognition',
-      icon: '🏆',
-      description: 'Earned first place at the BITS Pilani AI/ML hackathon.'
+      iconKey: 'trophy',
+      highlight: true,
+      description: 'Won the BITS Pilani National AI/ML Hackathon (1st Place).'
     },
     {
       year: '2025',
       title: 'Certified & Skilled',
-      icon: '▣',
-      description: 'Continued structured learning across software engineering, generative AI, and cloud technologies.'
+      iconKey: 'award',
+      highlight: false,
+      description: 'Earned certifications and strengthened my skills in cloud, AI, and development.'
     },
     {
       year: '2025',
       title: 'Giving Back',
-      icon: '↗',
-      description: 'Shared project work and open-source software with the developer community.'
+      iconKey: 'users',
+      highlight: false,
+      description: 'Shared project work and open-source contributions with the developer community.'
     }
   ],
   styles: [

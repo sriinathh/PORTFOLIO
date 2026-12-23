@@ -58,7 +58,7 @@
     return /^https?:\/\//i.test(trimmed) || /^(\.\/|\/|assets\/|data:image\/)/i.test(trimmed);
   }
 
-  // Verified dynamic stats computed directly from the actual 15 projects
+  // Dynamic portfolio totals are computed directly from the project data.
   const uniqueToolsSet = new Set();
   const uniqueCategoriesSet = new Set();
   const categoryCounts = new Map();
@@ -134,8 +134,12 @@
   }
 
   function matchesFocusArea(project, areaId) {
-    if (!areaId) return true;
-    return (project.focusAreas || []).includes(areaId) || project.category === areaId;
+    if (!areaId || areaId === "All Projects") return true;
+    return (
+      (project.focusAreas || []).includes(areaId) ||
+      (project.filters || []).includes(areaId) ||
+      project.category === areaId
+    );
   }
 
   function getFilteredProjects() {
@@ -388,7 +392,7 @@
         <div class="cyber-metric-card">
           ${ICONS.layers}
           <strong class="cyber-metric-value" data-cyber-count="${stats.projects}">0</strong>
-          <span class="cyber-metric-label">Total Projects</span>
+          <span class="cyber-metric-label">Projects</span>
         </div>
         <div class="cyber-metric-card">
           ${ICONS.shield}
@@ -396,7 +400,7 @@
           <span class="cyber-metric-label">Completed</span>
         </div>
         <div class="cyber-metric-card">
-          ${ICONS.cog}
+          ${ICONS.target}
           <strong class="cyber-metric-value" data-cyber-count="${stats.inProgress}">0</strong>
           <span class="cyber-metric-label">In Dev / Plan</span>
         </div>
@@ -475,14 +479,14 @@
           <span class="cyber-highlight-icon">${ICONS.bolt}</span>
           <div class="cyber-highlight-copy">
             <strong data-cyber-count="${toolCount}">0</strong>
-            <span>Core Security Tools</span>
+            <span>Tools Listed</span>
           </div>
         </div>
         <div class="cyber-highlight-stat">
           <span class="cyber-highlight-icon">${ICONS.flask}</span>
           <div class="cyber-highlight-copy">
             <strong data-cyber-count="${stats.labs}">0</strong>
-            <span>Kali &amp; Lab Environments</span>
+            <span>Lab Environments</span>
           </div>
         </div>
       `;
@@ -525,40 +529,38 @@
   function startTerminalTyping() {
     const cmdEl = document.getElementById("cyberTermCmd");
     const linesEl = document.getElementById("cyberTermLines");
-    if (!cmdEl || !linesEl || prefersReducedMotion) return;
+    const titleEl = document.getElementById("cyberTermTitle");
+    if (!cmdEl || !linesEl) return;
 
-    const commands = [
-      {
-        cmd: "vulnexa scan --manifest requirements.lock",
+    const commands = (DATA.projects || []).map((project) => {
+      const slug = (project.name || "project")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      return {
+        title: project.name,
+        cmd: `${slug} --audit --portfolio`,
         steps: [
-          "Loading OSV.dev advisory cache...",
-          "Resolving dependency tree...",
-          "Computing CVSS v3.1 scores...",
-          "Checking patched versions...",
-          "HTML & JSON report exported"
+          "Reconnaissance",
+          "Vulnerability Scan",
+          "Exploitation",
+          "Post Exploitation",
+          "Reporting"
         ]
-      },
-      {
-        cmd: "headerguard --audit https://example.com",
-        steps: [
-          "Checking 12 HTTP security headers...",
-          "Parsing CSP & HSTS directives...",
-          "Inspecting TLS certificate chain...",
-          "Auditing cookie flags & redirects...",
-          "Security posture summary ready"
-        ]
-      },
-      {
-        cmd: "netscope analyze capture.pcap",
-        steps: [
-          "Reading packet capture frames...",
-          "Dissecting 25+ protocol labels...",
-          "Running rule-based checks...",
-          "Building traffic summaries...",
-          "PCAP analysis report generated"
-        ]
-      }
-    ];
+      };
+    });
+
+    if (!commands.length) return;
+
+    if (prefersReducedMotion) {
+      const first = commands[0];
+      cmdEl.textContent = first.cmd;
+      if (titleEl) titleEl.textContent = `srinath@kali: ~/${first.title}`;
+      linesEl.innerHTML = first.steps
+        .map((text) => `<li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>${escapeHtml(text)}</span></li>`)
+        .join("");
+      return;
+    }
 
     let cmdIdx = 0;
     let cancelled = false;
@@ -569,6 +571,7 @@
       while (!cancelled) {
         const current = commands[cmdIdx % commands.length];
         cmdEl.textContent = "";
+        if (titleEl) titleEl.textContent = `srinath@kali: ~/${current.title}`;
         linesEl.innerHTML = current.steps
           .map(
             (text) =>
@@ -599,6 +602,188 @@
     window.addEventListener("beforeunload", () => {
       cancelled = true;
     });
+  }
+
+  function initSecurityTools() {
+    const terminalOutput = document.getElementById("cyberTerminalOutput");
+    const terminalForm = document.getElementById("cyberTerminalForm");
+    const terminalInput = document.getElementById("cyberTerminalInput");
+    const demoButton = document.getElementById("cyberTerminalDemo");
+    const examplesButton = document.getElementById("cyberTerminalExamples");
+    const clearButton = document.getElementById("cyberTerminalClear");
+    const commandHistory = [];
+    let historyIndex = 0;
+
+    const appendTerminal = (html) => {
+      if (!terminalOutput) return;
+      terminalOutput.insertAdjacentHTML("beforeend", html);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    };
+
+    const projectNames = DATA.projects.map((project) => project.name).join(", ");
+
+    const terminalResponses = {
+      help: "Available commands: help, about, projects, skills, tools, clear",
+      about: "Srinath.dev cybersecurity lab - defensive tools, OSINT projects, and authorized Kali Linux practice.",
+      projects: `Projects: ${projectNames}`,
+      skills: "Python, Go, C++, JavaScript, TypeScript, FastAPI, React, Docker, Linux, OSINT, and security analysis.",
+      tools: "Kali Linux, Nmap, Burp Suite, Wireshark, OWASP ZAP, Docker, OSV.dev.",
+      whoami: "Srinath Potharaju - Full-Stack Developer and Cybersecurity Enthusiast.",
+      date: new Date().toLocaleString()
+    };
+
+    const executeCommand = (rawCommand) => {
+      const command = rawCommand.trim();
+      if (!command) return;
+      if (commandHistory[commandHistory.length - 1] !== command) commandHistory.push(command);
+      historyIndex = commandHistory.length;
+      appendTerminal(`<div><span class="cyber-console-prompt">srinath@kali</span><span class="cyber-console-dim">:</span><span class="cyber-console-path">~</span>$ <span class="cyber-console-command">${escapeHtml(command)}</span></div>`);
+
+      const key = command.toLowerCase();
+      if (key === "clear") {
+        terminalOutput.innerHTML = '<div class="cyber-console-muted">Terminal cleared.</div>';
+        return;
+      }
+      if (terminalResponses[key]) {
+        appendTerminal(`<div>${escapeHtml(terminalResponses[key])}</div>`);
+        return;
+      }
+      appendTerminal(`<div class="cyber-console-error">Command not found: ${escapeHtml(command)}. Type help.</div>`);
+    };
+
+    if (terminalForm) {
+      terminalForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        executeCommand(terminalInput.value);
+        terminalInput.value = "";
+      });
+    }
+
+    if (terminalInput) {
+      terminalInput.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowUp" && commandHistory.length) {
+          event.preventDefault();
+          historyIndex = Math.max(0, historyIndex - 1);
+          terminalInput.value = commandHistory[historyIndex] || "";
+        }
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          historyIndex = Math.min(commandHistory.length, historyIndex + 1);
+          terminalInput.value = commandHistory[historyIndex] || "";
+        }
+      });
+    }
+
+    if (clearButton) {
+      clearButton.addEventListener("click", () => {
+        terminalOutput.innerHTML = '<div class="cyber-console-muted">Terminal cleared.</div>';
+      });
+    }
+
+    if (examplesButton) {
+      examplesButton.addEventListener("click", () => {
+        appendTerminal('<div class="cyber-console-muted">Try: <span>help</span> | <span>about</span> | <span>projects</span> | <span>skills</span> | <span>tools</span></div>');
+      });
+    }
+
+    if (demoButton) {
+      demoButton.addEventListener("click", async () => {
+        demoButton.disabled = true;
+        const steps = ["help", "about", "projects"];
+        for (const step of steps) {
+          terminalInput.value = step;
+          await new Promise((resolve) => setTimeout(resolve, 260));
+          executeCommand(step);
+          terminalInput.value = "";
+          await new Promise((resolve) => setTimeout(resolve, 520));
+        }
+        demoButton.disabled = false;
+      });
+    }
+
+    const assistantChat = document.getElementById("cyberAssistantChat");
+    const assistantForm = document.getElementById("cyberAssistantForm");
+    const assistantInput = document.getElementById("cyberAssistantInput");
+    const assistantClear = document.getElementById("cyberAssistantClear");
+    const suggestedQuestions = document.getElementById("cyberSuggestedQuestions");
+
+    const assistantResponses = [
+      {
+        keys: ["vulnexa", "what is"],
+        text: "VULNEXA is a Go-based dependency vulnerability scanner. It checks lockfiles and package manifests against OSV.dev advisories, calculates CVSS scores, and exports structured remediation reports."
+      },
+      {
+        keys: ["osint"],
+        text: "OSINT means Open-Source Intelligence: collecting and analyzing publicly available information for authorized investigation. SENTRIX and TraceNet-Sherlock demonstrate structured OSINT workflows."
+      },
+      {
+        keys: ["kali", "linux setup"],
+        text: "A Kali Linux lab should remain isolated and authorization-scoped. Use VirtualBox or VMware, enable snapshots, keep the host and guest patched, and verify every target has written permission."
+      },
+      {
+        keys: ["owasp"],
+        text: "OWASP Top 10 is a widely used web application risk awareness list. HeaderGuard and PROTECTRA relate to defensive headers, browser posture, TLS, and security controls."
+      },
+      {
+        keys: ["best", "pentest tools", "tools"],
+        text: "Strong starting tools include Kali Linux, Nmap, Burp Suite, OWASP ZAP, Wireshark, and Docker. Use them only in controlled labs or with explicit authorization."
+      },
+      {
+        keys: ["explain", "projects"],
+        text: `This portfolio includes ${DATA.projects.length} cybersecurity projects, from VULNEXA and SENTRIX to NetScope, HeaderGuard, NOCTRYX, CyberShield SOC, and more. Use the project filters to explore each area.`
+      }
+    ];
+
+    const appendChat = (role, title, text) => {
+      if (!assistantChat) return;
+      assistantChat.insertAdjacentHTML("beforeend", `<div class="cyber-chat-message is-${role}"><strong>${escapeHtml(title)}</strong><p>${escapeHtml(text)}</p></div>`);
+      assistantChat.scrollTop = assistantChat.scrollHeight;
+    };
+
+    const getAssistantResponse = (question) => {
+      const lower = question.toLowerCase();
+      const match = assistantResponses.find((item) => item.keys.some((key) => lower.includes(key)));
+      if (match) return match.text;
+      const project = DATA.projects.find((item) => lower.includes(item.name.toLowerCase()));
+      if (project) return `${project.name} is ${project.subtitle.toLowerCase()}. ${project.description}`;
+      return "I can help explain this portfolio's projects, Kali Linux, OSINT, OWASP, and common pentesting tools. For a project-specific answer, include the project name.";
+    };
+
+    const askAssistant = (question) => {
+      const text = question.trim();
+      if (!text) return;
+      appendChat("user", "You", text);
+      appendChat("assistant", "Assistant", "Thinking...");
+      const messages = assistantChat.querySelectorAll(".cyber-chat-message");
+      const typingMessage = messages[messages.length - 1];
+      setTimeout(() => {
+        if (typingMessage) typingMessage.remove();
+        appendChat("assistant", "Assistant", getAssistantResponse(text));
+      }, 650);
+    };
+
+    if (assistantForm) {
+      assistantForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        askAssistant(assistantInput.value);
+        assistantInput.value = "";
+      });
+    }
+
+    if (suggestedQuestions) {
+      suggestedQuestions.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        if (assistantInput) assistantInput.value = button.textContent.trim();
+        askAssistant(button.textContent.trim());
+      });
+    }
+
+    if (assistantClear) {
+      assistantClear.addEventListener("click", () => {
+        assistantChat.innerHTML = '<div class="cyber-chat-message is-assistant"><strong>Assistant</strong><p>Chat cleared. Ask me about my cybersecurity projects.</p></div>';
+      });
+    }
   }
 
   // Modal Preview Logic
@@ -754,6 +939,17 @@
 
   // Event Delegation
   SECTION.addEventListener("click", (event) => {
+    const summaryBtn = event.target.closest("[data-cyber-summary]");
+    if (summaryBtn) {
+      const areaId = summaryBtn.getAttribute("data-cyber-summary");
+      state.activeFocusArea = areaId === "All Projects" ? null : areaId;
+      if (state.activeFocusArea) state.activeFilter = "All Projects";
+      renderFocusSidebar();
+      renderFilterTabs();
+      renderProjects();
+      return;
+    }
+
     const focusBtn = event.target.closest("[data-cyber-focus]");
     if (focusBtn) {
       const areaId = focusBtn.getAttribute("data-cyber-focus");
@@ -785,6 +981,14 @@
       resetAllFilters();
     }
   });
+
+  const viewAllBtn = document.getElementById("cyberViewAll");
+  if (viewAllBtn) {
+    viewAllBtn.addEventListener("click", () => {
+      resetAllFilters();
+      document.getElementById("cyberProjectGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
 
   if (searchInputEl) {
     searchInputEl.addEventListener("input", () => {
@@ -890,6 +1094,7 @@
   renderDashboard();
   updateSearchAffordance();
   startTerminalTyping();
+  initSecurityTools();
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(

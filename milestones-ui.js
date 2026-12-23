@@ -3,33 +3,19 @@
 
   const section = document.getElementById('achievements');
   const data = window.srinathMilestones;
-  if (!section || !data) {
-    console.error('Milestones UI could not start: its section or data configuration is missing.');
-    return;
-  }
+  if (!section || !data) return;
 
   const byId = id => document.getElementById(id);
-  const profile = data.profile;
-  const styleStorageKey = 'srinath.milestones.presentation.v1';
-  const validStyles = new Set(data.styles.map(style => style.id));
-  const elements = {
-    photo: byId('milestonesProfilePhoto'),
-    name: byId('milestonesProfileName'),
-    headline: byId('milestonesProfileHeadline'),
-    location: byId('milestonesProfileLocation'),
-    introduction: byId('milestonesProfileIntro'),
-    profileActions: byId('milestonesProfileActions'),
-    socialLinks: byId('milestonesSocialLinks'),
+  const el = {
     stats: byId('milestonesStats'),
+    featured: byId('milestonesFeatured'),
     filters: byId('milestonesFilters'),
-    carouselViewport: byId('milestonesCarouselViewport'),
-    carouselTrack: byId('milestonesCarouselTrack'),
-    carouselStatus: byId('milestonesCarouselStatus'),
-    pagination: byId('milestonesPagination'),
-    certifications: byId('milestonesCertifications'),
+    collection: byId('milestonesCollection'),
+    collectionCount: byId('milestonesCollectionCount'),
+    certs: byId('milestonesCertifications'),
+    viewAllCerts: byId('milestonesViewAllCerts'),
     timeline: byId('milestonesTimeline'),
-    styleOptions: byId('milestonesStyleOptions'),
-    styleStatus: byId('milestonesStyleStatus'),
+    timelineProgress: byId('milestonesTimelineProgress'),
     modal: byId('milestonesModal'),
     modalDialog: document.querySelector('.milestones-dialog'),
     modalPreview: byId('milestonesModalPreview'),
@@ -41,504 +27,486 @@
     modalActions: byId('milestonesModalActions')
   };
 
-  const makeElement = (tag, className, text) => {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
+  const ICONS = {
+    code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    trophy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1-2-2V5h4"/><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>`,
+    cert: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="12" y2="12"/><circle cx="15" cy="17" r="3"/></svg>`,
+    layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+    shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+    cap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5"/><path d="M22 9v6"/></svg>`,
+    award: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+    users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+    tag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
+    crown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>`,
+    arrowRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+    external: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`
   };
 
-  const makeLink = (href, label, className, external) => {
-    const link = document.createElement('a');
-    link.href = href;
-    link.className = className;
-    link.textContent = label;
-    if (external) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    }
-    return link;
+  const ORG_LOGOS = {
+    mongodb: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#10b981" d="M12 2c-.6 3.5-5 6.8-5 11.4 0 3.7 2.4 6.5 4.4 7.7v1.8h1.2v-1.8c2-1.2 4.4-4 4.4-7.7C17 8.8 12.6 5.5 12 2z"/><path fill="#047857" d="M12 2v19.1c2-1.2 4.4-4 4.4-7.7C16.4 8.8 12.6 5.5 12 2z"/></svg>`,
+    microsoft: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8.5" height="8.5" fill="#f25022"/><rect x="12.5" y="3" width="8.5" height="8.5" fill="#7fba00"/><rect x="3" y="12.5" width="8.5" height="8.5" fill="#00a4ef"/><rect x="12.5" y="12.5" width="8.5" height="8.5" fill="#ffb900"/></svg>`,
+    tcs: `<svg viewBox="0 0 40 24" aria-hidden="true"><text x="20" y="17" text-anchor="middle" fill="#e879f9" font-family="Poppins, sans-serif" font-weight="800" font-size="14" letter-spacing="-0.5">tcs</text></svg>`,
+    'bits-pilani': `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#1e3a8a" stroke="#f59e0b" stroke-width="1.5"/><path d="M7 15h10l-1-6-4-3-4 3-1 6z" fill="#fbbf24" opacity="0.9"/><circle cx="12" cy="12" r="2.2" fill="#1e3a8a"/></svg>`
   };
 
-  const renderProfile = () => {
-    elements.photo.src = profile.photo;
-    elements.photo.alt = profile.name;
-    elements.name.textContent = profile.name;
-    elements.headline.textContent = profile.headline;
-    elements.location.textContent = profile.location;
-    elements.introduction.textContent = profile.introduction;
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
-    elements.profileActions.append(
-      makeLink(profile.linkedin, 'View My LinkedIn ↗', 'milestones-linkedin-cta', true),
-      makeLink(profile.resume, '↓  Download Resume', 'milestones-resume-cta', false),
-      makeLink('#contact', '✉  Contact Me', 'milestones-contact-cta', false)
-    );
-    elements.profileActions.querySelector('.milestones-resume-cta').download = 'Resume.pdf';
-
-    [
-      { href: profile.linkedin, label: 'in', accessibleName: 'LinkedIn profile' },
-      { href: profile.github, label: 'GH', accessibleName: 'GitHub profile' },
-      { href: profile.email, label: '@', accessibleName: 'Email Srinath' }
-    ].forEach(item => {
-      const link = makeLink(item.href, item.label, '', item.href.startsWith('http'));
-      link.setAttribute('aria-label', item.accessibleName);
-      elements.socialLinks.appendChild(link);
-    });
-  };
-
-  const renderStatistics = () => {
-    data.statistics.forEach(stat => {
-      const card = makeElement('article', 'milestones-stat-card');
-      const icon = makeElement('span', 'milestones-stat-icon', stat.icon);
-      const value = makeElement('span', 'milestones-stat-value', `0${stat.suffix}`);
-      const label = makeElement('span', 'milestones-stat-label', stat.label);
-      value.dataset.target = String(stat.value);
-      value.dataset.suffix = stat.suffix;
-      card.title = stat.note;
-      card.setAttribute('aria-label', `${stat.value}${stat.suffix} ${stat.label}. ${stat.note}`);
-      card.append(icon, value, label);
-      elements.stats.appendChild(card);
-    });
-  };
-
-  renderProfile();
-  renderStatistics();
+  /* 1. Statistics */
+  if (el.stats) {
+    el.stats.innerHTML = data.statistics
+      .map(
+        stat => `
+        <article class="milestones-stat-card" title="${esc(stat.note)}">
+          <span class="milestones-stat-icon" aria-hidden="true">${ICONS[stat.iconKey] || ICONS.trophy}</span>
+          <div class="milestones-stat-copy">
+            <span class="milestones-stat-value" data-target="${stat.value}" data-suffix="${esc(stat.suffix || '')}">0${esc(stat.suffix || '')}</span>
+            <span class="milestones-stat-label">${esc(stat.label)}</span>
+          </div>
+        </article>
+      `
+      )
+      .join('');
+  }
 
   let countersStarted = false;
   const startCounters = () => {
-    if (countersStarted) return;
+    if (countersStarted || !el.stats) return;
     countersStarted = true;
-    const counters = Array.from(elements.stats.querySelectorAll('[data-target]'));
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    counters.forEach(counter => {
-      const target = Number(counter.dataset.target);
-      const suffix = counter.dataset.suffix || '';
-      if (reducedMotion || !Number.isFinite(target)) {
-        counter.textContent = `${counter.dataset.target}${suffix}`;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.stats.querySelectorAll('[data-target]').forEach(node => {
+      const target = Number(node.dataset.target);
+      const suffix = node.dataset.suffix || '';
+      if (reduced || !Number.isFinite(target)) {
+        node.textContent = `${target}${suffix}`;
         return;
       }
-      const startedAt = performance.now();
-      const duration = 850;
+      const start = performance.now();
       const step = now => {
-        const progress = Math.min((now - startedAt) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        counter.textContent = `${Math.round(target * eased)}${suffix}`;
-        if (progress < 1) window.requestAnimationFrame(step);
+        const p = Math.min((now - start) / 900, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        node.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
       };
-      window.requestAnimationFrame(step);
+      requestAnimationFrame(step);
     });
   };
 
-  if ('IntersectionObserver' in window) {
-    const statsObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
+  if ('IntersectionObserver' in window && el.stats) {
+    const obs = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
         startCounters();
-        statsObserver.disconnect();
+        obs.disconnect();
       }
-    }, { threshold: 0.18 });
-    statsObserver.observe(elements.stats);
+    }, { threshold: 0.16 });
+    obs.observe(el.stats);
   } else {
     startCounters();
   }
 
-  const categoryLabels = {
-    hackathons: 'Hackathon',
-    certifications: 'Certification',
-    'open-source': 'Open Source',
-    competitions: 'Competition',
-    other: 'Other Honor'
-  };
-  const filterOptions = [
-    { id: 'all', label: 'All Honors' },
-    { id: 'hackathons', label: '🏆 Hackathons' },
-    { id: 'certifications', label: '▣ Certifications' },
-    { id: 'open-source', label: '⌘ Open Source' },
-    { id: 'competitions', label: '☆ Competitions' },
-    { id: 'other', label: '✦ Other Honors' }
+  /* 2. Featured Achievement */
+  const feat = data.featured;
+  if (el.featured && feat) {
+    const plaqueInner = feat.previewFile
+      ? `<img src="${esc(feat.previewFile)}" alt="${esc(feat.fullTitle)} certificate" style="width:100%;height:100%;object-fit:cover;border-radius:6px;" loading="lazy">`
+      : `<div class="ms-cert-plaque-inner">
+          <div class="ms-cert-plaque-topline"><span>Achievement preview</span><span>${esc(feat.date)}</span></div>
+          <span class="ms-cert-plaque-emblem" aria-hidden="true">${ICONS.trophy}</span>
+          <div class="ms-cert-plaque-org">${esc(feat.issuer)}</div>
+          <div class="ms-cert-plaque-title">National AI/ML Hackathon</div>
+          <div class="ms-cert-plaque-rank"><strong>WINNER</strong><span>1st Place</span></div>
+          <span class="ms-cert-plaque-note">Official certificate image unavailable</span>
+        </div>`;
+
+    el.featured.innerHTML = `
+      <div class="ms-trophy-stage">
+        <img class="ms-trophy-img" src="${esc(feat.trophyImage)}" alt="Golden hackathon trophy on obsidian pedestal" width="230" height="230" loading="lazy" decoding="async">
+      </div>
+      <div class="ms-featured-copy">
+        <span class="ms-featured-badge">${ICONS.trophy.replace('<svg ', '<svg width="13" height="13" ')} ${esc(feat.eyebrow)}</span>
+        <h3 class="ms-featured-title">${esc(feat.titleMain)}<br>${esc(feat.titleLine2)} <span>${esc(feat.titleAccent)}</span></h3>
+        <p class="ms-featured-desc">${esc(feat.description)}</p>
+        <div class="ms-meta-row">
+          <span class="ms-meta-chip">${ICONS.calendar} ${esc(feat.date)}</span>
+          <span class="ms-meta-chip">${ICONS.tag} ${esc(feat.categoryLabel)}</span>
+          <span class="ms-meta-chip is-gold">${ICONS.crown} ${esc(feat.rankLabel)}</span>
+        </div>
+        <div class="ms-featured-actions">
+          <button type="button" class="ms-btn-primary" id="msFeatDetails">View Details ${ICONS.arrowRight}</button>
+          <button type="button" class="ms-btn-secondary" id="msFeatCert">View Certificate ${ICONS.external}</button>
+        </div>
+      </div>
+      <div class="ms-cert-frame-wrap">
+        <div class="ms-cert-plaque" id="msFeatPlaque" role="button" tabindex="0" aria-label="Open certificate details for ${esc(feat.fullTitle)}">
+          ${plaqueInner}
+        </div>
+      </div>
+    `;
+
+    byId('msFeatDetails')?.addEventListener('click', () => openItemModal({
+      type: 'achievement',
+      title: feat.fullTitle,
+      categoryLabel: feat.categoryLabel,
+      details: feat.details,
+      tags: feat.tags,
+      previewFile: feat.previewFile
+    }));
+
+    const openFeatCert = () => openItemModal({
+      type: 'credential',
+      title: feat.fullTitle,
+      issuer: feat.issuer,
+      issueDate: feat.date,
+      credentialId: feat.credentialId,
+      verificationUrl: feat.verificationUrl,
+      previewFile: feat.previewFile,
+      downloadFile: feat.downloadFile,
+      details: 'Hackathon Winner recognition (1st Place). No certificate file or verification link has been uploaded yet.'
+    });
+
+    byId('msFeatCert')?.addEventListener('click', openFeatCert);
+    byId('msFeatPlaque')?.addEventListener('click', openFeatCert);
+    byId('msFeatPlaque')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFeatCert(); }
+    });
+  }
+
+  /* 3. Achievement Collection + Category Filters */
+  const filterDefs = [
+    { id: 'all', label: 'All' },
+    { id: 'hackathons', label: 'Hackathons' },
+    { id: 'competitions', label: 'Competitions' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'other', label: 'Other Honors' }
   ];
-  const credentialItems = data.certifications.map(credential => ({
-    ...credential,
-    type: 'credential',
-    categoryLabel: categoryLabels[credential.category] || 'Credential',
-    badge: credential.issuer,
-    description: credential.previewFile || credential.verificationUrl
-      ? 'Credential details are available to review.'
-      : 'Credential title listed; certificate file and verification details are unavailable.',
-    tags: [credential.issuer]
-  }));
-  const allItems = [...data.achievements, ...credentialItems];
   let activeFilter = 'all';
-  let activeIndex = 0;
-  let filteredItems = allItems.slice();
-  let pointerStart = null;
+  let showAllAchievements = false;
+  let achievementSearch = '';
+
+  function renderCollection() {
+    if (!el.collection) return;
+    const query = achievementSearch.trim().toLowerCase();
+    let list = activeFilter === 'all'
+      ? [...data.achievements]
+      : data.achievements.filter(a => a.category === activeFilter);
+
+    if (query) {
+      list = list.filter(item => `${item.title} ${item.categoryLabel || ''} ${item.badge || ''}`.toLowerCase().includes(query));
+    } else if (activeFilter === 'all' && !showAllAchievements) {
+      list = list.filter(item => item.featuredInRow);
+    }
+
+    if (el.showAll) {
+      const canExpand = activeFilter === 'all' && !query && data.achievements.length > data.achievements.filter(a => a.featuredInRow).length;
+      el.showAll.hidden = !canExpand;
+      el.showAll.setAttribute('aria-expanded', String(showAllAchievements));
+      el.showAll.textContent = showAllAchievements ? 'Show featured' : 'View all achievements';
+    }
+    if (el.collectionCount) {
+      el.collectionCount.textContent = `${list.length} ${list.length === 1 ? 'achievement' : 'achievements'}`;
+    }
+
+    el.collection.innerHTML = list.length ? list
+      .map(
+        item => `
+        <article class="ms-ach-card">
+          <div>
+            <div class="ms-ach-top">
+              <span class="ms-ach-icon" data-tone="${esc(item.tone || 'purple')}" aria-hidden="true">${ICONS[item.iconKey] || ICONS.trophy}</span>
+              <div class="ms-ach-heading">
+                <h4 class="ms-ach-title">${esc(item.title)}</h4>
+                ${item.badge ? `<span class="ms-ach-badge">${esc(item.badge)}</span>` : ''}
+              </div>
+            </div>
+            <p class="ms-ach-desc" style="margin-top:12px;">${esc(item.description)}</p>
+          </div>
+          <div class="ms-ach-footer">
+            <div class="ms-ach-chips">
+              <span class="ms-meta-chip">${ICONS.calendar} ${esc(item.date)}</span>
+              <span class="ms-meta-chip">${ICONS.tag} ${esc(item.categoryLabel)}</span>
+            </div>
+            <button type="button" class="ms-ach-arrow" data-open-ach="${esc(item.id)}" aria-label="View details for ${esc(item.title)}">${ICONS.arrowRight}</button>
+          </div>
+        </article>
+      `
+      )
+      .join('')
+      : '<p class="ms-ach-empty">No achievements match your search.</p>';
+  }
+
+  if (el.filters) {
+    el.filters.innerHTML = `${filterDefs.map(
+      f => `<button type="button" data-ms-filter="${esc(f.id)}" aria-pressed="${f.id === activeFilter}">${esc(f.label)}</button>`
+    ).join('')}
+      <label class="ms-ach-search">
+        <span class="ms-ach-search-label">Search achievements</span>
+        <input type="search" id="milestonesSearch" placeholder="Search achievements" autocomplete="off">
+      </label>
+      <button type="button" class="ms-show-all" id="milestonesShowAll" aria-expanded="false">View all achievements</button>`;
+    el.search = byId('milestonesSearch');
+    el.showAll = byId('milestonesShowAll');
+
+    el.filters.addEventListener('click', e => {
+      const btn = e.target.closest('[data-ms-filter]');
+      if (btn) {
+        activeFilter = btn.dataset.msFilter;
+        showAllAchievements = false;
+        el.filters.querySelectorAll('[data-ms-filter]').forEach(b => {
+          b.setAttribute('aria-pressed', String(b.dataset.msFilter === activeFilter));
+        });
+        renderCollection();
+        return;
+      }
+      if (e.target.closest('#milestonesShowAll')) {
+        showAllAchievements = !showAllAchievements;
+        renderCollection();
+      }
+    });
+
+    el.search.addEventListener('input', () => {
+      achievementSearch = el.search.value;
+      renderCollection();
+    });
+  }
+
+  el.collection?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-open-ach]');
+    if (!btn) return;
+    const found = data.achievements.find(a => a.id === btn.dataset.openAch);
+    if (found) openItemModal(found);
+  });
+
+  renderCollection();
+
+  /* 4. Certifications & Honors */
+  if (el.certs) {
+    el.certs.innerHTML = data.certifications
+      .map(
+        cred => `
+        <article class="ms-cert-card">
+          <div class="ms-cert-top">
+            <span class="ms-org-logo" aria-hidden="true">${ORG_LOGOS[cred.orgKey] || ICONS.award}</span>
+            <div class="ms-cert-info">
+              <h4>${esc(cred.title)}</h4>
+              <p>${esc(cred.issuer)}</p>
+            </div>
+          </div>
+          <button type="button" class="ms-cert-btn" data-open-cert="${esc(cred.id)}" aria-label="View certificate for ${esc(cred.title)}">
+            <span>View Certificate</span>
+            ${ICONS.external}
+          </button>
+        </article>
+      `
+      )
+      .join('');
+
+    el.certs.addEventListener('click', e => {
+      const btn = e.target.closest('[data-open-cert]');
+      if (!btn) return;
+      const found = data.certifications.find(c => c.id === btn.dataset.openCert);
+      if (found) openItemModal({ ...found, type: 'credential' });
+    });
+  }
+
+  el.viewAllCerts?.addEventListener('click', () => {
+    const first = data.certifications[0];
+    if (first) openItemModal({ ...first, type: 'credential' });
+  });
+
+  /* 5. My Journey Timeline */
+  if (el.timeline) {
+    el.timeline.innerHTML = data.timeline
+      .map(
+        m => `
+        <li class="ms-tl-item${m.highlight ? ' is-highlight' : ''}">
+          <span class="ms-tl-node" aria-hidden="true">${ICONS[m.iconKey] || ICONS.award}</span>
+          <span class="ms-tl-year">${esc(m.year)}</span>
+          <h4>${esc(m.title)}</h4>
+          <p>${esc(m.description)}</p>
+        </li>
+      `
+      )
+      .join('');
+
+    const timelineWrap = el.timeline.closest('.milestones-timeline-wrap');
+    const updateTimelineProgress = () => {
+      if (!timelineWrap || !el.timelineProgress) return;
+      const rect = timelineWrap.getBoundingClientRect();
+      const range = window.innerHeight + rect.height;
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / range));
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        el.timelineProgress.style.height = `${progress * 100}%`;
+        el.timelineProgress.style.width = '100%';
+      } else {
+        el.timelineProgress.style.width = `${progress * 100}%`;
+        el.timelineProgress.style.height = '100%';
+      }
+    };
+    updateTimelineProgress();
+    window.addEventListener('scroll', updateTimelineProgress, { passive: true });
+    window.addEventListener('resize', updateTimelineProgress, { passive: true });
+  }
+
+  /* 6. Accessible Details & Certificate Modal */
   let previousFocus = null;
 
-  const renderFilters = () => {
-    filterOptions.forEach(filter => {
-      const button = makeElement('button', '', filter.label);
-      button.type = 'button';
-      button.dataset.achievementFilter = filter.id;
-      button.setAttribute('aria-pressed', String(filter.id === activeFilter));
-      button.addEventListener('click', () => setFilter(filter.id));
-      elements.filters.appendChild(button);
-    });
-    section.querySelector('[data-achievement-filter="all"].milestones-view-all')
-      .addEventListener('click', () => setFilter('all'));
-  };
-
-  const getVisibleCount = () => {
-    if (window.matchMedia('(max-width: 680px)').matches) return Math.min(1, filteredItems.length);
-    if (window.matchMedia('(max-width: 1000px)').matches) return Math.min(2, filteredItems.length);
-    return Math.min(3, filteredItems.length);
-  };
-
-  const createAchievementCard = item => {
-    const tone = item.category === 'hackathons' ? 'gold'
-      : item.category === 'certifications' || item.category === 'other' ? 'purple'
-        : item.category === 'competitions' ? 'cyan' : 'green';
-    const card = makeElement('article', 'milestones-achievement-card');
-    card.dataset.tone = tone;
-
-    const top = makeElement('div', 'milestones-achievement-top');
-    top.append(
-      makeElement('span', 'milestones-achievement-icon', item.icon || '✦'),
-      makeElement('span', 'milestones-achievement-badge', item.badge || item.categoryLabel)
-    );
-
-    const title = makeElement('h4', '', item.title);
-    const description = makeElement('p', '', item.description);
-    const tags = makeElement('div', 'milestones-achievement-tags');
-    (item.tags || [item.categoryLabel]).forEach(tag => tags.appendChild(makeElement('span', '', tag)));
-    const details = makeElement('button', 'milestones-detail-button', 'View Details ↗');
-    details.type = 'button';
-    details.setAttribute('aria-label', `View details for ${item.title}`);
-    details.addEventListener('click', () => openItemModal(item));
-
-    card.append(top, title, description, tags, details);
-    return card;
-  };
-
-  const renderPagination = visibleCount => {
-    elements.pagination.replaceChildren();
-    if (!filteredItems.length) return;
-    const pageCount = Math.max(1, filteredItems.length - visibleCount + 1);
-    for (let index = 0; index < pageCount; index += 1) {
-      const dot = makeElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', `Show achievement position ${index + 1}`);
-      dot.setAttribute('aria-current', String(index === activeIndex));
-      dot.addEventListener('click', () => {
-        activeIndex = index;
-        updateCarousel();
-      });
-      elements.pagination.appendChild(dot);
-    }
-  };
-
-  const updateCarousel = () => {
-    const track = elements.carouselTrack;
-    const cards = Array.from(track.children);
-    const visibleCount = getVisibleCount();
-    const maxIndex = Math.max(0, filteredItems.length - visibleCount);
-    activeIndex = Math.min(activeIndex, maxIndex);
-
-    if (cards.length) {
-      const gap = parseFloat(window.getComputedStyle(track).columnGap) || 10;
-      const cardWidth = cards[0].getBoundingClientRect().width;
-      track.style.transform = `translate3d(-${activeIndex * (cardWidth + gap)}px, 0, 0)`;
-    } else {
-      track.style.transform = 'translate3d(0, 0, 0)';
-    }
-
-    const previous = section.querySelector('[data-carousel-direction="-1"]');
-    const next = section.querySelector('[data-carousel-direction="1"]');
-    previous.disabled = activeIndex <= 0 || filteredItems.length <= visibleCount;
-    next.disabled = activeIndex >= maxIndex || filteredItems.length <= visibleCount;
-    elements.carouselStatus.textContent = filteredItems.length
-      ? `Showing achievements ${activeIndex + 1}–${Math.min(activeIndex + visibleCount, filteredItems.length)} of ${filteredItems.length}.`
-      : 'No achievements are available in this category.';
-    renderPagination(visibleCount);
-  };
-
-  const renderCarousel = () => {
-    const track = elements.carouselTrack;
-    track.replaceChildren();
-    filteredItems.forEach(item => track.appendChild(createAchievementCard(item)));
-    const visibleCount = getVisibleCount();
-    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 10;
-    const basis = `calc((100% - ${gap * Math.max(visibleCount - 1, 0)}px) / ${visibleCount})`;
-    Array.from(track.children).forEach(card => { card.style.flexBasis = basis; });
-    updateCarousel();
-  };
-
-  const setFilter = filter => {
-    activeFilter = filter;
-    activeIndex = 0;
-    filteredItems = filter === 'all'
-      ? allItems.slice()
-      : allItems.filter(item => item.category === filter);
-    elements.filters.querySelectorAll('button').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.achievementFilter === filter));
-    });
-    renderCarousel();
-  };
-
-  const moveCarousel = direction => {
-    const maxIndex = Math.max(0, filteredItems.length - getVisibleCount());
-    activeIndex = Math.max(0, Math.min(maxIndex, activeIndex + direction));
-    updateCarousel();
-  };
-
-  renderFilters();
-  renderCarousel();
-
-  section.querySelectorAll('[data-carousel-direction]').forEach(button => {
-    button.addEventListener('click', () => moveCarousel(Number(button.dataset.carouselDirection)));
-  });
-
-  elements.carouselViewport.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      moveCarousel(-1);
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      moveCarousel(1);
-    }
-  });
-
-  elements.carouselViewport.addEventListener('pointerdown', event => {
-    if (event.target.closest('button, a')) return;
-    pointerStart = { x: event.clientX, y: event.clientY };
-  });
-
-  elements.carouselViewport.addEventListener('pointerup', event => {
-    if (!pointerStart) return;
-    const dx = event.clientX - pointerStart.x;
-    const dy = event.clientY - pointerStart.y;
-    pointerStart = null;
-    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) moveCarousel(dx < 0 ? 1 : -1);
-  });
-
-  elements.carouselViewport.addEventListener('pointercancel', () => {
-    pointerStart = null;
-  });
-
-  const renderCertifications = () => {
-    data.certifications.forEach(credential => {
-      const item = makeElement('article', 'milestones-cert-item');
-      const copy = makeElement('div', 'milestones-cert-copy');
-      const title = makeElement('h4', '', credential.title);
-      const issuer = makeElement('p', '', `${credential.issuer} · Issue date ${credential.issueDate || 'not provided'}`);
-      const icon = makeElement('span', 'milestones-cert-icon', credential.icon || '✦');
-      const status = makeElement('span', 'milestones-cert-status',
-        credential.previewFile || credential.verificationUrl ? 'Credential file or verification available' : 'File / verification unavailable');
-      const open = makeElement('button', 'milestones-cert-open', 'View');
-      open.type = 'button';
-      open.setAttribute('aria-label', `View certificate details for ${credential.title}`);
-      open.addEventListener('click', () => openItemModal({ ...credential, type: 'credential' }));
-      copy.append(title, issuer);
-      item.append(icon, copy, open, status);
-      elements.certifications.appendChild(item);
-    });
-  };
-
-  const renderTimeline = () => {
-    data.timeline.forEach((milestone, index) => {
-      const item = makeElement('li', 'milestones-timeline-item');
-      const year = makeElement('span', 'milestones-timeline-year', milestone.year);
-      const dot = makeElement('span', 'milestones-timeline-dot');
-      dot.setAttribute('aria-hidden', 'true');
-      const card = makeElement('article', 'milestones-timeline-card');
-      card.append(
-        makeElement('span', 'milestones-timeline-icon', milestone.icon || '✦'),
-        makeElement('h4', '', milestone.title),
-        makeElement('p', '', milestone.description)
-      );
-      item.append(year, dot, card);
-      item.style.transitionDelay = `${Math.min(index * 55, 220)}ms`;
-      elements.timeline.appendChild(item);
-    });
-  };
-
-  const setPresentation = (styleId, persist) => {
-    if (!validStyles.has(styleId)) {
-      console.error(`Unknown milestones presentation style: ${styleId}`);
-      return;
-    }
-    section.dataset.presentation = styleId;
-    elements.styleOptions.querySelectorAll('button').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.styleId === styleId));
-    });
-    const style = data.styles.find(candidate => candidate.id === styleId);
-    elements.styleStatus.textContent = `${style.name} selected.`;
-    renderCarousel();
-
-    if (persist) {
-      try {
-        window.localStorage.setItem(styleStorageKey, styleId);
-      } catch (error) {
-        console.warn('Milestones style changed, but this browser could not save the preference.', error);
-        elements.styleStatus.textContent = `${style.name} selected. This browser could not save the preference.`;
-      }
-    }
-  };
-
-  const renderStyleOptions = () => {
-    data.styles.forEach(style => {
-      const button = makeElement('button', 'milestones-style-option');
-      button.type = 'button';
-      button.dataset.styleId = style.id;
-      button.setAttribute('aria-label', style.name);
-      button.setAttribute('aria-pressed', 'false');
-      const preview = makeElement('span', 'milestones-style-preview');
-      preview.dataset.styleId = style.id;
-      preview.setAttribute('aria-hidden', 'true');
-      for (let index = 0; index < 3; index += 1) preview.appendChild(document.createElement('i'));
-      button.append(preview, makeElement('span', 'milestones-style-label', style.name));
-      button.addEventListener('click', () => setPresentation(style.id, true));
-      elements.styleOptions.appendChild(button);
-    });
-  };
-
-  const addModalFact = (label, value) => {
-    const wrapper = makeElement('div');
-    wrapper.append(makeElement('dt', '', label), makeElement('dd', '', value || 'Not provided'));
-    elements.modalFacts.appendChild(wrapper);
-  };
-
-  const addModalAction = (label, href, download) => {
-    if (!href) {
-      const unavailable = makeElement('button', '', `${label} unavailable`);
-      unavailable.type = 'button';
-      unavailable.disabled = true;
-      elements.modalActions.appendChild(unavailable);
-      return;
-    }
-    const link = makeLink(href, label, '', !download);
-    if (download) link.download = '';
-    elements.modalActions.appendChild(link);
-  };
-
-  const renderPreview = item => {
-    elements.modalPreview.replaceChildren();
-    const file = item.previewFile || item.previewUrl;
-    if (!file) {
-      elements.modalPreview.appendChild(makeElement('p', '',
-        item.type === 'credential'
-          ? 'Certificate preview unavailable — no certificate file is present in the portfolio.'
-          : 'No proof image or document is available in the project assets.'));
-      return false;
-    }
-
-    if (/\.(png|jpe?g|webp|gif|svg)(?:[?#].*)?$/i.test(file)) {
-      const image = makeElement('img');
-      image.src = file;
-      image.alt = `Preview of ${item.title}`;
-      image.loading = 'lazy';
-      elements.modalPreview.appendChild(image);
-    } else {
-      const frame = makeElement('iframe');
-      frame.src = file;
-      frame.title = `PDF preview of ${item.title}`;
-      frame.loading = 'lazy';
-      elements.modalPreview.appendChild(frame);
-    }
-    return true;
-  };
-
-  const openItemModal = item => {
+  function openItemModal(item) {
+    if (!el.modal) return;
     previousFocus = document.activeElement;
-    elements.modalEyebrow.textContent = item.categoryLabel || item.issuer || 'Milestone';
-    elements.modalTitle.textContent = item.title;
-    elements.modalDescription.textContent = item.details || item.description || '';
-    elements.modalFacts.replaceChildren();
-    elements.modalActions.replaceChildren();
-    const hasPreview = renderPreview(item);
+    el.modalEyebrow.textContent = item.categoryLabel || item.issuer || 'Milestone';
+    el.modalTitle.textContent = item.title;
+    el.modalDescription.textContent = item.details || item.description || '';
+    el.modalFacts.replaceChildren();
+    el.modalActions.replaceChildren();
+    el.modalPreview.replaceChildren();
+
+    const file = item.previewFile || item.previewUrl;
+    if (file) {
+      if (/\.(png|jpe?g|webp|gif|svg)(?:[?#].*)?$/i.test(file)) {
+        const img = document.createElement('img');
+        img.src = file;
+        img.alt = `Preview of ${item.title}`;
+        img.className = 'ms-modal-image';
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-pressed', 'false');
+        img.setAttribute('aria-label', `Zoom certificate preview for ${item.title}`);
+        el.modalPreview.appendChild(img);
+      } else {
+        const frame = document.createElement('iframe');
+        frame.src = file;
+        frame.title = `Certificate preview of ${item.title}`;
+        el.modalPreview.appendChild(frame);
+      }
+    } else {
+      el.modalPreview.textContent = item.type === 'credential'
+        ? 'Certificate preview unavailable — add a real file URL in milestones-data.js to display it here.'
+        : 'No proof image or document is attached yet.';
+    }
+
+    const addFact = (label, value) => {
+      const wrap = document.createElement('div');
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = label;
+      dd.textContent = value || 'Not provided';
+      wrap.append(dt, dd);
+      el.modalFacts.appendChild(wrap);
+    };
 
     if (item.type === 'credential') {
-      addModalFact('Issuing organization', item.issuer);
-      addModalFact('Issue date', item.issueDate);
-      addModalFact('Credential ID', item.credentialId);
-      addModalFact('Verification', item.verificationUrl ? 'Available' : 'Not provided');
-      elements.modalUnavailable.hidden = Boolean(hasPreview && item.verificationUrl);
-      elements.modalUnavailable.textContent = hasPreview
-        ? item.verificationUrl ? '' : 'No external verification link was provided.'
-        : 'Certificate file and verification details were not available in the project assets.';
-      addModalAction('Download certificate', item.downloadFile || item.previewFile, Boolean(item.downloadFile || item.previewFile));
+      addFact('Issuer', item.issuer);
+      addFact('Issue Date', item.issueDate);
+      addFact('Credential ID', item.credentialId);
+      addFact('Verification', item.verificationUrl ? 'Available' : 'Not provided');
+      el.modalUnavailable.hidden = Boolean(file || item.verificationUrl);
+      el.modalUnavailable.textContent = 'Certificate URL / file is currently unavailable — no broken link is rendered.';
+
+      if (item.downloadFile) {
+        const download = document.createElement('a');
+        download.href = item.downloadFile;
+        download.download = '';
+        download.textContent = 'Download Certificate';
+        el.modalActions.appendChild(download);
+      }
+
       if (item.verificationUrl) {
-        elements.modalActions.appendChild(makeLink(item.verificationUrl, 'Verify credential ↗', '', true));
+        const a = document.createElement('a');
+        a.href = item.verificationUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = 'Verify Credential ↗';
+        el.modalActions.appendChild(a);
       } else {
-        addModalAction('Verification', null, false);
+        const dis = document.createElement('button');
+        dis.type = 'button';
+        dis.disabled = true;
+        dis.textContent = 'Certificate URL unavailable';
+        el.modalActions.appendChild(dis);
       }
     } else {
-      addModalFact('Category', item.categoryLabel);
-      addModalFact('Highlights', (item.tags || []).join(' · ') || 'Not provided');
-      elements.modalUnavailable.hidden = hasPreview || Boolean(item.link);
-      elements.modalUnavailable.textContent = hasPreview || item.link
-        ? ''
-        : 'No certificate file or external proof link is available for this milestone.';
-      if (item.link) elements.modalActions.appendChild(makeLink(item.link, item.linkLabel || 'Open related project ↗', '', true));
+      addFact('Category', item.categoryLabel);
+      addFact('Date', item.date || 'Oct 2024');
+      addFact('Highlights', (item.tags || []).join(' · '));
+      el.modalUnavailable.hidden = true;
+      if (item.link) {
+        const a = document.createElement('a');
+        a.href = item.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = item.linkLabel || 'Open Project ↗';
+        el.modalActions.appendChild(a);
+      }
     }
 
-    elements.modal.hidden = false;
+    el.modal.hidden = false;
     document.body.classList.add('milestones-modal-open');
-    elements.modal.querySelector('.milestones-modal-close').focus();
-  };
+    el.modal.querySelector('.milestones-modal-close')?.focus();
+  }
 
-  const closeModal = () => {
-    if (elements.modal.hidden) return;
-    elements.modal.hidden = true;
+  function closeModal() {
+    if (!el.modal || el.modal.hidden) return;
+    el.modal.hidden = true;
     document.body.classList.remove('milestones-modal-open');
     if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
     previousFocus = null;
-  };
+  }
 
-  elements.modal.addEventListener('click', event => {
-    if (event.target.closest('[data-modal-dismiss]') || event.target.closest('.milestones-modal-close')) closeModal();
+  el.modal?.addEventListener('click', e => {
+    if (e.target.closest('[data-modal-dismiss]') || e.target.closest('.milestones-modal-close')) closeModal();
+    const previewImage = e.target.closest('.ms-modal-image');
+    if (previewImage) {
+      previewImage.classList.toggle('is-zoomed');
+      const zoomed = previewImage.classList.contains('is-zoomed');
+      previewImage.setAttribute('aria-pressed', String(zoomed));
+      previewImage.setAttribute('aria-label', `${zoomed ? 'Restore' : 'Zoom'} certificate preview`);
+    }
   });
 
-  elements.modal.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
+  el.modal?.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ms-modal-image')) {
+      e.preventDefault();
+      e.target.classList.toggle('is-zoomed');
+      const zoomed = e.target.classList.contains('is-zoomed');
+      e.target.setAttribute('aria-pressed', String(zoomed));
+      e.target.setAttribute('aria-label', `${zoomed ? 'Restore' : 'Zoom'} certificate preview`);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!el.modal || el.modal.hidden) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
       closeModal();
       return;
     }
-    if (event.key !== 'Tab') return;
-    const focusable = Array.from(elements.modalDialog.querySelectorAll('a[href], button:not(:disabled), iframe'))
-      .filter(element => !element.hidden);
-    if (!focusable.length) {
-      event.preventDefault();
-      elements.modalDialog.focus();
-      return;
-    }
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
+
+    if (e.key === 'Tab') {
+      const focusable = [...el.modal.querySelectorAll(
+        'a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])'
+      )].filter(node => !node.hidden && node.getClientRects().length);
+      if (!focusable.length) {
+        e.preventDefault();
+        el.modalDialog?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === el.modalDialog)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
-
-  renderCertifications();
-  renderTimeline();
-  renderStyleOptions();
-
-  let savedStyle = 'hero-cards';
-  try {
-    const storedStyle = window.localStorage.getItem(styleStorageKey);
-    if (validStyles.has(storedStyle)) savedStyle = storedStyle;
-    else if (storedStyle !== null) window.localStorage.removeItem(styleStorageKey);
-  } catch (error) {
-    console.warn('Milestones style preference could not be read from this browser.', error);
-  }
-  setPresentation(savedStyle, false);
-
-  let resizeTimer = 0;
-  window.addEventListener('resize', () => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(renderCarousel, 100);
-  }, { passive: true });
 })();

@@ -48,8 +48,7 @@ window.CYBERSECURITY_LAB_DATA = {
       published: "2021-12-10",
       summary:
         "JNDI features in Apache Log4j2 fail to protect against attacker-controlled LDAP/RMI endpoints when message lookup substitution is enabled.",
-      advisory: "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
-      relatedProject: "LogSentry"
+      advisory: "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
     }
   ],
 
@@ -108,7 +107,7 @@ window.CYBERSECURITY_LAB_DATA = {
       name: "Exploit Public-Facing Application",
       description:
         "Hardening HTTP headers, CSP, HSTS, TLS posture, and dependency versions reduces the attack surface of exposed web services.",
-      projects: ["HeaderGuard", "VULNEXA", "APIShield"]
+      projects: ["HeaderGuard", "VULNEXA"]
     }
   ],
 
@@ -192,7 +191,7 @@ window.CYBERSECURITY_LAB_DATA = {
       status: "Monitored",
       x: 215,
       y: 175,
-      details: "Enforces JWT validation and rate limits; planned target for APIShield OWASP API Top 10 checks."
+      details: "Enforces JWT validation and rate limits for the isolated lab API gateway."
     },
     {
       id: "kali",
@@ -212,7 +211,7 @@ window.CYBERSECURITY_LAB_DATA = {
       status: "Listening",
       x: 365,
       y: 175,
-      details: "Captures mirrored lab traffic for NetScope-netanalyzer dissection and upcoming LogSentry alerting."
+      details: "Captures mirrored lab traffic for NetScope-netanalyzer dissection and analysis."
     },
     {
       id: "vault",
@@ -279,7 +278,7 @@ window.CYBERSECURITY_LAB_DATA = {
     {
       date: "Dec 21, 2026",
       title: "Social-Phish & Security Roadmap",
-      detail: "Added Social-Phish educational framework and planned LogSentry, CloudFence & APIShield concepts.",
+      detail: "Added the Social-Phish educational framework to the security roadmap.",
       badge: "Latest"
     },
     {
