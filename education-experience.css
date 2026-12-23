@@ -1,0 +1,1638 @@
+#experience {
+  --journey-bg: #050b1b;
+  --journey-surface: #0b1530;
+  --journey-card: #101e3d;
+  --journey-card-soft: #132444;
+  --journey-cyan: #00d9ff;
+  --journey-blue: #287bff;
+  --journey-violet: #a855f7;
+  --journey-orange: #ff9d32;
+  --journey-text: #f7f9ff;
+  --journey-muted: #aab9d5;
+  --journey-line: rgba(154, 181, 224, 0.2);
+  position: relative;
+  isolation: isolate;
+  padding: clamp(64px, 8vw, 108px) clamp(18px, 4vw, 64px);
+  color: var(--journey-text);
+  background:
+    radial-gradient(ellipse at 8% 5%, rgba(40, 123, 255, 0.12), transparent 35%),
+    radial-gradient(ellipse at 94% 45%, rgba(168, 85, 247, 0.1), transparent 33%),
+    linear-gradient(145deg, #050b1b, #08132a 53%, #050b1b);
+}
+
+#experience .experience-shell {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+#experience .experience-section-header {
+  max-width: 850px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+#experience .experience-section-header .section-label,
+#experience .academic-eyebrow {
+  color: var(--journey-cyan);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#experience .section-title {
+  margin: 13px 0 12px;
+  color: var(--journey-text);
+  font-size: clamp(2rem, 4.2vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+#experience .journey-title-accent {
+  color: transparent;
+  background: linear-gradient(100deg, var(--journey-cyan), #9e8bff 74%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: none;
+}
+
+#experience .experience-intro {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--journey-muted);
+  font-size: clamp(0.9rem, 1.5vw, 1.02rem);
+  line-height: 1.7;
+}
+
+#experience .academic-profile {
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--journey-line);
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(40, 123, 255, 0.08), transparent 42%),
+    var(--journey-surface);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.24);
+}
+
+#experience .academic-profile-heading,
+#experience .learning-journey-heading,
+#experience .internship-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+#experience .academic-profile-heading {
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+#experience .academic-profile-heading h3,
+#experience .internship-heading h3 {
+  margin: 7px 0 0;
+  color: var(--journey-text);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+#experience .academic-period-badge,
+#experience .internship-count-badge {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 217, 255, 0.27);
+  border-radius: 999px;
+  background: rgba(0, 217, 255, 0.08);
+  color: #c7f7ff;
+  font-size: 0.73rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+#experience .academic-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 28px 32px;
+}
+
+#experience .academic-overview,
+#experience .academic-detail {
+  min-width: 0;
+}
+
+#experience .academic-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#experience .academic-identity {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(105px, 0.66fr);
+  align-items: center;
+  min-height: 208px;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid rgba(104, 145, 207, 0.24);
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 84% 40%, rgba(40, 123, 255, 0.16), transparent 34%),
+    linear-gradient(145deg, #122849, #0d1b35 80%);
+}
+
+#experience .academic-identity::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.025), transparent 65%);
+  content: "";
+  pointer-events: none;
+}
+
+#experience .academic-identity-copy {
+  position: relative;
+  z-index: 1;
+}
+
+#experience .academic-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+  color: var(--journey-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+#experience .college-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 13px;
+  background: #fff;
+  object-fit: contain;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+#experience .college-logo:hover {
+  transform: translateY(-3px) rotate(-2deg);
+  box-shadow: 0 8px 20px rgba(0, 217, 255, 0.18);
+}
+
+#experience .academic-identity h4 {
+  max-width: 310px;
+  margin: 0;
+  color: var(--journey-text);
+  font-size: clamp(1.03rem, 1.6vw, 1.26rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+#experience .academic-identity h4 span {
+  color: #c8d7f0;
+  font-size: 0.82em;
+  white-space: nowrap;
+}
+
+#experience .academic-location {
+  margin: 8px 0 0;
+  color: var(--journey-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+#experience .academic-illustration {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  animation: academic-cap-float 5.5s ease-in-out infinite;
+}
+
+#experience .academic-illustration svg {
+  display: block;
+  width: 100%;
+  max-height: 164px;
+  overflow: visible;
+}
+
+#experience .academic-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0;
+}
+
+#experience .academic-facts > div {
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid rgba(154, 181, 224, 0.14);
+  border-radius: 13px;
+  background: rgba(16, 30, 61, 0.72);
+}
+
+#experience .academic-facts dt {
+  margin-bottom: 5px;
+  color: #91a8ca;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#experience .academic-facts dd {
+  margin: 0;
+  color: var(--journey-text);
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+#experience .academic-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+#experience .academic-highlight {
+  display: flex;
+  min-width: 0;
+  min-height: 91px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 10px;
+  border: 1px solid rgba(40, 123, 255, 0.2);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(40, 123, 255, 0.1), rgba(16, 30, 61, 0.58));
+  text-align: center;
+}
+
+#experience .academic-highlight-value {
+  color: var(--journey-cyan);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+#experience .academic-highlight > span:last-child {
+  margin-top: 5px;
+  color: var(--journey-muted);
+  font-size: 0.66rem;
+  line-height: 1.35;
+}
+
+#experience .academic-highlight small {
+  color: #8da4c8;
+  font-size: 0.75em;
+}
+
+#experience .academic-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+#experience .academic-block {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid rgba(154, 181, 224, 0.15);
+  border-radius: 18px;
+  background: rgba(16, 30, 61, 0.78);
+}
+
+#experience .academic-block-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+#experience .academic-block-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  border-radius: 11px;
+  background: rgba(0, 217, 255, 0.08);
+  color: var(--journey-cyan);
+}
+
+#experience .academic-block-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+#experience .academic-block-heading h4,
+#experience .learning-journey-heading h4 {
+  margin: 0;
+  color: var(--journey-text);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+#experience .academic-block-heading p,
+#experience .learning-journey-heading p {
+  margin: 3px 0 0;
+  color: var(--journey-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+#experience .academic-coursework {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#experience .academic-course-badge {
+  position: relative;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(108, 144, 200, 0.22);
+  border-radius: 11px;
+  background: #122342;
+  color: #d4e2f7;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: left;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+#experience .academic-course-badge svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  color: var(--journey-cyan);
+}
+
+#experience .academic-course-badge span {
+  min-width: 0;
+}
+
+#experience .academic-course-badge:hover,
+#experience .academic-course-badge[aria-pressed="true"] {
+  transform: translateY(-2px);
+  border-color: rgba(0, 217, 255, 0.55);
+  background: #17335a;
+  color: #fff;
+}
+
+#experience .academic-course-badge:focus-visible,
+#experience .internship-step:focus-visible,
+#experience .internship-indicator:focus-visible,
+#experience .internship-control:focus-visible {
+  outline: 2px solid var(--journey-cyan);
+  outline-offset: 3px;
+}
+
+#experience .coursework-selection {
+  min-height: 1em;
+  margin: 10px 0 0;
+  color: #8fa7ca;
+  font-size: 0.68rem;
+}
+
+#experience .foundation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+#experience .foundation-card {
+  position: relative;
+  min-width: 0;
+  padding: 13px 13px 14px;
+  border: 1px solid rgba(108, 144, 200, 0.17);
+  border-radius: 13px;
+  background: rgba(11, 21, 48, 0.72);
+}
+
+#experience .foundation-index {
+  color: var(--journey-violet);
+  font-size: 0.63rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+}
+
+#experience .foundation-card h5 {
+  margin: 7px 0 5px;
+  color: #eef4ff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+#experience .foundation-card p {
+  margin: 0;
+  color: var(--journey-muted);
+  font-size: 0.67rem;
+  line-height: 1.55;
+}
+
+#experience .learning-journey {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  padding: 22px 2px 0;
+  border-top: 1px solid var(--journey-line);
+}
+
+#experience .learning-journey-heading {
+  align-items: flex-end;
+  margin-bottom: 22px;
+}
+
+#experience .learning-journey-heading h4 {
+  margin-top: 5px;
+  font-size: 1.12rem;
+}
+
+#experience .learning-journey-heading > p {
+  margin: 0 0 2px;
+}
+
+#experience .academic-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#experience .academic-timeline::before {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  left: 8px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--journey-blue), var(--journey-cyan), var(--journey-violet));
+  content: "";
+}
+
+#experience .academic-timeline li {
+  position: relative;
+  min-width: 0;
+  padding-top: 24px;
+}
+
+#experience .academic-timeline time {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  padding: 0 7px 0 18px;
+  background: var(--journey-surface);
+  color: var(--journey-cyan);
+  font-size: 0.75rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+#experience .academic-timeline time::before {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--journey-cyan);
+  border-radius: 50%;
+  background: var(--journey-surface);
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.2);
+  content: "";
+}
+
+#experience .academic-timeline li span {
+  display: block;
+  max-width: 205px;
+  color: #c2d0e7;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+#experience .internship-journey {
+  width: 100%;
+  padding: 0;
+  margin-top: clamp(40px, 6vw, 68px);
+}
+
+#experience .internship-heading {
+  width: 100%;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+#experience .internship-heading h3 {
+  margin-top: 8px;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+}
+
+#experience .internship-heading p {
+  max-width: 650px;
+  margin: 8px 0 0;
+  color: var(--journey-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+#experience .internship-count-badge {
+  margin-bottom: 4px;
+  border-color: rgba(168, 85, 247, 0.28);
+  background: rgba(168, 85, 247, 0.09);
+  color: #e1d2ff;
+}
+
+#experience .timeline-context {
+  width: 100%;
+  margin: 0 0 25px;
+  color: #91a7c8;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+#experience .internship-timeline-wrap {
+  position: relative;
+  width: 100%;
+  padding: 0 1px;
+}
+
+#experience .internship-timeline-progress {
+  position: absolute;
+  top: 23px;
+  right: 10%;
+  left: 10%;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(119, 149, 195, 0.23);
+}
+
+#experience .internship-timeline-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--journey-blue), var(--journey-cyan), var(--journey-violet));
+  transition: width 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+#experience .internship-timeline {
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#experience .internship-step {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 5px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+}
+
+#experience .internship-step-mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  margin-bottom: 10px;
+  border: 1px solid rgba(137, 165, 211, 0.36);
+  border-radius: 16px;
+  background: #101e3d;
+  color: #b8c9e4;
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+#experience .internship-step:hover .internship-step-mark {
+  transform: translateY(-3px);
+  border-color: rgba(0, 217, 255, 0.62);
+  color: #fff;
+}
+
+#experience .internship-step[aria-selected="true"] .internship-step-mark {
+  transform: translateY(-2px);
+  border-color: var(--journey-cyan);
+  background: linear-gradient(145deg, #145b91, #18336a);
+  color: #fff;
+  box-shadow: 0 0 0 5px rgba(0, 217, 255, 0.08), 0 8px 22px rgba(0, 217, 255, 0.14);
+}
+
+#experience .internship-step[data-entry-type="offer"][aria-selected="true"] .internship-step-mark {
+  border-color: var(--journey-orange);
+  background: linear-gradient(145deg, #8a4c1b, #48311f);
+  box-shadow: 0 0 0 5px rgba(255, 157, 50, 0.09), 0 8px 22px rgba(255, 157, 50, 0.15);
+}
+
+#experience .internship-step-name {
+  display: block;
+  max-width: 100%;
+  color: #e3ecfa;
+  font-size: 0.71rem;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#experience .internship-step-period {
+  display: block;
+  margin-top: 4px;
+  color: #8fa6c9;
+  font-size: 0.64rem;
+  line-height: 1.4;
+}
+
+#experience .internship-step-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+#experience .internship-step[aria-selected="true"] .internship-step-name,
+#experience .internship-step[aria-selected="true"] .internship-step-period {
+  color: #fff;
+}
+
+#experience .internship-detail-panel {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 24px;
+  min-height: 194px;
+  margin-top: 20px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid rgba(40, 123, 255, 0.25);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 96% 0%, rgba(40, 123, 255, 0.13), transparent 38%),
+    linear-gradient(125deg, #101e3d, #0d1a33);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.2);
+  transition: opacity 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+#experience .internship-detail-panel.is-changing {
+  transform: translateY(5px);
+  opacity: 0.45;
+}
+
+#experience .internship-detail-panel[data-entry-type="offer"] {
+  border-color: rgba(255, 157, 50, 0.43);
+  background:
+    radial-gradient(ellipse at 96% 0%, rgba(255, 157, 50, 0.14), transparent 38%),
+    linear-gradient(125deg, #2a2130, #171b2d);
+}
+
+#experience .internship-loading {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--journey-muted);
+}
+
+#experience .internship-detail-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 17px;
+}
+
+#experience .internship-detail-mark {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  place-items: center;
+  border: 1px solid rgba(0, 217, 255, 0.32);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(40, 123, 255, 0.25), rgba(0, 217, 255, 0.08));
+  color: #d7faff;
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+#experience .internship-detail-panel[data-entry-type="offer"] .internship-detail-mark {
+  border-color: rgba(255, 157, 50, 0.5);
+  background: linear-gradient(145deg, rgba(255, 157, 50, 0.26), rgba(255, 157, 50, 0.07));
+  color: #ffe0b9;
+}
+
+#experience .internship-detail-copy {
+  min-width: 0;
+}
+
+#experience .internship-detail-type {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: var(--journey-cyan);
+  font-size: 0.65rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#experience .internship-detail-panel[data-entry-type="offer"] .internship-detail-type {
+  color: var(--journey-orange);
+}
+
+#experience .internship-detail-copy h4 {
+  margin: 0;
+  color: var(--journey-text);
+  font-size: clamp(1.16rem, 2.4vw, 1.65rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#experience .internship-detail-role {
+  margin: 5px 0 0;
+  color: #c0cfe5;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+#experience .internship-detail-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(139, 166, 207, 0.2);
+  border-radius: 12px;
+  background: rgba(5, 11, 27, 0.38);
+  color: #e1eaf8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#experience .internship-detail-period svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: var(--journey-cyan);
+}
+
+#experience .internship-detail-panel[data-entry-type="offer"] .internship-detail-period svg {
+  color: var(--journey-orange);
+}
+
+#experience .internship-technologies {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 3px;
+}
+
+#experience .internship-technologies-label {
+  margin-right: 3px;
+  color: #91a7c8;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+#experience .internship-tech {
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 217, 255, 0.17);
+  border-radius: 999px;
+  background: rgba(0, 217, 255, 0.07);
+  color: #c5f4ff;
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+#experience .internship-detail-panel[data-entry-type="offer"] .internship-tech {
+  border-color: rgba(255, 157, 50, 0.22);
+  background: rgba(255, 157, 50, 0.08);
+  color: #ffdfb8;
+}
+
+#experience .internship-controls {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+#experience .internship-control {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid rgba(132, 162, 209, 0.22);
+  border-radius: 11px;
+  background: rgba(16, 30, 61, 0.72);
+  color: #d6e3f6;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+#experience .internship-control:hover {
+  border-color: rgba(0, 217, 255, 0.45);
+  background: rgba(22, 47, 83, 0.9);
+}
+
+#experience .internship-control:last-child {
+  justify-self: end;
+}
+
+#experience .internship-control svg {
+  width: 16px;
+  height: 16px;
+}
+
+#experience .internship-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#experience .internship-indicator {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#experience .internship-indicator::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #637a9e;
+  content: "";
+  transition: width 180ms ease, border-radius 180ms ease, background 180ms ease;
+}
+
+#experience .internship-indicator[aria-current="step"]::before {
+  width: 25px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--journey-blue), var(--journey-cyan));
+}
+
+#experience .internship-indicator[data-entry-type="offer"][aria-current="step"]::before {
+  background: linear-gradient(90deg, #c87527, var(--journey-orange));
+}
+
+#experience .experience-source {
+  margin-top: 28px;
+}
+
+#experience.is-interactive .experience-source {
+  display: none;
+}
+
+#experience .experience-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(28px, 4vw, 42px);
+  border: 1px solid rgba(130, 159, 203, 0.2);
+  border-radius: 20px;
+  background: rgba(11, 21, 48, 0.9);
+  box-shadow: 0 15px 38px rgba(0, 0, 0, 0.17);
+}
+
+#experience .experience-stat {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+  padding: 20px clamp(12px, 2.1vw, 25px);
+}
+
+#experience .experience-stat + .experience-stat {
+  border-left: 1px solid rgba(130, 159, 203, 0.19);
+}
+
+#experience .experience-stat > svg {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  color: var(--journey-cyan);
+}
+
+#experience .experience-stat:nth-child(2) > svg {
+  color: #8f8bff;
+}
+
+#experience .experience-stat:nth-child(3) > svg {
+  color: #78a5ff;
+}
+
+#experience .experience-stat:nth-child(4) > svg {
+  color: var(--journey-violet);
+}
+
+#experience .experience-stat > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#experience .experience-stat strong {
+  color: #f6f9ff;
+  font-size: 0.91rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+#experience .experience-stat > div > span {
+  color: #91a7c8;
+  font-size: 0.67rem;
+  line-height: 1.4;
+}
+
+#experience .experience-stat [data-count-target] {
+  display: inline-block;
+}
+
+#experience .experience-source h4 {
+  color: var(--journey-text);
+}
+
+#experience .academic-course-badge {
+  animation: none;
+}
+
+#experience.is-in-view .academic-course-badge {
+  animation: coursework-badge-in 420ms both;
+}
+
+#experience.is-in-view .academic-course-badge:nth-child(2) { animation-delay: 40ms; }
+#experience.is-in-view .academic-course-badge:nth-child(3) { animation-delay: 80ms; }
+#experience.is-in-view .academic-course-badge:nth-child(4) { animation-delay: 120ms; }
+#experience.is-in-view .academic-course-badge:nth-child(5) { animation-delay: 160ms; }
+#experience.is-in-view .academic-course-badge:nth-child(6) { animation-delay: 200ms; }
+#experience.is-in-view .academic-course-badge:nth-child(7) { animation-delay: 240ms; }
+#experience.is-in-view .academic-course-badge:nth-child(8) { animation-delay: 280ms; }
+#experience.is-in-view .academic-course-badge:nth-child(9) { animation-delay: 320ms; }
+
+@keyframes academic-cap-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes coursework-badge-in {
+  from { transform: translateY(7px); opacity: 0.35; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 1000px) {
+  #experience .academic-profile-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 22px;
+  }
+
+  #experience .academic-coursework {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #experience .experience-stat {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 800px) {
+  #experience {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  #experience .academic-identity {
+    grid-template-columns: minmax(0, 1.2fr) minmax(150px, 0.7fr);
+  }
+
+  #experience .academic-coursework {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #experience .experience-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #experience .experience-stat:nth-child(3) {
+    border-top: 1px solid rgba(130, 159, 203, 0.19);
+    border-left: 0;
+  }
+
+  #experience .experience-stat:nth-child(4) {
+    border-top: 1px solid rgba(130, 159, 203, 0.19);
+  }
+}
+
+@media (max-width: 720px) {
+  #experience .academic-profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  #experience {
+    padding: 58px 16px;
+  }
+
+  #experience .experience-section-header {
+    margin-bottom: 28px;
+  }
+
+  #experience .academic-profile {
+    padding: 19px 15px;
+    border-radius: 21px;
+  }
+
+  #experience .academic-profile-heading,
+  #experience .internship-heading {
+    align-items: flex-start;
+  }
+
+  #experience .academic-period-badge {
+    padding: 7px 9px;
+    font-size: 0.65rem;
+  }
+
+  #experience .academic-identity {
+    grid-template-columns: minmax(0, 1fr) 108px;
+    min-height: 178px;
+    padding: 15px;
+  }
+
+  #experience .academic-illustration svg {
+    max-height: 125px;
+  }
+
+  #experience .academic-facts {
+    gap: 7px;
+  }
+
+  #experience .academic-facts > div {
+    padding: 10px;
+  }
+
+  #experience .academic-facts dd {
+    font-size: 0.74rem;
+  }
+
+  #experience .academic-highlight {
+    min-height: 82px;
+    padding: 9px 6px;
+  }
+
+  #experience .academic-block {
+    padding: 15px 12px;
+  }
+
+  #experience .academic-coursework {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #experience .academic-course-badge {
+    padding: 8px;
+    font-size: 0.65rem;
+  }
+
+  #experience .foundation-grid {
+    gap: 7px;
+  }
+
+  #experience .foundation-card {
+    padding: 11px 10px;
+  }
+
+  #experience .foundation-card h5 {
+    font-size: 0.7rem;
+  }
+
+  #experience .foundation-card p {
+    font-size: 0.63rem;
+  }
+
+  #experience .learning-journey {
+    padding-top: 18px;
+  }
+
+  #experience .learning-journey-heading {
+    align-items: flex-start;
+  }
+
+  #experience .learning-journey-heading > p {
+    max-width: 110px;
+    text-align: right;
+  }
+
+  #experience .academic-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding-left: 2px;
+  }
+
+  #experience .academic-timeline::before {
+    top: 8px;
+    right: auto;
+    bottom: 8px;
+    left: 7px;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, var(--journey-blue), var(--journey-cyan), var(--journey-violet));
+  }
+
+  #experience .academic-timeline li {
+    min-height: 25px;
+    padding: 0 0 0 30px;
+  }
+
+  #experience .academic-timeline time {
+    position: static;
+    display: inline-block;
+    margin-bottom: 3px;
+    padding: 0;
+    background: transparent;
+  }
+
+  #experience .academic-timeline time::before {
+    top: 4px;
+    left: 2px;
+  }
+
+  #experience .academic-timeline li span {
+    max-width: none;
+  }
+
+  #experience .internship-heading {
+    display: block;
+  }
+
+  #experience .internship-count-badge {
+    display: inline-block;
+    margin-top: 13px;
+  }
+
+  #experience .timeline-context {
+    margin-bottom: 19px;
+  }
+
+  #experience .internship-timeline-progress {
+    top: 23px;
+    right: auto;
+    bottom: 23px;
+    left: 23px;
+    width: 2px;
+    height: auto;
+  }
+
+  #experience .internship-timeline-progress span {
+    width: 100%;
+    height: var(--journey-progress, 0%);
+    transition: height 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  #experience .internship-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #experience .internship-step {
+    min-height: 63px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 13px;
+    padding: 5px 8px 5px 0;
+    text-align: left;
+  }
+
+  #experience .internship-step-mark {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+  }
+
+  #experience .internship-detail-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+    min-height: 0;
+    margin-top: 17px;
+    padding: 19px 15px;
+    border-radius: 18px;
+  }
+
+  #experience .internship-detail-identity {
+    gap: 12px;
+  }
+
+  #experience .internship-detail-mark {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+    border-radius: 16px;
+  }
+
+  #experience .internship-detail-period {
+    width: fit-content;
+    white-space: normal;
+  }
+
+  #experience .internship-technologies {
+    grid-column: auto;
+  }
+
+  #experience .internship-controls {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 4px;
+  }
+
+  #experience .internship-control {
+    width: 44px;
+    justify-content: center;
+    padding: 7px;
+    font-size: 0.67rem;
+  }
+
+  #experience .internship-control span {
+    display: none;
+  }
+
+  #experience .internship-indicators {
+    gap: 7px;
+  }
+
+  #experience .experience-stats {
+    border-radius: 16px;
+  }
+
+  #experience .experience-stat {
+    align-items: flex-start;
+    gap: 9px;
+    padding: 14px 10px;
+  }
+
+  #experience .experience-stat > svg {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  #experience .experience-stat strong {
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+
+  #experience .experience-stat > div > span {
+    font-size: 0.62rem;
+  }
+}
+
+@media (max-width: 390px) {
+  #experience .academic-identity {
+    grid-template-columns: minmax(0, 1fr) 82px;
+  }
+
+  #experience .academic-brand {
+    gap: 8px;
+    font-size: 0.61rem;
+  }
+
+  #experience .college-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  #experience .academic-identity h4 {
+    font-size: 0.97rem;
+  }
+
+  #experience .academic-highlight-value {
+    font-size: 1.05rem;
+  }
+
+  #experience .internship-indicators {
+    gap: 5px;
+  }
+
+  #experience .internship-indicator {
+    width: 24px;
+    height: 24px;
+  }
+
+  #experience .internship-indicator::before {
+    width: 7px;
+    height: 7px;
+  }
+
+  #experience .internship-indicator[aria-current="step"]::before {
+    width: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #experience *,
+  #experience *::before,
+  #experience *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#experience .internship-step[data-company="sprintm"],
+#experience .internship-detail-panel[data-company="sprintm"] {
+  --internship-accent: #22d3ee;
+  --internship-rgb: 34, 211, 238;
+}
+
+#experience .internship-step[data-company="pantech"],
+#experience .internship-detail-panel[data-company="pantech"] {
+  --internship-accent: #c084fc;
+  --internship-rgb: 192, 132, 252;
+}
+
+#experience .internship-step[data-company="nexbyte"],
+#experience .internship-detail-panel[data-company="nexbyte"] {
+  --internship-accent: #60a5fa;
+  --internship-rgb: 96, 165, 250;
+}
+
+#experience .internship-step[data-company="itqhub"],
+#experience .internship-detail-panel[data-company="itqhub"] {
+  --internship-accent: #38d3a0;
+  --internship-rgb: 56, 211, 160;
+}
+
+#experience .internship-step[data-company="zaalima"],
+#experience .internship-detail-panel[data-company="zaalima"] {
+  --internship-accent: #fb923c;
+  --internship-rgb: 251, 146, 60;
+}
+
+#experience .internship-step[data-company="company"],
+#experience .internship-detail-panel[data-company="company"] {
+  --internship-accent: #22d3ee;
+  --internship-rgb: 34, 211, 238;
+}
+
+#experience .internship-step-mark,
+#experience .internship-detail-mark {
+  color: var(--internship-accent, var(--journey-cyan));
+}
+
+#experience .internship-step-mark svg {
+  width: 23px;
+  height: 23px;
+}
+
+#experience .internship-detail-mark {
+  border-color: rgba(var(--internship-rgb, 0, 217, 255), 0.42);
+  background: linear-gradient(145deg, rgba(var(--internship-rgb, 0, 217, 255), 0.2), rgba(var(--internship-rgb, 0, 217, 255), 0.06));
+  font-size: 0;
+}
+
+#experience .internship-detail-mark svg {
+  width: 31px;
+  height: 31px;
+}
+
+#experience .internship-step[data-company] .internship-step-mark {
+  border-color: rgba(var(--internship-rgb), 0.4);
+  background: linear-gradient(145deg, rgba(var(--internship-rgb), 0.17), rgba(var(--internship-rgb), 0.05));
+  color: var(--internship-accent);
+}
+
+#experience .internship-step[data-company][aria-selected="true"] .internship-step-mark {
+  border-color: rgba(var(--internship-rgb), 0.8);
+  background: linear-gradient(145deg, rgba(var(--internship-rgb), 0.34), rgba(var(--internship-rgb), 0.11));
+  box-shadow: 0 0 0 5px rgba(var(--internship-rgb), 0.09), 0 8px 22px rgba(var(--internship-rgb), 0.16);
+  color: var(--internship-accent);
+}
+
+#experience .internship-detail-panel[data-company] {
+  border-color: rgba(var(--internship-rgb), 0.38);
+  background:
+    radial-gradient(ellipse at 96% 0%, rgba(var(--internship-rgb), 0.13), transparent 40%),
+    linear-gradient(125deg, #101e3d, #0d1a33);
+}
+
+#experience .internship-detail-panel[data-company] .internship-detail-mark {
+  border-color: rgba(var(--internship-rgb), 0.52);
+  background: linear-gradient(145deg, rgba(var(--internship-rgb), 0.25), rgba(var(--internship-rgb), 0.08));
+  color: var(--internship-accent);
+}
+
+#experience .internship-detail-panel[data-company] .internship-detail-type,
+#experience .internship-detail-panel[data-company] .internship-detail-period svg {
+  color: var(--internship-accent);
+}
+
+#experience .internship-detail-panel[data-company] .internship-tech {
+  border-color: rgba(var(--internship-rgb), 0.25);
+  background: rgba(var(--internship-rgb), 0.08);
+  color: #e0f7ff;
+}
+
+#experience .internship-indicator[data-company]::before {
+  background: rgba(var(--internship-rgb, 0, 217, 255), 0.52);
+}
+
+#experience .internship-indicator[data-company][aria-current="step"]::before {
+  background: linear-gradient(90deg, rgba(var(--internship-rgb, 0, 217, 255), 0.8), var(--internship-accent, var(--journey-cyan)));
+}
+
+#experience .academic-profile {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(145deg, rgba(11, 21, 48, 0.94), rgba(16, 30, 61, 0.84)) padding-box,
+    linear-gradient(125deg, rgba(34, 211, 238, 0.54), rgba(168, 85, 247, 0.4), rgba(40, 123, 255, 0.35)) border-box;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.3), 0 0 34px rgba(40, 123, 255, 0.08);
+}
+
+#experience .academic-identity {
+  border-color: rgba(139, 168, 224, 0.34);
+  background:
+    radial-gradient(circle at 88% 24%, rgba(168, 85, 247, 0.2), transparent 35%),
+    radial-gradient(circle at 8% 100%, rgba(34, 211, 238, 0.13), transparent 42%),
+    linear-gradient(145deg, rgba(18, 40, 73, 0.92), rgba(11, 27, 53, 0.82) 80%);
+  backdrop-filter: blur(12px);
+}
+
+#experience .academic-facts > div {
+  border-color: rgba(139, 168, 224, 0.2);
+  background: linear-gradient(145deg, rgba(40, 123, 255, 0.1), rgba(16, 30, 61, 0.68));
+  transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+#experience .academic-facts > div:nth-child(2n) {
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.1), rgba(16, 30, 61, 0.68));
+}
+
+#experience .academic-facts > div:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.38);
+}
+
+#experience .academic-highlight {
+  --highlight-color: #22d3ee;
+  --highlight-rgb: 34, 211, 238;
+  border-color: rgba(var(--highlight-rgb), 0.3);
+  background: linear-gradient(145deg, rgba(var(--highlight-rgb), 0.14), rgba(16, 30, 61, 0.56));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+#experience .academic-highlight:nth-child(2) {
+  --highlight-color: #c084fc;
+  --highlight-rgb: 192, 132, 252;
+}
+
+#experience .academic-highlight:nth-child(3) {
+  --highlight-color: #60a5fa;
+  --highlight-rgb: 96, 165, 250;
+}
+
+#experience .academic-highlight-value {
+  color: var(--highlight-color);
+  text-shadow: 0 0 22px rgba(var(--highlight-rgb), 0.18);
+}
+
+#experience .academic-block {
+  --academic-accent: #22d3ee;
+  --academic-accent-rgb: 34, 211, 238;
+  border-color: rgba(var(--academic-accent-rgb), 0.2);
+  background:
+    linear-gradient(145deg, rgba(var(--academic-accent-rgb), 0.075), rgba(16, 30, 61, 0.78)),
+    rgba(16, 30, 61, 0.68);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+#experience .foundation-block {
+  --academic-accent: #c084fc;
+  --academic-accent-rgb: 192, 132, 252;
+}
+
+#experience .academic-block-icon {
+  border-color: rgba(var(--academic-accent-rgb), 0.3);
+  background: linear-gradient(145deg, rgba(var(--academic-accent-rgb), 0.2), rgba(var(--academic-accent-rgb), 0.07));
+  color: var(--academic-accent);
+}
+
+#experience .academic-course-badge {
+  --course-accent: #22d3ee;
+  --course-rgb: 34, 211, 238;
+  border-color: rgba(var(--course-rgb), 0.27);
+  background: linear-gradient(145deg, rgba(var(--course-rgb), 0.1), rgba(11, 21, 48, 0.74));
+  color: #e5efff;
+  backdrop-filter: blur(8px);
+}
+
+#experience .academic-course-badge:nth-child(6n + 2) {
+  --course-accent: #c084fc;
+  --course-rgb: 192, 132, 252;
+}
+
+#experience .academic-course-badge:nth-child(6n + 3) {
+  --course-accent: #60a5fa;
+  --course-rgb: 96, 165, 250;
+}
+
+#experience .academic-course-badge:nth-child(6n + 4) {
+  --course-accent: #38d3a0;
+  --course-rgb: 56, 211, 160;
+}
+
+#experience .academic-course-badge:nth-child(6n + 5) {
+  --course-accent: #fb923c;
+  --course-rgb: 251, 146, 60;
+}
+
+#experience .academic-course-badge:nth-child(6n) {
+  --course-accent: #a78bfa;
+  --course-rgb: 167, 139, 250;
+}
+
+#experience .academic-course-badge svg {
+  color: var(--course-accent);
+}
+
+#experience .academic-course-badge:hover,
+#experience .academic-course-badge[aria-pressed="true"] {
+  border-color: rgba(var(--course-rgb), 0.62);
+  background: linear-gradient(145deg, rgba(var(--course-rgb), 0.22), rgba(11, 21, 48, 0.82));
+  box-shadow: 0 8px 20px rgba(var(--course-rgb), 0.12);
+  color: #fff;
+}
+
+#experience .foundation-card {
+  --foundation-accent: #22d3ee;
+  --foundation-rgb: 34, 211, 238;
+  border-color: rgba(var(--foundation-rgb), 0.2);
+  background: linear-gradient(145deg, rgba(var(--foundation-rgb), 0.1), rgba(11, 21, 48, 0.72));
+  backdrop-filter: blur(8px);
+}
+
+#experience .foundation-card:nth-child(2) {
+  --foundation-accent: #60a5fa;
+  --foundation-rgb: 96, 165, 250;
+}
+
+#experience .foundation-card:nth-child(3) {
+  --foundation-accent: #c084fc;
+  --foundation-rgb: 192, 132, 252;
+}
+
+#experience .foundation-card:nth-child(4) {
+  --foundation-accent: #38d3a0;
+  --foundation-rgb: 56, 211, 160;
+}
+
+#experience .foundation-index {
+  color: var(--foundation-accent);
+}
+
+#experience .foundation-card h5 {
+  color: #f3f6ff;
+}
+
+#experience .academic-timeline li span {
+  color: #d0dcf1;
+}
+
+#experience .coursework-selection {
+  color: #b2c4e2;
+}

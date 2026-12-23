@@ -320,72 +320,21 @@
   const hashSha1El = document.getElementById("cyberHashSha1");
   const hashMd5El = document.getElementById("cyberHashMd5");
 
-  // Compact RFC 1321 MD5 implementation (UTF-8 encoded)
   function md5(str) {
-    const utf8 = new TextEncoder().encode(str);
-    const words = [];
-    for (let i = 0; i < utf8.length; i += 1) {
-      words[i >> 2] |= utf8[i] << ((i % 4) * 8);
+    const hashUtils = window.CybersecurityHashUtils;
+    if (!hashUtils || typeof hashUtils.md5Hex !== "function") {
+      return "Unavailable (shared hash helper missing)";
     }
-    words[utf8.length >> 2] |= 0x80 << ((utf8.length % 4) * 8);
-    const bitLen = utf8.length * 8;
-    const len = (((utf8.length + 8) >> 6) + 1) * 16;
-    while (words.length < len) words.push(0);
-    words[len - 2] = bitLen >>> 0;
-    words[len - 1] = Math.floor(bitLen / 0x100000000);
-
-    const k = [];
-    for (let i = 0; i < 64; i += 1) {
-      k[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000) >>> 0;
-    }
-    const s = [
-      7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
-      5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
-      4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
-      6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21
-    ];
-
-    let a0 = 0x67452301;
-    let b0 = 0xefcdab89;
-    let c0 = 0x98badcfe;
-    let d0 = 0x10325476;
-
-    for (let i = 0; i < len; i += 16) {
-      let a = a0, b = b0, c = c0, d = d0;
-      for (let j = 0; j < 64; j += 1) {
-        let f, g;
-        if (j < 16) { f = (b & c) | (~b & d); g = j; }
-        else if (j < 32) { f = (d & b) | (~d & c); g = (5 * j + 1) % 16; }
-        else if (j < 48) { f = b ^ c ^ d; g = (3 * j + 5) % 16; }
-        else { f = c ^ (b | ~d); g = (7 * j) % 16; }
-        const temp = d;
-        d = c;
-        c = b;
-        const sum = (a + f + k[j] + (words[i + g] || 0)) >>> 0;
-        b = (b + ((sum << s[j]) | (sum >>> (32 - s[j])))) >>> 0;
-        a = temp;
-      }
-      a0 = (a0 + a) >>> 0;
-      b0 = (b0 + b) >>> 0;
-      c0 = (c0 + c) >>> 0;
-      d0 = (d0 + d) >>> 0;
-    }
-
-    return [a0, b0, c0, d0]
-      .map((n) =>
-        [0, 8, 16, 24]
-          .map((shift) => ((n >>> shift) & 0xff).toString(16).padStart(2, "0"))
-          .join("")
-      )
-      .join("");
+    return hashUtils.md5Hex(str);
   }
 
   async function webCryptoDigest(alg, text) {
-    if (!window.crypto || !window.crypto.subtle) return "Unavailable (HTTPS/localhost required)";
-    const buf = await window.crypto.subtle.digest(alg, new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(buf))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
+    const hashUtils = window.CybersecurityHashUtils;
+    if (!hashUtils || typeof hashUtils.digestHex !== "function" ||
+      typeof hashUtils.isWebCryptoAvailable !== "function" || !hashUtils.isWebCryptoAvailable()) {
+      return "Unavailable (HTTPS/localhost required)";
+    }
+    return hashUtils.digestHex(alg, text);
   }
 
   function verifyHashMatch() {
