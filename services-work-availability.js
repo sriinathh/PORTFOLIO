@@ -8,7 +8,7 @@
     unavailable: 'Currently Unavailable'
   };
   const workModes = ['Remote', 'Hybrid', 'On-site'];
-  const engagementTypes = ['Freelance', 'Contract', 'Internship', 'Full-time'];
+  const engagementTypes = ['Freelance', 'Contract', 'Internship', 'Part-time', 'Full-time'];
   const serviceItems = [
     {
       id: 'full-stack',
@@ -20,13 +20,13 @@
       category: 'Full Stack Development'
     },
     {
-      id: 'backend',
-      title: 'Backend & APIs',
-      description: 'Secure, maintainable APIs and backend integrations that support real products.',
-      details: 'Design REST APIs, backend services, authentication flows, and integrations using Node.js and Express, with clear contracts and production-minded practices.',
-      technologies: ['Node.js', 'Express', 'REST APIs', 'Authentication'],
-      icon: 'M4 5h16v5H4zM4 14h16v5H4zM8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4',
-      category: 'Backend & APIs'
+      id: 'cybersecurity',
+      title: 'Cybersecurity Solutions',
+      description: 'Security-focused tools and resilient applications grounded in defensive, ethical security practice.',
+      details: 'Build security-minded web tools and application features informed by OWASP guidance, vulnerability analysis, and the security projects in this portfolio.',
+      technologies: ['OWASP', 'Nmap', 'Burp Suite', 'Web Security'],
+      icon: 'M12 3 19 6v5c0 4.7-3 7.8-7 10-4-2.2-7-5.3-7-10V6l7-3Zm-3 9 2 2 4-4',
+      category: 'Cybersecurity Solutions'
     },
     {
       id: 'ai',
@@ -47,22 +47,22 @@
       category: 'Mobile App Development'
     },
     {
-      id: 'database',
-      title: 'Database Design',
-      description: 'Thoughtful data models and practical database performance improvements.',
-      details: 'Plan and implement data structures, queries, and database integrations for MongoDB, PostgreSQL, and MySQL, including optimization and ongoing management.',
-      technologies: ['MongoDB', 'PostgreSQL', 'MySQL', 'Optimization'],
-      icon: 'M4 5.5C4 4.1 7.6 3 12 3s8 1.1 8 2.5S16.4 8 12 8 4 6.9 4 5.5Zm0 0v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6m-16 6v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6',
-      category: 'Database Design'
-    },
-    {
       id: 'devops',
-      title: 'DevOps & Cloud',
+      title: 'Cloud & DevOps',
       description: 'Deployment workflows and cloud foundations for reliable releases.',
       details: 'Containerize applications, configure CI/CD workflows, and support deployment and hosting on platforms such as AWS using Docker and project-appropriate tooling.',
       technologies: ['Docker', 'AWS', 'CI/CD', 'Deployment'],
       icon: 'M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 8.5a4.75 4.75 0 0 0 0 9.5Zm5-7v7m-3-3 3 3 3-3',
-      category: 'DevOps & Cloud'
+      category: 'Cloud & DevOps'
+    },
+    {
+      id: 'data-analytics',
+      title: 'Data & Analytics',
+      description: 'Turn structured data into useful insights, database-backed tools, and clear dashboards.',
+      details: 'Create data-centric features and analytics dashboards using Python, SQL, and PostgreSQL, drawing on existing data and analytics work in this portfolio.',
+      technologies: ['Python', 'SQL', 'PostgreSQL', 'Analytics'],
+      icon: 'M4 19V9m5 10V5m5 14v-7m5 7V3M2 19h20',
+      category: 'Data & Analytics'
     }
   ];
 
@@ -91,6 +91,37 @@
       chip.className = 'sw-chip';
       chip.textContent = value;
       container.appendChild(chip);
+    });
+  }
+
+  function renderEngagementAvailability(container, selectedTypes) {
+    const items = [
+      ['Freelance', 'Freelance Projects', 'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18'],
+      ['Internship', 'Internship', 'M2 10 12 4l10 6-10 6-10-6Zm3 2v5c4 3 10 3 14 0v-5'],
+      ['Part-time', 'Part-time', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5v4l3 2'],
+      ['Full-time', 'Full-time (2027 Batch)', 'M4 21V5l8-3 8 3v16M9 9h1m4 0h1m-6 4h1m4 0h1m-5 8v-4h2v4']
+    ];
+    if (selectedTypes.includes('Contract')) {
+      items.push(['Contract', 'Contract', 'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18']);
+    }
+
+    container.replaceChildren();
+    items.forEach(([type, label, iconPath]) => {
+      const row = document.createElement('div');
+      row.className = 'sw-availability-type';
+      const icon = document.createElement('span');
+      icon.className = 'sw-availability-type-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.appendChild(makeIcon(iconPath));
+      const name = document.createElement('span');
+      name.className = 'sw-availability-type-name';
+      name.textContent = label;
+      const status = document.createElement('strong');
+      const isConfigured = selectedTypes.includes(type);
+      status.dataset.state = isConfigured ? 'configured' : 'not-configured';
+      status.textContent = isConfigured ? 'Listed' : 'Not specified';
+      row.append(icon, name, status);
+      container.appendChild(row);
     });
   }
 
@@ -143,7 +174,8 @@
     const selectedStatus = statusLabels[config.currentStatus] ? config.currentStatus : null;
     const statusNode = document.getElementById('swCurrentStatus');
     const indicator = document.getElementById('swStatusIndicator');
-    statusNode.textContent = selectedStatus ? statusLabels[selectedStatus] : 'Not configured';
+    statusNode.textContent = selectedStatus ? statusLabels[selectedStatus] : 'Not specified';
+    statusNode.dataset.state = selectedStatus || 'not-configured';
     indicator.dataset.state = selectedStatus || 'not-configured';
 
     const selectedModes = Array.isArray(config.workModes)
@@ -153,19 +185,25 @@
       ? engagementTypes.filter((type) => config.engagementTypes.includes(type))
       : [];
     renderChips(document.getElementById('swWorkModes'), selectedModes);
-    renderChips(document.getElementById('swEngagementTypes'), selectedEngagements);
+    renderEngagementAvailability(document.getElementById('swEngagementAvailability'), selectedEngagements);
 
     const urgentConfig = config.urgentProjects || {};
     const urgentStatus = urgentConfig.accepting === true
       ? 'Currently accepting urgent project inquiries.'
       : urgentConfig.accepting === false
         ? 'Not accepting urgent projects at this time.'
-        : 'Urgent project availability is not configured.';
-    document.getElementById('swUrgentStatus').textContent = urgentStatus;
+        : 'Urgent project availability has not been specified.';
+    const urgentStatusNode = document.getElementById('swUrgentStatus');
+    urgentStatusNode.textContent = urgentStatus;
+    urgentStatusNode.dataset.state = urgentConfig.accepting === true
+      ? 'accepting'
+      : urgentConfig.accepting === false
+        ? 'unavailable'
+        : 'not-configured';
     document.getElementById('swResponseTime').textContent =
       typeof urgentConfig.responseTime === 'string' && urgentConfig.responseTime.trim()
         ? urgentConfig.responseTime.trim()
-        : 'Not configured';
+        : 'Not specified';
   }
 
   function setupServiceDialog() {
@@ -244,6 +282,8 @@
     const timeInput = document.getElementById('swMeetingTime');
     const meetingForm = document.getElementById('swMeetingForm');
     const status = document.getElementById('swMeetingStatus');
+    const submitButton = meetingForm.querySelector('button[type="submit"]');
+    const submitLabel = submitButton.textContent.trim();
     const today = todayAtMidnight();
     let visibleMonth = new Date(today.getFullYear(), today.getMonth(), 1);
     let selectedDate = null;
@@ -295,7 +335,7 @@
     document.getElementById('swInquiryDeadline').min = dateValue(today);
     renderCalendar();
 
-    meetingForm.addEventListener('submit', (event) => {
+    meetingForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       status.textContent = '';
       status.removeAttribute('data-state');
@@ -318,8 +358,43 @@
         timeInput.focus();
         return;
       }
-      status.textContent = 'No booking was sent or saved: a scheduling API is not configured. Your preferred date and time are only selections on this page.';
-      status.dataset.state = 'error';
+
+      const email = document.getElementById('swMeetingEmail').value.trim();
+      const purpose = document.getElementById('swMeetingPurpose').value.trim();
+      const meetingType = document.getElementById('swMeetingType').value;
+      const dateLabel = new Intl.DateTimeFormat(undefined, { dateStyle: 'full' }).format(selectedDate);
+      const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time';
+      const payload = {
+        name: document.getElementById('swMeetingName').value.trim(),
+        contact: email,
+        email,
+        subject: 'Meeting request: ' + dateValue(selectedDate),
+        message: [
+          'Meeting request (not a confirmed booking).',
+          'Preferred date: ' + dateLabel,
+          'Preferred time: ' + timeInput.value,
+          'Time zone: ' + timeZone,
+          'Meeting type: ' + meetingType,
+          'Purpose: ' + purpose
+        ].join('\n')
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+      setFormStatus(status, 'Sending your meeting request to the contact service...', 'pending');
+      try {
+        await sendContactRequest(payload);
+        meetingForm.reset();
+        selectedDate = null;
+        selectedLabel.textContent = 'Select a date';
+        renderCalendar();
+        setFormStatus(status, 'Your meeting request was accepted by the contact service. This is not a confirmed booking; availability will be confirmed separately.', 'success');
+      } catch (error) {
+        setFormStatus(status, error.message || 'The meeting request could not be submitted. Please try again.', 'error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = submitLabel;
+      }
     });
   }
 
@@ -370,7 +445,7 @@
       try {
         await sendContactRequest(payload);
         form.reset();
-        setFormStatus(status, 'The existing contact API returned success. Inquiry storage is not provided, and email delivery depends on the backend mail configuration.', 'success');
+        setFormStatus(status, 'Your request was accepted by the contact service. Email delivery depends on the backend mail configuration.', 'success');
       } catch (error) {
         setFormStatus(status, error.message || 'The request could not be submitted. Please try again.', 'error');
       } finally {
@@ -382,13 +457,43 @@
 
   function setupCollaborationForm() {
     const toggle = document.getElementById('swToggleCollab');
-    const wrap = document.getElementById('swCollabFormWrap');
+    const dialog = document.getElementById('swCollabDialog');
+    const closeButton = document.getElementById('swCloseCollabDialog');
+    if (!toggle || !dialog || !closeButton || typeof dialog.showModal !== 'function') return;
+
+    const restoreTrigger = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    };
+    const closeDialog = () => {
+      if (!dialog.open) return;
+      dialog.close();
+      restoreTrigger();
+    };
+
     toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      wrap.hidden = expanded;
-      if (!expanded) wrap.querySelector('input').focus();
+      if (dialog.open) return;
+      toggle.setAttribute('aria-expanded', 'true');
+      dialog.showModal();
+      const firstInput = dialog.querySelector('input');
+      if (firstInput) firstInput.focus();
     });
+    closeButton.addEventListener('click', closeDialog);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      closeDialog();
+    });
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeDialog();
+    });
+    dialog.addEventListener('close', restoreTrigger);
+
     setupLeadForm('swCollabForm', 'swCollabStatus', 'Send Request', (formData) => {
       const value = (name) => String(formData.get(name) || '').trim();
       const email = value('email');
