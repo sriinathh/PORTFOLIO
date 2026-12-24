@@ -1528,3 +1528,438 @@ body:not([data-theme="arctic-blue"]) .milestones-modal-description {
   outline: 2px solid var(--theme-secondary, #c084fc);
   outline-offset: 3px;
 }
+
+/* Interactive gallery treatment for achievements and credential records. */
+#achievements .milestones-block[aria-labelledby="milestones-achievement-heading"],
+#achievements .milestones-block[aria-labelledby="milestones-cert-heading"] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(17px, 2.4vw, 28px) !important;
+  border: 1px solid color-mix(in srgb, var(--ms-purple) 32%, var(--ms-border));
+  border-radius: 23px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ms-purple) 11%, transparent), transparent 47%),
+    linear-gradient(145deg, color-mix(in srgb, var(--ms-surface) 96%, var(--ms-purple) 4%), var(--ms-surface-alt));
+  box-shadow: 0 18px 44px rgba(3, 2, 12, 0.2), inset 0 1px rgba(255, 255, 255, 0.045);
+}
+
+#achievements .milestones-block[aria-labelledby="milestones-achievement-heading"]::before,
+#achievements .milestones-block[aria-labelledby="milestones-cert-heading"]::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 12%;
+  left: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--theme-secondary, #c084fc), var(--theme-primary, #a855f7), transparent);
+  opacity: 0.8;
+  content: "";
+  pointer-events: none;
+}
+
+#achievements .milestones-block[aria-labelledby="milestones-achievement-heading"]::after,
+#achievements .milestones-block[aria-labelledby="milestones-cert-heading"]::after {
+  position: absolute;
+  z-index: 0;
+  top: -90px;
+  right: -70px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--theme-secondary, #c084fc) 10%, transparent), transparent 70%);
+  content: "";
+  pointer-events: none;
+}
+
+#achievements .milestones-block[aria-labelledby="milestones-achievement-heading"] > *,
+#achievements .milestones-block[aria-labelledby="milestones-cert-heading"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+#achievements .milestones-block[aria-labelledby="milestones-achievement-heading"] .milestones-block-head,
+#achievements .milestones-block[aria-labelledby="milestones-cert-heading"] .milestones-block-head {
+  align-items: center;
+  padding-bottom: 13px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ms-border) 85%, transparent);
+}
+
+#achievements .milestones-block-title {
+  gap: 11px;
+  font-size: clamp(1.08rem, 1.7vw, 1.32rem);
+  letter-spacing: -0.025em;
+}
+
+#achievements .milestones-heading-icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--theme-primary, #a855f7) 35%, transparent);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--theme-primary, #a855f7) 12%, var(--ms-surface));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--theme-primary, #a855f7) 15%, transparent);
+  transition: transform 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+#achievements .milestones-block-head:hover .milestones-heading-icon {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+#achievements .ms-ach-count,
+#achievements .ms-credential-count {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--theme-secondary, #c084fc) 35%, var(--ms-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-primary, #a855f7) 10%, var(--ms-surface));
+  color: var(--ms-soft);
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+#achievements .milestones-filter-list {
+  gap: 7px;
+}
+
+#achievements .milestones-filter-list button {
+  min-height: 33px;
+  padding: 6px 12px;
+  border-color: color-mix(in srgb, var(--ms-border) 88%, transparent);
+  background: color-mix(in srgb, var(--ms-surface) 92%, transparent);
+  font-size: 0.69rem;
+  font-weight: 700;
+  transition: transform 170ms ease, border-color 170ms ease, color 170ms ease, background 170ms ease, box-shadow 170ms ease;
+}
+
+#achievements .milestones-filter-list button:hover {
+  transform: translateY(-1px);
+}
+
+#achievements .milestones-filter-list button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--ms-grad);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--ms-purple) 28%, transparent);
+}
+
+#achievements .ms-ach-search input {
+  height: 34px;
+  padding-inline: 13px;
+  border-color: color-mix(in srgb, var(--ms-border) 90%, transparent);
+  background: color-mix(in srgb, var(--ms-bg-deep) 64%, var(--ms-surface));
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+#achievements .ms-ach-search input:focus {
+  border-color: var(--theme-secondary, #c084fc);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-secondary, #c084fc) 17%, transparent);
+  outline: 0;
+}
+
+#achievements .milestones-collection-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+#achievements .ms-ach-card {
+  --ms-item-accent: var(--theme-primary, #a855f7);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 222px;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ms-item-accent) 12%, transparent), transparent 48%),
+    linear-gradient(150deg, color-mix(in srgb, var(--ms-surface-alt) 96%, var(--ms-item-accent) 4%), var(--ms-surface)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--ms-item-accent) 48%, var(--ms-border)), color-mix(in srgb, var(--ms-item-accent) 12%, var(--ms-border))) border-box;
+  box-shadow: 0 10px 26px rgba(3, 2, 12, 0.22), inset 0 1px rgba(255, 255, 255, 0.04);
+  animation: msGalleryEnter 380ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+#achievements .ms-ach-card[data-tone="gold"] { --ms-item-accent: #f5b942; }
+#achievements .ms-ach-card[data-tone="blue"] { --ms-item-accent: #38bdf8; }
+#achievements .ms-ach-card[data-tone="purple"] { --ms-item-accent: #b58cff; }
+#achievements .ms-ach-card[data-tone="cyan"] { --ms-item-accent: #22d3ee; }
+#achievements .ms-ach-card[data-tone="green"] { --ms-item-accent: #34d399; }
+
+#achievements .ms-ach-card:nth-child(2) { animation-delay: 45ms; }
+#achievements .ms-ach-card:nth-child(3) { animation-delay: 90ms; }
+#achievements .ms-ach-card:nth-child(4) { animation-delay: 135ms; }
+#achievements .ms-ach-card:nth-child(5) { animation-delay: 180ms; }
+
+@keyframes msGalleryEnter {
+  from { opacity: 0; transform: translateY(12px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#achievements .ms-ach-card::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 14%;
+  left: 14%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ms-item-accent), transparent);
+  opacity: 0.88;
+  content: "";
+}
+
+#achievements .ms-ach-card::after {
+  position: absolute;
+  z-index: 0;
+  top: 10px;
+  right: -42px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ms-item-accent) 11%, transparent), transparent 72%);
+  content: "";
+  pointer-events: none;
+}
+
+#achievements .ms-ach-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+#achievements .ms-ach-card:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--ms-item-accent) 48%, var(--ms-border));
+  box-shadow: 0 18px 34px color-mix(in srgb, var(--ms-item-accent) 12%, rgba(3, 2, 12, 0.4)), 0 0 0 1px color-mix(in srgb, var(--ms-item-accent) 22%, transparent);
+}
+
+#achievements .ms-ach-icon {
+  border: 1px solid color-mix(in srgb, var(--ms-item-accent) 45%, transparent);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--ms-item-accent) 14%, transparent);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+#achievements .ms-ach-card:hover .ms-ach-icon {
+  transform: translateY(-2px) rotate(-5deg);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--ms-item-accent) 22%, transparent);
+}
+
+#achievements .ms-ach-badge {
+  border-color: color-mix(in srgb, var(--ms-item-accent) 38%, var(--ms-border));
+  background: color-mix(in srgb, var(--ms-item-accent) 12%, var(--ms-surface));
+  color: var(--ms-item-accent);
+}
+
+#achievements .ms-ach-title {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+#achievements .ms-ach-desc {
+  font-size: 0.76rem;
+  line-height: 1.62;
+}
+
+#achievements .ms-ach-footer {
+  padding-top: 11px;
+  border-top: 1px solid color-mix(in srgb, var(--ms-border) 76%, transparent);
+}
+
+#achievements .ms-ach-chips {
+  gap: 6px;
+}
+
+#achievements .ms-ach-card .ms-meta-chip {
+  padding: 5px 8px;
+  border-color: color-mix(in srgb, var(--ms-item-accent) 25%, var(--ms-border));
+  background: color-mix(in srgb, var(--ms-item-accent) 8%, var(--ms-surface));
+}
+
+#achievements .ms-ach-arrow {
+  width: 36px;
+  height: 36px;
+  border-color: color-mix(in srgb, var(--ms-item-accent) 45%, var(--ms-border));
+  background: color-mix(in srgb, var(--ms-item-accent) 11%, var(--ms-surface));
+  color: var(--ms-item-accent);
+}
+
+#achievements .ms-ach-arrow:hover {
+  background: var(--ms-item-accent);
+  border-color: var(--ms-item-accent);
+}
+
+#achievements .milestones-cert-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+#achievements .ms-cert-card {
+  --ms-cert-accent: var(--theme-secondary, #c084fc);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 166px;
+  overflow: hidden;
+  padding: 17px;
+  border: 1px solid color-mix(in srgb, var(--ms-cert-accent) 30%, var(--ms-border));
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ms-cert-accent) 11%, transparent), transparent 50%),
+    linear-gradient(150deg, color-mix(in srgb, var(--ms-surface-alt) 95%, var(--ms-cert-accent) 5%), var(--ms-surface));
+  box-shadow: 0 10px 26px rgba(3, 2, 12, 0.2), inset 0 1px rgba(255, 255, 255, 0.04);
+  animation: msGalleryEnter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+#achievements .ms-cert-card[data-org="mongodb"] { --ms-cert-accent: #34d399; }
+#achievements .ms-cert-card[data-org="microsoft"] { --ms-cert-accent: #38bdf8; }
+#achievements .ms-cert-card[data-org="tcs"] { --ms-cert-accent: #e879f9; }
+#achievements .ms-cert-card[data-org="bits-pilani"] { --ms-cert-accent: #f5b942; }
+
+#achievements .ms-cert-card:nth-child(2) { animation-delay: 55ms; }
+#achievements .ms-cert-card:nth-child(3) { animation-delay: 110ms; }
+#achievements .ms-cert-card:nth-child(4) { animation-delay: 165ms; }
+
+#achievements .ms-cert-card::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 15%;
+  left: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ms-cert-accent), transparent);
+  content: "";
+}
+
+#achievements .ms-cert-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+#achievements .ms-cert-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--ms-cert-accent) 66%, var(--ms-border));
+  box-shadow: 0 17px 34px color-mix(in srgb, var(--ms-cert-accent) 10%, rgba(3, 2, 12, 0.38)), 0 0 0 1px color-mix(in srgb, var(--ms-cert-accent) 18%, transparent);
+}
+
+#achievements .ms-cert-top {
+  align-items: center;
+  gap: 14px;
+}
+
+#achievements .ms-org-logo {
+  width: 52px;
+  height: 52px;
+  border-color: color-mix(in srgb, var(--ms-cert-accent) 48%, var(--ms-border));
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--ms-cert-accent) 9%, var(--ms-surface));
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--ms-cert-accent) 12%, transparent);
+  transition: transform 200ms ease;
+}
+
+#achievements .ms-cert-card:hover .ms-org-logo {
+  transform: translateY(-2px) rotate(3deg);
+}
+
+#achievements .ms-org-logo svg {
+  max-width: 31px;
+  max-height: 31px;
+}
+
+#achievements .ms-cert-info {
+  display: grid;
+  gap: 5px;
+}
+
+#achievements .ms-cert-kind {
+  width: fit-content;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--ms-cert-accent) 35%, var(--ms-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ms-cert-accent) 10%, var(--ms-surface));
+  color: var(--ms-cert-accent);
+  font-size: 0.59rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+#achievements .ms-cert-info h4 {
+  font-size: 0.88rem;
+  line-height: 1.42;
+}
+
+#achievements .ms-cert-info p {
+  margin: 0;
+  color: var(--ms-muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+#achievements .ms-cert-btn {
+  min-height: 38px;
+  height: auto;
+  margin-top: 5px;
+  border: 1px solid color-mix(in srgb, var(--ms-cert-accent) 44%, var(--ms-border));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--ms-cert-accent) 8%, var(--ms-surface));
+  color: var(--ms-text);
+  font-size: 0.7rem;
+  transition: transform 170ms ease, color 170ms ease, background 170ms ease, border-color 170ms ease, box-shadow 170ms ease;
+}
+
+#achievements .ms-cert-btn:hover {
+  transform: translateY(-1px);
+  border-color: transparent;
+  background: linear-gradient(105deg, var(--ms-cert-accent), var(--theme-primary, #a855f7));
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--ms-cert-accent) 20%, transparent);
+  color: #fff;
+}
+
+#achievements .ms-cert-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 860px) {
+  #achievements .milestones-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #achievements .milestones-block[aria-labelledby="milestones-achievement-heading"],
+  #achievements .milestones-block[aria-labelledby="milestones-cert-heading"] {
+    padding: 16px !important;
+    border-radius: 18px;
+  }
+
+  #achievements .milestones-collection-grid,
+  #achievements .milestones-cert-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #achievements .ms-ach-card {
+    min-height: 0;
+  }
+
+  #achievements .milestones-block[aria-labelledby="milestones-achievement-heading"] .milestones-block-head {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #achievements .ms-ach-card,
+  #achievements .ms-cert-card,
+  #achievements .milestones-heading-icon,
+  #achievements .ms-ach-icon,
+  #achievements .ms-org-logo {
+    animation: none !important;
+    transition: none !important;
+  }
+}
