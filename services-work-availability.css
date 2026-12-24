@@ -794,7 +794,7 @@ body[data-theme="obsidian-purple"] .sw-button-primary { color: #fff; background:
   display: none;
 }
 
-.sw-inquiry-summary > span:first-child {
+.sw-inquiry-summary > span:nth-child(2) {
   display: grid;
   gap: 4px;
 }
@@ -1222,4 +1222,3444 @@ body[data-theme="arctic-blue"] #experience .experience-entry[data-role-type="off
   #experience .experience-entry-details {
     padding-left: 60px;
   }
+}
+
+/* Keep the services dashboard consistent regardless of the site's selected theme. */
+#services-availability {
+  --sw-ink: #101828;
+  --sw-muted: #475467;
+  --sw-blue: #155eef;
+  --sw-purple: #8055e8;
+  --sw-border: #dce7ff;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 88px) 24px;
+  background: linear-gradient(180deg, #fff 0%, #f5f8ff 32%, #f5f8ff 100%) !important;
+  color: var(--sw-ink);
+}
+
+#services-availability::before,
+#services-availability::after {
+  display: none;
+}
+
+#services-availability .sw-shell {
+  width: min(1160px, 100%);
+}
+
+#services-availability .sw-header {
+  max-width: 780px;
+  margin-bottom: 30px;
+}
+
+#services-availability .sw-eyebrow {
+  margin: 0 0 12px;
+  padding: 7px 14px;
+  border: 1px solid var(--sw-border);
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #1748c7;
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+#services-availability .sw-eyebrow span {
+  color: var(--sw-blue);
+  text-shadow: none;
+}
+
+#services-availability .sw-header h2 {
+  margin-bottom: 11px;
+  color: var(--sw-ink);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+#services-availability .sw-header h2 span {
+  background: linear-gradient(100deg, var(--sw-blue), var(--sw-purple));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#services-availability .sw-header > p:last-child {
+  color: var(--sw-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+#services-availability .sw-top-grid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.85fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+#services-availability .sw-bottom-grid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+  gap: 16px;
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+#services-availability .sw-panel {
+  border: 1px solid var(--sw-border) !important;
+  border-radius: 16px;
+  background: #fff !important;
+  box-shadow: 0 8px 24px rgba(21, 57, 122, 0.06) !important;
+  color: var(--sw-ink);
+  backdrop-filter: none;
+}
+
+#services-availability .sw-services-panel,
+#services-availability .sw-availability-card,
+#services-availability .sw-urgent-card,
+#services-availability .sw-booking-card,
+#services-availability .sw-collab-card {
+  padding: clamp(17px, 2.2vw, 24px);
+}
+
+#services-availability .sw-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#services-availability .sw-heading-content {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+}
+
+#services-availability .sw-heading-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #dbe6ff;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #f0f5ff, #f8faff);
+  color: var(--sw-blue);
+}
+
+#services-availability .sw-heading-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+#services-availability .sw-availability-card .sw-heading-icon,
+#services-availability .sw-collab-card .sw-heading-icon {
+  border-color: #e4dcff;
+  background: linear-gradient(145deg, #f5f0ff, #fbfaff);
+  color: var(--sw-purple);
+}
+
+#services-availability .sw-panel-kicker {
+  margin: 0 0 5px;
+  color: #667085;
+  font-family: var(--ff-body);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+#services-availability .sw-panel-heading h3,
+#services-availability .sw-urgent-card h3 {
+  margin: 0;
+  color: var(--sw-ink) !important;
+  font-family: var(--ff-head);
+  font-size: 1.14rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+#services-availability .sw-panel-mark {
+  color: #98a2b3;
+}
+
+#services-availability .sw-services-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#services-availability .sw-service-card {
+  min-width: 0;
+  min-height: 190px;
+  padding: 13px;
+  border: 1px solid var(--sw-border) !important;
+  border-radius: 14px;
+  background: #fff !important;
+  box-shadow: 0 3px 10px rgba(21, 57, 122, 0.04) !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#services-availability .sw-service-card:hover {
+  transform: translateY(-2px);
+  border-color: #a9c1ff !important;
+  background: #fff !important;
+  box-shadow: 0 8px 18px rgba(21, 94, 239, 0.09) !important;
+}
+
+#services-availability .sw-service-icon,
+#services-availability .sw-dialog-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 10px;
+  border: 1px solid #d8e4ff;
+  border-radius: 10px;
+  background: #f0f5ff;
+  color: var(--sw-blue);
+}
+
+#services-availability .sw-service-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+#services-availability .sw-service-card:nth-child(3n + 2) .sw-service-icon {
+  border-color: #e6dcff;
+  background: #f5f0ff;
+  color: var(--sw-purple);
+}
+
+#services-availability .sw-service-card:nth-child(3n) .sw-service-icon {
+  border-color: #dbe6ff;
+  background: #f0f5ff;
+  color: #356ff0;
+}
+
+#services-availability .sw-service-card h4 {
+  margin-bottom: 5px;
+  color: var(--sw-ink) !important;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+#services-availability .sw-service-card > p {
+  margin-bottom: 10px;
+  color: var(--sw-muted) !important;
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+#services-availability .sw-chip-list {
+  gap: 5px;
+}
+
+#services-availability .sw-chip {
+  min-height: 22px;
+  padding: 3px 8px;
+  border: 1px solid #e0e9ff;
+  border-radius: 999px;
+  background: #f2f6ff;
+  color: #344b7a !important;
+  font-size: 0.65rem;
+}
+
+#services-availability .sw-service-actions {
+  gap: 12px;
+  padding-top: 10px;
+}
+
+#services-availability .sw-service-details,
+#services-availability .sw-text-link {
+  color: #1748c7 !important;
+  font-size: 0.72rem;
+}
+
+#services-availability .sw-service-details:hover,
+#services-availability .sw-text-link:hover {
+  color: #8055e8 !important;
+}
+
+#services-availability .sw-side-stack {
+  gap: 12px;
+  align-content: start;
+}
+
+#services-availability .sw-availability-card {
+  position: static;
+  isolation: auto;
+  overflow: visible;
+  border-radius: 16px;
+  background: #fff !important;
+  box-shadow: 0 8px 24px rgba(21, 57, 122, 0.06) !important;
+  color: var(--sw-ink) !important;
+}
+
+#services-availability .sw-availability-card::before {
+  display: none;
+}
+
+#services-availability .sw-availability-card .sw-panel-heading {
+  margin-bottom: 14px;
+}
+
+#services-availability .sw-availability-card .sw-panel-kicker {
+  color: #667085;
+}
+
+#services-availability .sw-availability-card .sw-panel-heading h3 {
+  color: var(--sw-ink) !important;
+  font-size: 1.08rem;
+}
+
+#services-availability .sw-status-indicator {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  background: #98a2b3;
+  box-shadow: none;
+}
+
+#services-availability .sw-status-indicator[data-state="available"] {
+  background: #12b76a;
+  box-shadow: none;
+}
+
+#services-availability .sw-status-indicator[data-state="limited"] {
+  background: #f79009;
+  box-shadow: none;
+}
+
+#services-availability .sw-status-indicator[data-state="unavailable"] {
+  background: #f04438;
+  box-shadow: none;
+}
+
+#services-availability .sw-availability-card .sw-status-line {
+  align-items: center;
+  margin: 0 0 12px;
+  padding: 10px 11px;
+  border: 1px solid #e5ecf9;
+  border-radius: 11px;
+  background: #f8faff;
+  color: var(--sw-muted);
+  font-size: 0.73rem;
+}
+
+#services-availability .sw-status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#services-availability .sw-inline-icon {
+  display: inline-grid;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #667085;
+  vertical-align: middle;
+}
+
+#services-availability .sw-inline-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #175cd3;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="available"] {
+  background: #ecfdf3;
+  color: #067647;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="limited"] {
+  background: #fffaeb;
+  color: #b54708;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="unavailable"] {
+  background: #fef3f2;
+  color: #b42318;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="not-configured"] {
+  background: #f2f4f7;
+  color: #475467;
+}
+
+#services-availability .sw-status-indicator[data-state="not-configured"] {
+  background: #98a2b3;
+  box-shadow: none;
+}
+
+#services-availability .sw-availability-card .sw-preference-group + .sw-preference-group {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid #edf1f8;
+}
+
+#services-availability .sw-availability-card .sw-preference-group h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 7px;
+  color: var(--sw-ink);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#services-availability .sw-availability-card .sw-chip {
+  border-color: #e0e9ff;
+  background: #f2f6ff;
+  color: #344b7a !important;
+}
+
+#services-availability .sw-availability-card .sw-chip-list:empty::after {
+  content: "Not specified";
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #667085;
+  font-size: 0.72rem;
+}
+
+#services-availability .sw-urgent-card {
+  border-color: #e6dcff !important;
+  background: linear-gradient(145deg, #fff 0%, #faf7ff 100%) !important;
+}
+
+#services-availability .sw-urgent-card::after {
+  display: none;
+}
+
+#services-availability .sw-urgent-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  margin-bottom: 9px;
+  border: 1px solid #e6dcff;
+  border-radius: 9px;
+  background: #f5f0ff;
+  color: var(--sw-purple);
+}
+
+#services-availability .sw-urgent-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+#services-availability .sw-urgent-card > p:not(.sw-panel-kicker) {
+  margin-top: 6px;
+  color: var(--sw-muted) !important;
+  font-size: 0.74rem;
+}
+
+#services-availability .sw-urgent-status {
+  color: #344054 !important;
+}
+
+#services-availability .sw-urgent-status[data-state="accepting"] {
+  color: #067647 !important;
+}
+
+#services-availability .sw-urgent-status[data-state="unavailable"] {
+  color: #b42318 !important;
+}
+
+#services-availability .sw-urgent-list {
+  gap: 5px;
+  margin: 9px 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sw-muted) !important;
+  font-size: 0.72rem;
+}
+
+#services-availability .sw-urgent-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+#services-availability .sw-urgent-list li::before {
+  color: #12b76a;
+  content: "✓";
+  font-weight: 700;
+}
+
+#services-availability .sw-response-time strong {
+  color: var(--sw-ink);
+}
+
+#services-availability .sw-button {
+  min-height: 40px;
+  border-radius: 9px;
+  font-size: 0.77rem;
+}
+
+#services-availability .sw-button-primary {
+  background: linear-gradient(105deg, var(--sw-blue), #356ff0) !important;
+  box-shadow: none;
+  color: #fff !important;
+}
+
+#services-availability .sw-button-primary:hover {
+  box-shadow: 0 6px 14px rgba(21, 94, 239, 0.18);
+}
+
+#services-availability .sw-button-secondary {
+  border-color: #b8ccff;
+  background: #fff;
+  color: #1748c7 !important;
+}
+
+#services-availability .sw-button-secondary:hover {
+  background: #f5f8ff;
+}
+
+#services-availability .sw-integration-note,
+#services-availability .sw-no-slots {
+  border: 1px solid #dce7ff;
+  border-radius: 10px;
+  background: #f5f8ff;
+  color: #475467;
+  font-size: 0.73rem;
+}
+
+#services-availability .sw-no-slots span {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+  color: var(--sw-blue);
+  vertical-align: middle;
+}
+
+#services-availability .sw-no-slots svg {
+  width: 100%;
+  height: 100%;
+}
+
+#services-availability .sw-calendar-wrap {
+  padding: 12px;
+  border: 1px solid #e2eaff;
+  border-radius: 12px;
+  background: #f8faff;
+}
+
+#services-availability .sw-calendar-toolbar h4 {
+  color: var(--sw-ink);
+}
+
+#services-availability .sw-calendar-nav {
+  border-color: #dce7ff;
+  background: #fff;
+  color: var(--sw-blue);
+}
+
+#services-availability .sw-calendar-nav:hover {
+  border-color: #9bb8ff;
+  background: #edf3ff;
+}
+
+#services-availability .sw-calendar-weekdays {
+  color: #667085;
+}
+
+#services-availability .sw-calendar-day {
+  color: #344054;
+}
+
+#services-availability .sw-calendar-day:not(:disabled):hover {
+  border-color: #b8ccff;
+  background: #edf3ff;
+}
+
+#services-availability .sw-calendar-day:disabled {
+  color: #b4bdcc;
+}
+
+#services-availability .sw-calendar-day.is-today {
+  border-color: #9bb8ff;
+  color: #1748c7;
+}
+
+#services-availability .sw-calendar-day[aria-pressed="true"] {
+  border-color: var(--sw-blue);
+  background: var(--sw-blue);
+  box-shadow: none;
+  color: #fff;
+}
+
+#services-availability .sw-selected-date {
+  color: #667085;
+}
+
+#services-availability .sw-selected-date strong {
+  color: var(--sw-ink);
+}
+
+#services-availability .sw-field {
+  color: #344054;
+}
+
+#services-availability .sw-field input,
+#services-availability .sw-field select,
+#services-availability .sw-field textarea {
+  border-color: #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sw-ink);
+}
+
+#services-availability .sw-field input::placeholder,
+#services-availability .sw-field textarea::placeholder {
+  color: #98a2b3;
+}
+
+#services-availability .sw-field input:focus,
+#services-availability .sw-field select:focus,
+#services-availability .sw-field textarea:focus {
+  border-color: var(--sw-blue);
+  box-shadow: 0 0 0 3px rgba(21, 94, 239, 0.12);
+}
+
+#services-availability .sw-field select option {
+  background: #fff;
+  color: var(--sw-ink);
+}
+
+#services-availability .sw-form-status {
+  color: var(--sw-muted);
+}
+
+#services-availability .sw-form-status[data-state="success"] {
+  color: #067647;
+}
+
+#services-availability .sw-form-status[data-state="error"] {
+  color: #b42318;
+}
+
+#services-availability .sw-form-status[data-state="pending"] {
+  color: #175cd3;
+}
+
+#services-availability .sw-form-actions button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+#services-availability .sw-collab-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+#services-availability .sw-collab-topics li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid #e2eaff;
+  border-radius: 9px;
+  background: #f8faff;
+  color: #344054;
+  font-size: 0.71rem;
+  line-height: 1.35;
+}
+
+#services-availability .sw-topic-icon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #e4dcff;
+  border-radius: 8px;
+  background: #f5f0ff;
+  color: var(--sw-purple);
+}
+
+#services-availability .sw-topic-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+#services-availability .sw-collab-topics li:nth-child(3n + 1) .sw-topic-icon {
+  border-color: #dbe6ff;
+  background: #f0f5ff;
+  color: var(--sw-blue);
+}
+
+#services-availability .sw-expandable-form {
+  border-color: #e2eaff;
+}
+
+#services-availability .sw-inquiry-card {
+  margin-top: 16px;
+  padding: 0 20px;
+  border-color: #4654ae !important;
+  background: linear-gradient(105deg, #34328f, #453b9e 58%, #273e9e) !important;
+  box-shadow: 0 8px 20px rgba(46, 54, 142, 0.16) !important;
+  color: #fff;
+}
+
+#services-availability .sw-inquiry-summary {
+  min-height: 88px;
+  gap: 14px;
+}
+
+#services-availability .sw-inquiry-summary > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+#services-availability .sw-inquiry-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+#services-availability .sw-inquiry-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+#services-availability .sw-inquiry-summary .sw-panel-kicker {
+  color: #d9deff;
+}
+
+#services-availability .sw-inquiry-summary strong {
+  color: #fff;
+  font-size: 1.08rem;
+}
+
+#services-availability .sw-summary-copy {
+  color: #e1e5ff;
+}
+
+#services-availability .sw-summary-toggle {
+  display: grid;
+  width: 40px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff;
+  color: #1748c7;
+  font-size: 1.4rem;
+}
+
+#services-availability .sw-inquiry-card[open] .sw-summary-toggle {
+  transform: rotate(45deg);
+}
+
+#services-availability .sw-inquiry-form {
+  padding-bottom: 22px;
+}
+
+#services-availability .sw-inquiry-card[open] .sw-inquiry-form {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#services-availability .sw-inquiry-card .sw-field {
+  color: #fff;
+}
+
+#services-availability .sw-inquiry-card .sw-field input,
+#services-availability .sw-inquiry-card .sw-field select,
+#services-availability .sw-inquiry-card .sw-field textarea {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+#services-availability :is(.sw-button, .sw-service-details, .sw-calendar-nav, .sw-calendar-day, .sw-inquiry-summary, .sw-dialog-topline button):focus-visible {
+  outline: 2px solid var(--sw-purple);
+  outline-offset: 3px;
+}
+
+#swServiceDialog {
+  border: 1px solid var(--sw-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 22px 70px rgba(16, 24, 40, 0.2);
+  color: var(--sw-ink);
+}
+
+#swServiceDialog::backdrop {
+  background: rgba(16, 24, 40, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+#swServiceDialog .sw-dialog-topline,
+#swServiceDialog .sw-dialog-topline button,
+#swServiceDialog h3,
+#swServiceDialog > p {
+  color: var(--sw-ink);
+}
+
+#swServiceDialog .sw-dialog-topline button {
+  border-color: var(--sw-border);
+  background: #f5f8ff;
+}
+
+@media (max-width: 900px) {
+  #services-availability .sw-top-grid {
+    grid-template-columns: minmax(0, 1.9fr) minmax(220px, 0.9fr);
+  }
+
+  #services-availability .sw-bottom-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+}
+
+@media (max-width: 700px) {
+  #services-availability {
+    padding: 56px 17px;
+  }
+
+  #services-availability .sw-top-grid,
+  #services-availability .sw-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services-availability .sw-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #services-availability .sw-booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services-availability .sw-calendar-wrap {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  #services-availability {
+    padding: 48px 13px;
+  }
+
+  #services-availability .sw-services-grid,
+  #services-availability .sw-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services-availability .sw-service-card {
+    min-height: 0;
+  }
+
+  #services-availability .sw-field-full {
+    grid-column: auto;
+  }
+
+  #services-availability .sw-inquiry-card {
+    padding: 0 15px;
+  }
+
+  #services-availability .sw-form-actions {
+    align-items: stretch;
+  }
+
+  #services-availability .sw-form-actions .sw-button {
+    width: 100%;
+  }
+}
+
+/* Midnight navy and teal palette for this section only. */
+#services-availability {
+  --sw-ink: #edf5fb;
+  --sw-muted: #a7bacb;
+  --sw-blue: #63a9ff;
+  --sw-purple: #51d6c5;
+  --sw-border: #29445b;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(39, 173, 166, 0.1), transparent 33%),
+    radial-gradient(ellipse at 88% 42%, rgba(55, 126, 198, 0.1), transparent 34%),
+    linear-gradient(145deg, #0b1724 0%, #0d2030 54%, #0b1928 100%) !important;
+  color: var(--sw-ink);
+}
+
+#services-availability .sw-eyebrow {
+  border-color: #245663;
+  background: #102d39;
+  color: #86e5d9;
+}
+
+#services-availability .sw-eyebrow span {
+  color: #61d5c6;
+}
+
+#services-availability .sw-header h2 {
+  color: #f1f7fc;
+}
+
+#services-availability .sw-header h2 span {
+  background: linear-gradient(100deg, #58cfc2, #72adff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#services-availability .sw-header > p:last-child {
+  color: #a8bbcb;
+}
+
+#services-availability .sw-panel {
+  border-color: #29445b !important;
+  background: #122337 !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2) !important;
+  color: var(--sw-ink);
+}
+
+#services-availability .sw-panel-heading h3,
+#services-availability .sw-urgent-card h3 {
+  color: #edf5fb !important;
+}
+
+#services-availability .sw-panel-kicker {
+  color: #91a8ba;
+}
+
+#services-availability .sw-heading-icon {
+  border-color: #245663;
+  background: linear-gradient(145deg, #123640, #153142);
+  color: #63d9cb;
+}
+
+#services-availability .sw-availability-card .sw-heading-icon,
+#services-availability .sw-collab-card .sw-heading-icon {
+  border-color: #2c536e;
+  background: linear-gradient(145deg, #173b51, #193349);
+  color: #83bcff;
+}
+
+#services-availability .sw-service-card {
+  border-color: #2a455e !important;
+  background: #172c42 !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+#services-availability .sw-service-card:hover {
+  border-color: #328e91 !important;
+  background: #1a354b !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2), 0 0 18px rgba(37, 178, 166, 0.08) !important;
+}
+
+#services-availability .sw-service-icon,
+#services-availability .sw-service-card:nth-child(3n + 2) .sw-service-icon,
+#services-availability .sw-service-card:nth-child(3n) .sw-service-icon {
+  border-color: #285d68;
+  background: #143742;
+  color: #6bddd0;
+}
+
+#services-availability .sw-service-card:nth-child(3n + 2) .sw-service-icon {
+  border-color: #355b79;
+  background: #1b3851;
+  color: #8fc5ff;
+}
+
+#services-availability .sw-service-card h4 {
+  color: #eaf2f8 !important;
+}
+
+#services-availability .sw-service-card > p {
+  color: #a7bacb !important;
+}
+
+#services-availability .sw-chip,
+#services-availability .sw-availability-card .sw-chip {
+  border-color: #304d65;
+  background: #1c344a;
+  color: #c7d9e7 !important;
+}
+
+#services-availability .sw-service-details,
+#services-availability .sw-text-link {
+  color: #73d9d0 !important;
+}
+
+#services-availability .sw-service-details:hover,
+#services-availability .sw-text-link:hover {
+  color: #a3eee5 !important;
+}
+
+#services-availability .sw-availability-card .sw-status-line {
+  border-color: #2a4358;
+  background: #0f1f30;
+  color: #afc0ce;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong {
+  border: 1px solid #334c61;
+  background: #1c3043;
+  color: #bfd0dc;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="available"] {
+  border-color: #286554;
+  background: #14382f;
+  color: #83e0b4;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="limited"] {
+  border-color: #76592d;
+  background: #382d1c;
+  color: #f3c97c;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="unavailable"] {
+  border-color: #713f48;
+  background: #39232b;
+  color: #f29aa0;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="not-configured"] {
+  border-color: #33495c;
+  background: #1a2c3d;
+  color: #b2c1cd;
+}
+
+#services-availability .sw-status-indicator {
+  background: #778b9c;
+}
+
+#services-availability .sw-status-indicator[data-state="available"] {
+  background: #4ed49a;
+}
+
+#services-availability .sw-status-indicator[data-state="limited"] {
+  background: #edb653;
+}
+
+#services-availability .sw-status-indicator[data-state="unavailable"] {
+  background: #ef7885;
+}
+
+#services-availability .sw-availability-card .sw-preference-group + .sw-preference-group {
+  border-top-color: #293e51;
+}
+
+#services-availability .sw-availability-card .sw-preference-group h4 {
+  color: #d8e4ed;
+}
+
+#services-availability .sw-inline-icon {
+  color: #80a0b6;
+}
+
+#services-availability .sw-availability-card .sw-chip-list:empty::after {
+  color: #8ea3b4;
+}
+
+#services-availability .sw-urgent-card {
+  border-color: #28505b !important;
+  background: linear-gradient(145deg, #142b3a, #142638) !important;
+}
+
+#services-availability .sw-urgent-icon {
+  border-color: #28626a;
+  background: #143b40;
+  color: #66dfcf;
+}
+
+#services-availability .sw-urgent-card > p:not(.sw-panel-kicker),
+#services-availability .sw-urgent-list {
+  color: #adc0ce !important;
+}
+
+#services-availability .sw-urgent-status {
+  color: #cfdae3 !important;
+}
+
+#services-availability .sw-urgent-status[data-state="accepting"] {
+  color: #84dfb5 !important;
+}
+
+#services-availability .sw-urgent-status[data-state="unavailable"] {
+  color: #f19aa0 !important;
+}
+
+#services-availability .sw-response-time strong {
+  color: #e3edf4;
+}
+
+#services-availability .sw-button-primary {
+  background: linear-gradient(110deg, #118f86, #1bad9d) !important;
+  box-shadow: 0 6px 16px rgba(11, 119, 111, 0.18);
+}
+
+#services-availability .sw-button-primary:hover {
+  box-shadow: 0 8px 20px rgba(37, 178, 166, 0.24);
+}
+
+#services-availability .sw-button-secondary {
+  border-color: #347b80;
+  background: #153342;
+  color: #95e5dc !important;
+}
+
+#services-availability .sw-button-secondary:hover {
+  background: #1a414d;
+}
+
+#services-availability .sw-integration-note,
+#services-availability .sw-no-slots {
+  border-color: #275064;
+  background: #112a3a;
+  color: #b2c5d2;
+}
+
+#services-availability .sw-no-slots span {
+  color: #71d9ce;
+}
+
+#services-availability .sw-calendar-wrap {
+  border-color: #2a4359;
+  background: #0f1f30;
+}
+
+#services-availability .sw-calendar-toolbar h4 {
+  color: #e3edf4;
+}
+
+#services-availability .sw-calendar-nav {
+  border-color: #345169;
+  background: #172d42;
+  color: #8fc6ff;
+}
+
+#services-availability .sw-calendar-nav:hover {
+  border-color: #368e91;
+  background: #193c49;
+}
+
+#services-availability .sw-calendar-weekdays {
+  color: #8fa4b5;
+}
+
+#services-availability .sw-calendar-day {
+  color: #c5d2dc;
+}
+
+#services-availability .sw-calendar-day:not(:disabled):hover {
+  border-color: #368e91;
+  background: #173b46;
+}
+
+#services-availability .sw-calendar-day:disabled {
+  color: #526578;
+}
+
+#services-availability .sw-calendar-day.is-today {
+  border-color: #4b9f9b;
+  color: #8ce1d7;
+}
+
+#services-availability .sw-calendar-day[aria-pressed="true"] {
+  border-color: #159d91;
+  background: linear-gradient(135deg, #107d78, #159d91);
+  color: #fff;
+}
+
+#services-availability .sw-selected-date {
+  color: #91a6b7;
+}
+
+#services-availability .sw-selected-date strong {
+  color: #e0eaf1;
+}
+
+#services-availability .sw-field {
+  color: #c6d4df;
+}
+
+#services-availability .sw-field input,
+#services-availability .sw-field select,
+#services-availability .sw-field textarea {
+  border-color: #344c61 !important;
+  background: #0f1e2d !important;
+  color: #e7f0f6 !important;
+}
+
+#services-availability .sw-field input::placeholder,
+#services-availability .sw-field textarea::placeholder {
+  color: #71889a;
+}
+
+#services-availability .sw-field input:focus,
+#services-availability .sw-field select:focus,
+#services-availability .sw-field textarea:focus {
+  border-color: #42bdb0 !important;
+  box-shadow: 0 0 0 3px rgba(65, 194, 180, 0.14) !important;
+}
+
+#services-availability .sw-field select option {
+  background: #14263a;
+  color: #e7f0f6;
+}
+
+#services-availability .sw-form-status {
+  color: #a9bdcc;
+}
+
+#services-availability .sw-form-status[data-state="success"] {
+  color: #83e0b4;
+}
+
+#services-availability .sw-form-status[data-state="error"] {
+  color: #ff9da3;
+}
+
+#services-availability .sw-form-status[data-state="pending"] {
+  color: #87c7ff;
+}
+
+#services-availability .sw-collab-topics li {
+  border-color: #2a435a;
+  background: #162b40;
+  color: #c7d6e1;
+}
+
+#services-availability .sw-topic-icon,
+#services-availability .sw-collab-topics li:nth-child(3n + 1) .sw-topic-icon {
+  border-color: #2b6170;
+  background: #143842;
+  color: #72ded1;
+}
+
+#services-availability .sw-collab-topics li:nth-child(3n + 2) .sw-topic-icon {
+  border-color: #355c7b;
+  background: #1a354c;
+  color: #91c5ff;
+}
+
+#services-availability .sw-expandable-form {
+  border-top-color: #2a435a;
+}
+
+#services-availability .sw-inquiry-card {
+  border-color: #28636a !important;
+  background: linear-gradient(105deg, #10313c, #124451 58%, #15364b) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22) !important;
+}
+
+#services-availability .sw-inquiry-icon {
+  border-color: #347a7c;
+  background: #174b51;
+  color: #88e5db;
+}
+
+#services-availability .sw-inquiry-summary .sw-panel-kicker {
+  color: #9dcac8;
+}
+
+#services-availability .sw-inquiry-summary strong {
+  color: #f0f7fa;
+}
+
+#services-availability .sw-summary-copy {
+  color: #bfd4dd;
+}
+
+#services-availability .sw-summary-toggle {
+  border: 1px solid #3e8988;
+  background: #176b69;
+  color: #e4faf6;
+}
+
+#services-availability .sw-inquiry-card[open] .sw-inquiry-form {
+  border-top-color: rgba(154, 221, 213, 0.2);
+}
+
+#services-availability .sw-inquiry-card .sw-field {
+  color: #d6e3eb;
+}
+
+#services-availability .sw-inquiry-card .sw-field input,
+#services-availability .sw-inquiry-card .sw-field select,
+#services-availability .sw-inquiry-card .sw-field textarea {
+  border-color: #3a596d !important;
+  background: #102335 !important;
+  color: #e7f0f6 !important;
+}
+
+#services-availability :is(.sw-button, .sw-service-details, .sw-calendar-nav, .sw-calendar-day, .sw-inquiry-summary, .sw-dialog-topline button):focus-visible {
+  outline-color: #6bddd0;
+}
+
+#swServiceDialog {
+  --sw-ink: #edf5fb;
+  --sw-border: #34536b;
+  --sw-blue: #63a9ff;
+  --sw-purple: #51d6c5;
+  border-color: #34536b;
+  background: #122337;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.45);
+  color: #edf5fb;
+}
+
+#swServiceDialog::backdrop {
+  background: rgba(3, 11, 18, 0.76);
+}
+
+#swServiceDialog .sw-dialog-topline {
+  color: #8fb6ca;
+}
+
+#swServiceDialog .sw-dialog-topline button {
+  border-color: #34536b;
+  background: #1a3045;
+  color: #d9e8f1;
+}
+
+#swServiceDialog .sw-dialog-icon {
+  border-color: #285d68;
+  background: #143742;
+  color: #6bddd0;
+}
+
+#swServiceDialog h3 {
+  color: #edf5fb;
+}
+
+#swServiceDialog > p {
+  color: #afc1ce;
+}
+
+#swServiceDialog .sw-chip {
+  border-color: #304d65;
+  background: #1c344a;
+  color: #c7d9e7;
+}
+
+#swServiceDialog .sw-button-primary {
+  background: linear-gradient(110deg, #118f86, #1bad9d);
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  #services-availability .sw-heading-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  #services-availability .sw-inquiry-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+#services-availability,
+#services-availability * {
+  box-sizing: border-box;
+}
+
+#services-availability {
+  --sw-ink: #f8fafc;
+  --sw-muted: #cbd5e1;
+  --sw-bg: #050816;
+  --sw-card: #101a35;
+  --sw-card-raised: #151b3b;
+  --sw-border: #394875;
+  --sw-purple: #a855f7;
+  --sw-bright-purple: #c084fc;
+  --sw-cyan: #22d3ee;
+  --sw-blue: #2563eb;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(48px, 6vw, 82px) 20px 58px;
+  background:
+    radial-gradient(ellipse at 10% 2%, rgba(168, 85, 247, 0.14), transparent 36%),
+    radial-gradient(ellipse at 94% 25%, rgba(37, 99, 235, 0.12), transparent 34%),
+    linear-gradient(160deg, #070a1b, var(--sw-bg) 56%, #080b1e) !important;
+  color: var(--sw-ink);
+  scroll-margin-top: 82px;
+}
+
+#services-availability::before,
+#services-availability::after {
+  display: none;
+}
+
+#services-availability .sw-shell {
+  width: min(1240px, 100%);
+}
+
+#services-availability :is(h2, h3, h4, p) {
+  overflow-wrap: anywhere;
+}
+
+#services-availability .sw-header {
+  display: grid;
+  max-width: none;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  margin: 0 auto 28px;
+  text-align: left;
+}
+
+#services-availability .sw-header-copy {
+  min-width: 0;
+}
+
+#services-availability .sw-eyebrow {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 13px;
+  color: #e8e4f4;
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#services-availability .sw-eyebrow-rule {
+  width: 25px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--sw-purple), var(--sw-cyan));
+}
+
+#services-availability .sw-header h2 {
+  margin: 0 0 11px;
+  color: var(--sw-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 5.3vw, 4.15rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.99;
+}
+
+#services-availability .sw-header h2 span {
+  background: linear-gradient(100deg, var(--sw-bright-purple) 2%, #a7a8ff 45%, var(--sw-cyan) 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#services-availability .sw-header-copy > p:last-child {
+  max-width: 640px;
+  margin: 0;
+  color: var(--sw-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+#services-availability .sw-workspace-art {
+  position: relative;
+  min-width: 0;
+  padding: 2px 0 18px;
+}
+
+#services-availability .sw-workspace-art::before {
+  position: absolute;
+  right: 5%;
+  bottom: 18px;
+  left: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.75), rgba(168, 85, 247, 0.72), transparent);
+  content: "";
+}
+
+#services-availability .sw-workspace-art svg {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  overflow: visible;
+}
+
+#services-availability .sw-art-caption {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  color: #aab9d5;
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#services-availability .sw-top-grid,
+#services-availability .sw-bottom-grid {
+  display: grid;
+  align-items: stretch;
+  gap: 16px;
+}
+
+#services-availability .sw-top-grid {
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, 0.92fr);
+}
+
+#services-availability .sw-bottom-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.8fr);
+  margin-top: 16px;
+}
+
+#services-availability .sw-side-stack {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 14px;
+}
+
+#services-availability .sw-panel {
+  min-width: 0;
+  border: 1px solid rgba(91, 111, 168, 0.55) !important;
+  border-radius: 19px;
+  background: linear-gradient(145deg, rgba(21, 27, 59, 0.98), rgba(16, 26, 53, 0.99)) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.27), inset 0 1px rgba(255, 255, 255, 0.035) !important;
+  color: var(--sw-ink);
+  backdrop-filter: none !important;
+}
+
+#services-availability .sw-services-panel,
+#services-availability .sw-availability-card,
+#services-availability .sw-collab-card,
+#services-availability .sw-booking-card,
+#services-availability .sw-quick-links-card {
+  padding: clamp(16px, 2vw, 23px);
+}
+
+#services-availability .sw-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+#services-availability .sw-heading-content {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+}
+
+#services-availability .sw-heading-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.2), rgba(34, 211, 238, 0.08));
+  color: var(--sw-cyan);
+}
+
+#services-availability .sw-heading-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+#services-availability .sw-availability-card .sw-heading-icon,
+#services-availability .sw-collab-card .sw-heading-icon,
+#services-availability .sw-quick-links-card .sw-heading-icon {
+  border-color: rgba(192, 132, 252, 0.35);
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.19), rgba(37, 99, 235, 0.1));
+  color: var(--sw-bright-purple);
+}
+
+#services-availability .sw-panel-kicker {
+  margin: 0 0 4px;
+  color: #aebcdd;
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+#services-availability .sw-panel-heading h3,
+#services-availability .sw-urgent-card h3 {
+  margin: 0;
+  color: var(--sw-ink) !important;
+  font-family: var(--ff-head);
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+#services-availability .sw-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#services-availability .sw-service-card {
+  display: flex;
+  min-width: 0;
+  min-height: 222px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 13px;
+  border: 1px solid transparent !important;
+  border-radius: 15px;
+  background:
+    linear-gradient(145deg, #121d3a, #101a35) padding-box,
+    linear-gradient(135deg, rgba(37, 99, 235, 0.75), rgba(34, 211, 238, 0.4)) border-box !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035), 0 5px 15px rgba(0, 0, 0, 0.16) !important;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+#services-availability .sw-service-card:hover {
+  transform: translateY(-3px);
+  background:
+    linear-gradient(145deg, #19264a, #111d3b) padding-box,
+    linear-gradient(135deg, var(--sw-bright-purple), var(--sw-cyan)) border-box !important;
+  box-shadow: 0 12px 24px rgba(2, 8, 24, 0.33), 0 0 18px rgba(37, 99, 235, 0.1) !important;
+}
+
+#services-availability .sw-service-icon,
+#services-availability .sw-dialog-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin: 0 0 10px;
+  border: 1px solid rgba(34, 211, 238, 0.37);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.38), rgba(34, 211, 238, 0.12));
+  color: #77e9f8;
+}
+
+#services-availability .sw-service-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+#services-availability .sw-service-card:nth-child(6n + 2) .sw-service-icon {
+  border-color: rgba(192, 132, 252, 0.45);
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.35), rgba(192, 132, 252, 0.1));
+  color: #dfb5ff;
+}
+
+#services-availability .sw-service-card:nth-child(6n + 3) .sw-service-icon,
+#services-availability .sw-service-card:nth-child(6n + 5) .sw-service-icon {
+  border-color: rgba(34, 211, 238, 0.34);
+  background: linear-gradient(145deg, rgba(10, 130, 160, 0.3), rgba(34, 211, 238, 0.1));
+  color: #6ce6f5;
+}
+
+#services-availability .sw-service-card:nth-child(6n + 4) .sw-service-icon {
+  border-color: rgba(251, 146, 60, 0.4);
+  background: linear-gradient(145deg, rgba(194, 91, 37, 0.31), rgba(251, 146, 60, 0.08));
+  color: #ffb370;
+}
+
+#services-availability .sw-service-card:nth-child(6n) .sw-service-icon {
+  border-color: rgba(168, 85, 247, 0.42);
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.3), rgba(37, 99, 235, 0.12));
+  color: #d4a7ff;
+}
+
+#services-availability .sw-service-card h4 {
+  margin: 0 0 5px;
+  color: var(--sw-ink) !important;
+  font-family: var(--ff-head);
+  font-size: 0.84rem;
+  font-weight: 750;
+  line-height: 1.32;
+}
+
+#services-availability .sw-service-card > p {
+  margin: 0 0 10px;
+  color: #bdc9df !important;
+  font-size: 0.72rem;
+  line-height: 1.48;
+}
+
+#services-availability .sw-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#services-availability .sw-chip {
+  min-height: 21px;
+  padding: 3px 7px;
+  border: 1px solid rgba(125, 151, 204, 0.26);
+  border-radius: 999px;
+  background: rgba(37, 52, 91, 0.62);
+  color: #d5def2 !important;
+  font-size: 0.59rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+#services-availability .sw-service-actions {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 9px;
+}
+
+#services-availability .sw-service-details,
+#services-availability .sw-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #9debf5 !important;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#services-availability .sw-service-details::after {
+  content: "→";
+  transition: transform 160ms ease;
+}
+
+#services-availability .sw-service-details:hover::after,
+#services-availability .sw-text-link:hover {
+  color: var(--sw-bright-purple) !important;
+}
+
+#services-availability .sw-service-details:hover::after {
+  transform: translateX(3px);
+}
+
+#services-availability .sw-side-stack {
+  gap: 13px;
+}
+
+#services-availability .sw-availability-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(17px, 2vw, 22px);
+  border-color: rgba(116, 104, 201, 0.65) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(168, 85, 247, 0.15), transparent 45%),
+    linear-gradient(145deg, #151b3b, #101a35) !important;
+  color: var(--sw-ink) !important;
+}
+
+#services-availability .sw-availability-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--sw-bright-purple), var(--sw-cyan), transparent);
+  content: "";
+}
+
+#services-availability .sw-availability-card .sw-panel-heading {
+  margin-bottom: 12px;
+}
+
+#services-availability .sw-status-indicator {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border: 0;
+  background: #71809e;
+  box-shadow: none;
+}
+
+#services-availability .sw-status-indicator[data-state="available"] {
+  background: #4adea0;
+  box-shadow: 0 0 12px rgba(74, 222, 160, 0.42);
+}
+
+#services-availability .sw-status-indicator[data-state="limited"] {
+  background: #fbbf60;
+}
+
+#services-availability .sw-status-indicator[data-state="unavailable"] {
+  background: #fb7185;
+}
+
+#services-availability .sw-availability-card .sw-status-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 11px;
+  border: 1px solid rgba(106, 127, 180, 0.3);
+  border-radius: 11px;
+  background: rgba(5, 8, 22, 0.48);
+  color: var(--sw-muted);
+  font-size: 0.7rem;
+}
+
+#services-availability .sw-status-label {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+#services-availability .sw-inline-icon {
+  display: inline-grid;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--sw-cyan);
+}
+
+#services-availability .sw-inline-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong {
+  max-width: 58%;
+  padding: 4px 8px;
+  border: 1px solid rgba(116, 133, 178, 0.27);
+  border-radius: 999px;
+  background: rgba(42, 54, 88, 0.62);
+  color: #dce6f7;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="available"] {
+  border-color: rgba(74, 222, 160, 0.3);
+  background: rgba(20, 92, 70, 0.28);
+  color: #8de9be;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="limited"] {
+  border-color: rgba(251, 191, 96, 0.3);
+  background: rgba(113, 75, 20, 0.25);
+  color: #fbd48b;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong[data-state="unavailable"] {
+  border-color: rgba(251, 113, 133, 0.3);
+  background: rgba(117, 35, 55, 0.25);
+  color: #ff9eae;
+}
+
+#services-availability .sw-availability-card .sw-preference-group {
+  margin-top: 11px;
+}
+
+#services-availability .sw-availability-card .sw-preference-group h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 7px;
+  color: #e7eafa;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#services-availability .sw-availability-card .sw-chip-list:empty::after {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #a5b2cc;
+  content: "Not specified";
+  font-size: 0.69rem;
+}
+
+#services-availability .sw-availability-types {
+  display: grid;
+  gap: 5px;
+}
+
+#services-availability .sw-availability-type {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid rgba(89, 109, 158, 0.24);
+  border-radius: 9px;
+  background: rgba(5, 8, 22, 0.3);
+}
+
+#services-availability .sw-availability-type-icon {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  color: #a9bcdf;
+}
+
+#services-availability .sw-availability-type-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+#services-availability .sw-availability-type-name {
+  min-width: 0;
+  color: #e0e8f6;
+  font-size: 0.66rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#services-availability .sw-availability-type strong {
+  padding: 3px 7px;
+  border: 1px solid rgba(133, 149, 184, 0.22);
+  border-radius: 999px;
+  background: rgba(49, 58, 79, 0.42);
+  color: #b9c4d8;
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+#services-availability .sw-availability-type strong[data-state="configured"] {
+  border-color: rgba(34, 211, 238, 0.24);
+  background: rgba(19, 104, 125, 0.23);
+  color: #91eaf4;
+}
+
+#services-availability .sw-urgent-summary {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(106, 127, 180, 0.24);
+}
+
+#services-availability .sw-urgent-summary-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #e6eaf8;
+  font-size: 0.69rem;
+  font-weight: 750;
+}
+
+#services-availability .sw-urgent-summary-title .sw-inline-icon {
+  color: var(--sw-bright-purple);
+}
+
+#services-availability .sw-urgent-status {
+  margin: 4px 0 3px;
+  color: #bdc9df !important;
+  font-size: 0.65rem;
+  line-height: 1.4;
+}
+
+#services-availability .sw-urgent-status[data-state="accepting"] {
+  color: #8de9be !important;
+}
+
+#services-availability .sw-urgent-status[data-state="unavailable"] {
+  color: #ff9eae !important;
+}
+
+#services-availability .sw-response-time {
+  margin: 0;
+  color: #aab8d1;
+  font-size: 0.62rem;
+}
+
+#services-availability .sw-response-time strong {
+  color: #e6eaf8;
+  font-weight: 700;
+}
+
+#services-availability .sw-collab-card {
+  border-color: rgba(168, 85, 247, 0.42) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(168, 85, 247, 0.13), transparent 48%),
+    linear-gradient(145deg, #151b3b, #101a35) !important;
+}
+
+#services-availability .sw-collab-topics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+#services-availability .sw-collab-topics li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border: 1px solid rgba(102, 121, 171, 0.27);
+  border-radius: 10px;
+  background: rgba(5, 8, 22, 0.32);
+  color: #dce5f5;
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+#services-availability .sw-topic-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  border-radius: 9px;
+  background: rgba(168, 85, 247, 0.13);
+  color: #d6a7ff;
+}
+
+#services-availability .sw-topic-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+#services-availability .sw-collab-topics li:nth-child(2n) .sw-topic-icon {
+  border-color: rgba(34, 211, 238, 0.25);
+  background: rgba(34, 211, 238, 0.1);
+  color: #72e1ef;
+}
+
+#services-availability .sw-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 11px;
+  font-size: 0.75rem;
+  font-weight: 750;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+#services-availability .sw-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+#services-availability .sw-button-primary {
+  border: 1px solid rgba(192, 132, 252, 0.55);
+  background: linear-gradient(105deg, #9333ea, #6d4bf1 50%, #168bdb) !important;
+  box-shadow: 0 7px 18px rgba(86, 52, 182, 0.25);
+  color: #fff !important;
+}
+
+#services-availability .sw-button-secondary {
+  width: 100%;
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  background: linear-gradient(105deg, rgba(168, 85, 247, 0.17), rgba(37, 99, 235, 0.15));
+  color: #e9d5ff !important;
+}
+
+#services-availability .sw-button-secondary:hover {
+  border-color: rgba(34, 211, 238, 0.56);
+  background: linear-gradient(105deg, rgba(168, 85, 247, 0.25), rgba(34, 211, 238, 0.12));
+}
+
+#services-availability .sw-expandable-form {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(106, 127, 180, 0.25);
+}
+
+#services-availability .sw-collab-card .sw-field,
+#services-availability .sw-booking-card .sw-field {
+  color: #e1e8f6;
+}
+
+#services-availability .sw-field {
+  display: grid;
+  gap: 6px;
+  color: #e1e8f6;
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+#services-availability .sw-field input,
+#services-availability .sw-field select,
+#services-availability .sw-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(111, 132, 184, 0.42) !important;
+  border-radius: 9px;
+  background: #0b142d !important;
+  color: var(--sw-ink) !important;
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+#services-availability .sw-field input,
+#services-availability .sw-field select {
+  min-height: 38px;
+  padding: 8px 10px;
+}
+
+#services-availability .sw-field textarea {
+  min-height: 74px;
+  padding: 9px 10px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+#services-availability .sw-field input::placeholder,
+#services-availability .sw-field textarea::placeholder {
+  color: #8593b2;
+}
+
+#services-availability .sw-field input:focus,
+#services-availability .sw-field select:focus,
+#services-availability .sw-field textarea:focus {
+  border-color: var(--sw-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+  outline: 0;
+}
+
+#services-availability .sw-field select option {
+  background: var(--sw-card);
+  color: var(--sw-ink);
+}
+
+#services-availability .sw-booking-card .sw-panel-heading,
+#services-availability .sw-quick-links-card .sw-panel-heading {
+  margin-bottom: 12px;
+}
+
+#services-availability .sw-integration-note,
+#services-availability .sw-no-slots {
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  border: 1px solid rgba(84, 120, 180, 0.29);
+  border-radius: 10px;
+  background: rgba(5, 8, 22, 0.4);
+  color: #b9c8df;
+  font-size: 0.67rem;
+  line-height: 1.5;
+}
+
+#services-availability .sw-no-slots {
+  margin: 0;
+}
+
+#services-availability .sw-no-slots span {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  color: var(--sw-cyan);
+  vertical-align: middle;
+}
+
+#services-availability .sw-no-slots svg {
+  width: 100%;
+  height: 100%;
+}
+
+#services-availability .sw-booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 13px;
+}
+
+#services-availability .sw-calendar-wrap {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(94, 117, 172, 0.36);
+  border-radius: 13px;
+  background: rgba(5, 8, 22, 0.48);
+}
+
+#services-availability .sw-calendar-toolbar h4 {
+  margin: 0;
+  color: var(--sw-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+#services-availability .sw-calendar-nav {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid rgba(116, 137, 185, 0.35);
+  border-radius: 9px;
+  background: #121d3a;
+  color: #e0d0ff;
+  font-size: 1rem;
+}
+
+#services-availability .sw-calendar-nav:hover {
+  border-color: var(--sw-cyan);
+  background: #17254a;
+}
+
+#services-availability .sw-calendar-weekdays {
+  margin: 9px 0 4px;
+  color: #9eacc8;
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+#services-availability .sw-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+
+#services-availability .sw-calendar-empty,
+#services-availability .sw-calendar-day {
+  display: grid;
+  min-width: 0;
+  min-height: 27px;
+  place-items: center;
+}
+
+#services-availability .sw-calendar-day {
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #dbe5f7;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.65rem;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+#services-availability .sw-calendar-day:not(:disabled):hover {
+  border-color: rgba(34, 211, 238, 0.4);
+  background: rgba(34, 211, 238, 0.1);
+}
+
+#services-availability .sw-calendar-day:disabled {
+  color: #66728b;
+  cursor: not-allowed;
+}
+
+#services-availability .sw-calendar-day.is-today {
+  border-color: rgba(192, 132, 252, 0.54);
+  color: #e5c8ff;
+}
+
+#services-availability .sw-calendar-day[aria-pressed="true"] {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--sw-purple), var(--sw-blue), #0da7c7);
+  box-shadow: 0 4px 12px rgba(63, 93, 222, 0.27);
+  color: #fff;
+}
+
+#services-availability .sw-selected-date {
+  margin: 8px 0 0;
+  color: #aab8d1;
+  font-size: 0.61rem;
+}
+
+#services-availability .sw-selected-date strong {
+  color: #e7ecf8;
+}
+
+#services-availability .sw-meeting-fields {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+#services-availability .sw-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+#services-availability .sw-form-status {
+  min-height: 1em;
+  margin: 0;
+  color: #b8c6dd;
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+#services-availability .sw-form-status[data-state="success"] { color: #86e8ba; }
+#services-availability .sw-form-status[data-state="error"] { color: #ff9eae; }
+#services-availability .sw-form-status[data-state="pending"] { color: #79e4f2; }
+
+#services-availability .sw-form-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+#services-availability .sw-quick-links {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#services-availability .sw-quick-links a {
+  display: grid;
+  min-height: 39px;
+  grid-template-columns: 28px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  border: 1px solid rgba(102, 123, 174, 0.39);
+  border-radius: 10px;
+  background: linear-gradient(110deg, rgba(11, 20, 45, 0.96), rgba(19, 30, 61, 0.92));
+  color: #e9eef8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+#services-availability .sw-quick-links a:hover {
+  transform: translateX(2px);
+  border-color: rgba(34, 211, 238, 0.56);
+  background: linear-gradient(110deg, rgba(38, 37, 87, 0.96), rgba(14, 50, 75, 0.94));
+}
+
+#services-availability .sw-quick-link-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid rgba(192, 132, 252, 0.24);
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.11);
+  color: #d8b2ff;
+}
+
+#services-availability .sw-quick-link-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+#services-availability .sw-linkedin-icon {
+  border-color: rgba(34, 145, 238, 0.38);
+  background: rgba(34, 145, 238, 0.14);
+  color: #58baff;
+}
+
+#services-availability .sw-link-arrow {
+  color: #aab8d1;
+  font-size: 0.83rem;
+  text-align: right;
+}
+
+#services-availability .sw-inquiry-card {
+  position: relative;
+  isolation: isolate;
+  margin-top: 17px;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid transparent !important;
+  border-radius: 20px;
+  background:
+    linear-gradient(110deg, rgba(16, 26, 53, 0.98), rgba(16, 26, 53, 0.9) 54%, rgba(37, 42, 91, 0.9)) padding-box,
+    linear-gradient(105deg, var(--sw-bright-purple), var(--sw-blue) 56%, var(--sw-cyan)) border-box !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25) !important;
+  color: var(--sw-ink);
+}
+
+#services-availability .sw-inquiry-summary {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 110px;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 19px;
+  list-style: none;
+  cursor: pointer;
+}
+
+#services-availability .sw-inquiry-summary::-webkit-details-marker {
+  display: none;
+}
+
+#services-availability .sw-inquiry-summary > span:nth-child(2) {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#services-availability .sw-inquiry-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  border-radius: 14px;
+  background: rgba(168, 85, 247, 0.14);
+  color: #d9b5ff;
+}
+
+#services-availability .sw-inquiry-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+#services-availability .sw-inquiry-summary .sw-panel-kicker {
+  margin-bottom: 4px;
+  color: #c6a2fc;
+}
+
+#services-availability .sw-inquiry-summary strong {
+  display: block;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+
+#services-availability .sw-summary-copy {
+  display: block;
+  margin-top: 5px;
+  color: #d0d8ea;
+  font-size: 0.76rem;
+}
+
+#services-availability .sw-banner-art {
+  position: absolute;
+  z-index: -1;
+  right: 110px;
+  bottom: 0;
+  width: min(42%, 420px);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+#services-availability .sw-banner-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#services-availability .sw-summary-toggle {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  min-height: 42px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: linear-gradient(105deg, #9333ea, #6650ec 52%, #168bdb);
+  box-shadow: 0 7px 18px rgba(71, 69, 190, 0.24);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+#services-availability .sw-summary-toggle > span {
+  font-size: 1rem;
+}
+
+#services-availability .sw-inquiry-card[open] .sw-summary-toggle {
+  transform: none;
+}
+
+#services-availability .sw-inquiry-form {
+  position: relative;
+  z-index: 1;
+  padding: 17px 20px 21px;
+}
+
+#services-availability .sw-inquiry-card[open] .sw-inquiry-form {
+  padding-top: 18px;
+  border-top: 1px solid rgba(154, 173, 222, 0.25);
+}
+
+#services-availability .sw-inquiry-card .sw-field {
+  color: #e2e9f7;
+}
+
+#services-availability .sw-inquiry-card .sw-field input,
+#services-availability .sw-inquiry-card .sw-field select,
+#services-availability .sw-inquiry-card .sw-field textarea {
+  border-color: rgba(111, 132, 184, 0.42) !important;
+  background: #0b142d !important;
+  color: var(--sw-ink) !important;
+}
+
+#services-availability .sw-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#services-availability .sw-field-full {
+  grid-column: 1 / -1;
+}
+
+#services-availability :is(.sw-button, .sw-service-details, .sw-calendar-nav, .sw-calendar-day, .sw-inquiry-summary, .sw-quick-links a, .sw-dialog-topline button):focus-visible {
+  outline: 2px solid var(--sw-cyan);
+  outline-offset: 3px;
+}
+
+#swServiceDialog {
+  --sw-ink: #f8fafc;
+  --sw-border: #394875;
+  --sw-blue: #2563eb;
+  --sw-purple: #a855f7;
+  width: min(460px, calc(100vw - 28px));
+  border: 1px solid var(--sw-border);
+  border-radius: 20px;
+  background: #101a35;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  color: var(--sw-ink);
+}
+
+#swServiceDialog::backdrop {
+  background: rgba(2, 5, 16, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+#swServiceDialog .sw-dialog-topline,
+#swServiceDialog .sw-dialog-topline button,
+#swServiceDialog h3 {
+  color: #f8fafc;
+}
+
+#swServiceDialog > p {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+#swServiceDialog .sw-dialog-topline button {
+  border-color: #394875;
+  background: #151b3b;
+}
+
+#swServiceDialog .sw-dialog-icon {
+  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(37, 99, 235, 0.18);
+  color: var(--sw-cyan);
+}
+
+#swServiceDialog .sw-chip {
+  border-color: rgba(125, 151, 204, 0.26);
+  background: rgba(37, 52, 91, 0.62);
+  color: #d5def2;
+}
+
+@media (max-width: 900px) {
+  #services-availability .sw-top-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.95fr);
+  }
+
+  #services-availability .sw-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #services-availability .sw-bottom-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(230px, 0.8fr);
+  }
+}
+
+@media (max-width: 720px) {
+  #services-availability {
+    padding: 48px 15px;
+  }
+
+  #services-availability .sw-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  #services-availability .sw-workspace-art {
+    width: min(100%, 510px);
+    justify-self: center;
+  }
+
+  #services-availability .sw-workspace-art svg {
+    max-height: 190px;
+  }
+
+  #services-availability .sw-top-grid,
+  #services-availability .sw-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services-availability .sw-side-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  #services-availability .sw-booking-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  #services-availability {
+    padding: 42px 12px;
+  }
+
+  #services-availability .sw-side-stack,
+  #services-availability .sw-booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services-availability .sw-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #services-availability .sw-service-card {
+    min-height: 215px;
+    padding: 11px;
+  }
+
+  #services-availability .sw-service-card h4 {
+    font-size: 0.79rem;
+  }
+
+  #services-availability .sw-service-card > p {
+    font-size: 0.68rem;
+  }
+
+  #services-availability .sw-inquiry-summary {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 11px;
+    padding: 15px;
+  }
+
+  #services-availability .sw-inquiry-summary > span:nth-child(2) {
+    flex: 1 1 calc(100% - 62px);
+  }
+
+  #services-availability .sw-banner-art {
+    right: 6px;
+    width: 76%;
+    opacity: 0.45;
+  }
+
+  #services-availability .sw-summary-toggle {
+    width: 100%;
+  }
+
+  #services-availability .sw-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services-availability .sw-field-full {
+    grid-column: auto;
+  }
+
+  #services-availability .sw-form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #services-availability .sw-form-actions .sw-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  #services-availability .sw-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services-availability .sw-service-card {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services-availability *,
+  #services-availability *::before,
+  #services-availability *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#services-availability .sw-top-grid,
+#services-availability .sw-bottom-grid {
+  align-items: start;
+}
+
+#services-availability .sw-services-panel,
+#services-availability .sw-quick-links-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  align-self: start;
+}
+
+#services-availability .sw-service-card {
+  min-height: 208px;
+}
+
+#services-availability .sw-service-actions {
+  align-items: center;
+  gap: 7px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(112, 132, 184, 0.24);
+}
+
+#services-availability .sw-service-details,
+#services-availability .sw-text-link {
+  min-height: 33px;
+  justify-content: center;
+  padding: 6px 7px;
+  border: 1px solid rgba(121, 145, 198, 0.35);
+  border-radius: 9px;
+  background: rgba(8, 15, 35, 0.55);
+  font-size: 0.64rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+#services-availability .sw-service-details {
+  flex: 1 1 auto;
+}
+
+#services-availability .sw-text-link {
+  flex: 0 0 auto;
+  color: #d8b7ff !important;
+}
+
+#services-availability .sw-text-link:hover {
+  border-color: rgba(192, 132, 252, 0.55);
+  background: rgba(168, 85, 247, 0.12);
+}
+
+#services-availability .sw-inquiry-summary {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+#services-availability .sw-summary-toggle {
+  width: auto;
+  height: auto;
+  min-width: 150px;
+  max-width: 100%;
+  min-height: 44px;
+  justify-self: end;
+  padding: 10px 18px;
+  box-sizing: border-box;
+}
+
+#services-availability .sw-banner-art {
+  right: 180px;
+  width: min(38%, 400px);
+}
+
+@media (max-width: 540px) {
+  #services-availability .sw-service-card {
+    min-height: 0;
+  }
+
+  #services-availability .sw-service-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #services-availability .sw-service-details,
+  #services-availability .sw-text-link {
+    width: 100%;
+  }
+
+  #services-availability .sw-inquiry-summary {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  #services-availability .sw-summary-toggle {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  #services-availability .sw-banner-art {
+    right: 0;
+    width: 78%;
+  }
+}
+
+#services-availability .sw-top-grid {
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, 0.92fr);
+  gap: 16px;
+  align-items: start;
+}
+
+#services-availability .sw-main-stack,
+#services-availability .sw-side-stack {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 13px;
+}
+
+@media (max-width: 900px) {
+  #services-availability .sw-top-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(230px, 0.8fr);
+  }
+}
+
+@media (max-width: 720px) {
+  #services-availability .sw-top-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services-availability .sw-side-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  #services-availability .sw-side-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#services-availability .sw-side-stack {
+  justify-items: stretch;
+}
+
+#services-availability .sw-side-stack > .sw-availability-card,
+#services-availability .sw-side-stack > .sw-collab-card,
+#services-availability .sw-side-stack > .sw-quick-links-card {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  justify-self: stretch;
+}
+
+#services-availability .sw-collab-dialog {
+  width: min(700px, calc(100% - 28px));
+  max-width: none;
+  max-height: min(88vh, 760px);
+  margin: auto;
+  padding: clamp(18px, 3vw, 28px);
+  overflow-y: auto;
+  border: 1px solid rgba(80, 149, 226, 0.46);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(34, 211, 238, 0.12), transparent 40%),
+    linear-gradient(145deg, #151b3b, #101a35 68%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.58);
+  color: #f8fafc;
+}
+
+#services-availability .sw-collab-dialog::backdrop {
+  background: rgba(3, 7, 19, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+#services-availability .sw-collab-dialog .sw-dialog-topline {
+  margin-bottom: 12px;
+  color: #aebcda;
+}
+
+#services-availability .sw-collab-dialog .sw-dialog-topline button {
+  border-color: #394875;
+  background: rgba(37, 99, 235, 0.15);
+  color: #f8fafc;
+}
+
+#services-availability .sw-collab-dialog h3 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+  font-family: var(--ff-head);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+#services-availability .sw-collab-dialog-description {
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+#services-availability .sw-collab-modal-form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#services-availability .sw-collab-modal-form form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 16px;
+}
+
+#services-availability .sw-collab-modal-form .sw-field:nth-of-type(7),
+#services-availability .sw-collab-modal-form .sw-form-status {
+  grid-column: 1 / -1;
+}
+
+#services-availability .sw-collab-modal-form .sw-button {
+  justify-self: start;
+  min-width: 170px;
+}
+
+@media (max-width: 600px) {
+  #services-availability .sw-collab-dialog {
+    width: calc(100% - 20px);
+    max-height: 90vh;
+    padding: 18px;
+  }
+
+  #services-availability .sw-collab-modal-form form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services-availability .sw-collab-modal-form .sw-field:nth-of-type(7),
+  #services-availability .sw-collab-modal-form .sw-form-status {
+    grid-column: auto;
+  }
+
+  #services-availability .sw-collab-modal-form .sw-button {
+    width: 100%;
+  }
+}
+
+#services-availability {
+  background:
+    radial-gradient(ellipse at 10% 16%, rgba(37, 99, 235, 0.14), transparent 34%),
+    radial-gradient(ellipse at 88% 38%, rgba(168, 85, 247, 0.12), transparent 38%),
+    linear-gradient(180deg, #050816 0%, #080d1d 58%, #050816 100%);
+}
+
+#services-availability .sw-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #e8eaf4;
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#services-availability .sw-eyebrow-rule {
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a855f7, #22d3ee);
+}
+
+#services-availability .sw-header h2 span {
+  background: linear-gradient(100deg, #a855f7 0%, #8b8cff 48%, #22d3ee 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#services-availability .sw-services-panel {
+  border-color: rgba(168, 85, 247, 0.48) !important;
+}
+
+#services-availability .sw-availability-card {
+  border-color: rgba(34, 211, 238, 0.5) !important;
+}
+
+#services-availability .sw-collab-card,
+#services-availability .sw-booking-card {
+  border-color: rgba(168, 85, 247, 0.46) !important;
+}
+
+#services-availability .sw-quick-links-card {
+  border-color: rgba(37, 123, 255, 0.5) !important;
+}
+
+#services-availability .sw-services-panel .sw-heading-icon,
+#services-availability .sw-collab-card .sw-heading-icon,
+#services-availability .sw-booking-card .sw-heading-icon,
+#services-availability .sw-quick-links-card .sw-heading-icon {
+  border-color: rgba(192, 132, 252, 0.5);
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.28), rgba(37, 99, 235, 0.12));
+  color: #c084fc;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.12);
+}
+
+#services-availability .sw-availability-card .sw-heading-icon {
+  border-color: rgba(34, 211, 238, 0.52);
+  background: linear-gradient(145deg, rgba(34, 211, 238, 0.23), rgba(37, 99, 235, 0.12));
+  color: #22d3ee;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.1);
+}
+
+#services-availability .sw-service-card {
+  --sw-service-accent: #22d3ee;
+  --sw-service-secondary: #2563eb;
+  --sw-service-glow: rgba(37, 99, 235, 0.18);
+  --sw-service-icon-bg: linear-gradient(145deg, #147de0, #155eef);
+  --sw-service-icon-border: rgba(34, 211, 238, 0.65);
+  --sw-service-icon-color: #e0faff;
+  border: 1px solid transparent !important;
+  background:
+    radial-gradient(145% 110% at 100% 0%, var(--sw-service-glow), transparent 64%) padding-box,
+    linear-gradient(145deg, #101c39, #0b142a) padding-box,
+    linear-gradient(135deg, var(--sw-service-accent), var(--sw-service-secondary)) border-box !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.045), 0 8px 20px rgba(0, 0, 0, 0.22) !important;
+}
+
+#services-availability .sw-service-card[data-service-id="cybersecurity"] {
+  --sw-service-accent: #e879f9;
+  --sw-service-secondary: #9333ea;
+  --sw-service-glow: rgba(168, 85, 247, 0.2);
+  --sw-service-icon-bg: linear-gradient(145deg, #c026d3, #7c3aed);
+  --sw-service-icon-border: rgba(232, 121, 249, 0.65);
+  --sw-service-icon-color: #fff0ff;
+}
+
+#services-availability .sw-service-card[data-service-id="ai"] {
+  --sw-service-accent: #6ee7b7;
+  --sw-service-secondary: #0f766e;
+  --sw-service-glow: rgba(16, 185, 129, 0.19);
+  --sw-service-icon-bg: linear-gradient(145deg, #10b981, #0f766e);
+  --sw-service-icon-border: rgba(110, 231, 183, 0.64);
+  --sw-service-icon-color: #eafff5;
+}
+
+#services-availability .sw-service-card[data-service-id="mobile"] {
+  --sw-service-accent: #fdba74;
+  --sw-service-secondary: #ea580c;
+  --sw-service-glow: rgba(249, 115, 22, 0.18);
+  --sw-service-icon-bg: linear-gradient(145deg, #f97316, #c2410c);
+  --sw-service-icon-border: rgba(253, 186, 116, 0.66);
+  --sw-service-icon-color: #fff7ed;
+}
+
+#services-availability .sw-service-card[data-service-id="devops"] {
+  --sw-service-accent: #67e8f9;
+  --sw-service-secondary: #0e7490;
+  --sw-service-glow: rgba(8, 145, 178, 0.2);
+  --sw-service-icon-bg: linear-gradient(145deg, #0891b2, #155eef);
+  --sw-service-icon-border: rgba(103, 232, 249, 0.68);
+  --sw-service-icon-color: #ecfeff;
+}
+
+#services-availability .sw-service-card[data-service-id="data-analytics"] {
+  --sw-service-accent: #c4b5fd;
+  --sw-service-secondary: #7c3aed;
+  --sw-service-glow: rgba(124, 58, 237, 0.19);
+  --sw-service-icon-bg: linear-gradient(145deg, #a855f7, #6d28d9);
+  --sw-service-icon-border: rgba(192, 132, 252, 0.68);
+  --sw-service-icon-color: #f5f0ff;
+}
+
+#services-availability .sw-service-card[data-service-id] .sw-service-icon {
+  border-color: var(--sw-service-icon-border);
+  background: var(--sw-service-icon-bg);
+  color: var(--sw-service-icon-color);
+}
+
+#services-availability .sw-service-icon {
+  width: 40px;
+  height: 40px;
+  border-color: var(--sw-service-icon-border);
+  border-radius: 10px;
+  background: var(--sw-service-icon-bg);
+  color: var(--sw-service-icon-color);
+  box-shadow: 0 6px 16px var(--sw-service-glow), inset 0 1px rgba(255, 255, 255, 0.18);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#services-availability .sw-service-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+#services-availability .sw-service-card:hover {
+  background:
+    radial-gradient(145% 110% at 100% 0%, var(--sw-service-glow), transparent 58%) padding-box,
+    linear-gradient(145deg, #142345, #0d1730) padding-box,
+    linear-gradient(135deg, var(--sw-service-accent), var(--sw-service-secondary)) border-box !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3), 0 0 20px var(--sw-service-glow) !important;
+}
+
+#services-availability .sw-service-card:hover .sw-service-icon {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--sw-service-glow), inset 0 1px rgba(255, 255, 255, 0.2);
+}
+
+#services-availability .sw-service-card > p {
+  color: #c5d0e5 !important;
+}
+
+#services-availability .sw-service-card .sw-chip {
+  border-color: rgba(148, 163, 196, 0.3);
+  background: rgba(5, 11, 27, 0.75);
+  color: #dce7fa !important;
+}
+
+#services-availability .sw-service-details,
+#services-availability .sw-text-link {
+  border-color: color-mix(in srgb, var(--sw-service-accent) 48%, transparent);
+  color: var(--sw-service-accent) !important;
+}
+
+#services-availability .sw-service-details:hover,
+#services-availability .sw-text-link:hover {
+  border-color: var(--sw-service-accent);
+  background: color-mix(in srgb, var(--sw-service-accent) 13%, #0b142a);
+}
+
+#services-availability .sw-topic-icon {
+  border-color: rgba(192, 132, 252, 0.48);
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.28), rgba(37, 99, 235, 0.12));
+  color: #e0b8ff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.12);
+}
+
+#services-availability .sw-availability-type strong[data-state="configured"] {
+  border-color: rgba(74, 222, 128, 0.36);
+  background: rgba(20, 92, 70, 0.34);
+  color: #86efac;
+}
+
+#services-availability .sw-status-line strong[data-state="available"] {
+  border-color: rgba(74, 222, 128, 0.42);
+  background: rgba(20, 92, 70, 0.34);
+  color: #86efac;
+}
+
+#services-availability .sw-quick-links a {
+  border-color: rgba(94, 119, 177, 0.48);
+  background: linear-gradient(110deg, #101a35, #111d3b);
+}
+
+#services-availability .sw-quick-links a:hover {
+  border-color: rgba(34, 211, 238, 0.64);
+  background: linear-gradient(110deg, #182553, #10344a);
+}
+
+#services-availability .sw-quick-links li:nth-child(1) .sw-quick-link-icon {
+  border-color: rgba(226, 232, 240, 0.28);
+  background: rgba(226, 232, 240, 0.1);
+  color: #f8fafc;
+}
+
+#services-availability .sw-quick-links li:nth-child(3) .sw-quick-link-icon {
+  border-color: rgba(34, 211, 238, 0.34);
+  background: rgba(34, 211, 238, 0.12);
+  color: #67e8f9;
+}
+
+#services-availability .sw-quick-links li:nth-child(4) .sw-quick-link-icon {
+  border-color: rgba(96, 165, 250, 0.38);
+  background: rgba(37, 99, 235, 0.17);
+  color: #93c5fd;
+}
+
+#services-availability .sw-quick-links li:nth-child(5) .sw-quick-link-icon {
+  border-color: rgba(192, 132, 252, 0.38);
+  background: rgba(168, 85, 247, 0.16);
+  color: #d8b4fe;
+}
+
+#services-availability .sw-calendar-day[aria-pressed="true"] {
+  border-color: rgba(192, 132, 252, 0.82);
+  background: linear-gradient(135deg, #a855f7, #2563eb);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+  color: #fff;
+}
+
+#services-availability .sw-button-primary,
+#services-availability .sw-button-secondary {
+  border-color: transparent !important;
+  background: linear-gradient(100deg, #a855f7, #615cf6 52%, #22d3ee) !important;
+  box-shadow: 0 8px 20px rgba(101, 76, 231, 0.25) !important;
+  color: #fff !important;
+}
+
+#services-availability .sw-button-primary:hover,
+#services-availability .sw-button-secondary:hover {
+  filter: brightness(1.08) saturate(1.08);
+  box-shadow: 0 10px 24px rgba(75, 105, 240, 0.32);
+}
+
+#services-availability .sw-inquiry-card {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(110deg, #101a35, #151b3b) padding-box,
+    linear-gradient(105deg, #a855f7, #2563eb 55%, #22d3ee) border-box !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28), 0 0 24px rgba(85, 95, 230, 0.1) !important;
+}
+
+#services-availability .sw-summary-toggle {
+  border-color: rgba(192, 132, 252, 0.48) !important;
+  background: linear-gradient(100deg, #a855f7, #615cf6 52%, #22d3ee) !important;
+  box-shadow: 0 8px 20px rgba(101, 76, 231, 0.28) !important;
+  color: #fff !important;
+}
+
+#services-availability .sw-summary-toggle:hover {
+  filter: brightness(1.08) saturate(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services-availability .sw-service-icon {
+    transition: none;
+  }
+}
+
+#services-availability .sw-availability-card .sw-panel-kicker,
+#services-availability .sw-collab-card .sw-panel-kicker,
+#services-availability .sw-quick-links-card .sw-panel-kicker {
+  color: #c7b6ff !important;
+  font-size: 0.67rem;
+  font-weight: 800;
+}
+
+#services-availability .sw-availability-card .sw-panel-heading h3,
+#services-availability .sw-collab-card .sw-panel-heading h3,
+#services-availability .sw-quick-links-card .sw-panel-heading h3 {
+  color: #f8faff !important;
+  font-size: clamp(1.12rem, 1.55vw, 1.3rem);
+  text-shadow: 0 2px 16px rgba(9, 16, 38, 0.5);
+}
+
+#services-availability .sw-availability-card .sw-status-line {
+  padding: 11px 12px;
+  border-color: rgba(34, 211, 238, 0.25);
+  background: linear-gradient(105deg, rgba(34, 211, 238, 0.1), rgba(5, 8, 22, 0.56));
+  color: #e4edff;
+  font-size: 0.74rem;
+}
+
+#services-availability .sw-availability-card .sw-status-line strong {
+  font-size: 0.69rem;
+}
+
+#services-availability .sw-availability-card .sw-preference-group h4 {
+  color: #f0f4ff;
+  font-size: 0.75rem;
+}
+
+#services-availability .sw-availability-card .sw-preference-group .sw-inline-icon {
+  width: 19px;
+  height: 19px;
+  color: #79e8f3;
+}
+
+#services-availability .sw-availability-card .sw-chip {
+  border-color: rgba(192, 132, 252, 0.32);
+  background: linear-gradient(115deg, rgba(168, 85, 247, 0.17), rgba(37, 99, 235, 0.12));
+  color: #f1eaff !important;
+  font-size: 0.72rem;
+}
+
+#services-availability .sw-availability-type {
+  min-height: 39px;
+  padding: 7px 10px;
+  border-color: rgba(126, 151, 204, 0.24);
+  background: linear-gradient(105deg, rgba(37, 99, 235, 0.11), rgba(5, 8, 22, 0.4));
+}
+
+#services-availability .sw-availability-type-icon {
+  width: 20px;
+  height: 20px;
+  color: #91c8ff;
+}
+
+#services-availability .sw-availability-type-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+#services-availability .sw-availability-type-name {
+  color: #f0f5ff;
+  font-size: 0.72rem;
+}
+
+#services-availability .sw-availability-type strong {
+  font-size: 0.63rem;
+}
+
+#services-availability .sw-urgent-summary {
+  border-color: rgba(251, 191, 36, 0.25);
+}
+
+#services-availability .sw-urgent-summary-title {
+  color: #ffe4a8;
+  font-size: 0.77rem;
+  font-weight: 750;
+}
+
+#services-availability .sw-urgent-summary-title .sw-inline-icon {
+  color: #fbbf60;
+}
+
+#services-availability .sw-urgent-status,
+#services-availability .sw-response-time {
+  color: #d3def2;
+  font-size: 0.73rem;
+  line-height: 1.55;
+}
+
+#services-availability .sw-response-time strong {
+  color: #ffe0a3;
+}
+
+#services-availability .sw-collab-card {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(168, 85, 247, 0.19), transparent 48%),
+    linear-gradient(145deg, rgba(25, 27, 62, 0.96), rgba(16, 26, 53, 0.94)) !important;
+}
+
+#services-availability .sw-collab-topics {
+  gap: 8px;
+}
+
+#services-availability .sw-collab-topics li {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-color: rgba(168, 85, 247, 0.26);
+  background: linear-gradient(110deg, rgba(168, 85, 247, 0.1), rgba(12, 22, 47, 0.72));
+  color: #f0f4ff;
+  font-size: 0.73rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+#services-availability .sw-collab-topics li:nth-child(2n) {
+  border-color: rgba(34, 211, 238, 0.26);
+  background: linear-gradient(110deg, rgba(34, 211, 238, 0.1), rgba(12, 22, 47, 0.72));
+}
+
+#services-availability .sw-topic-icon {
+  width: 31px;
+  height: 31px;
+  border-color: rgba(192, 132, 252, 0.44);
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.28), rgba(37, 99, 235, 0.14));
+  color: #e6caff;
+  box-shadow: 0 4px 12px rgba(101, 76, 231, 0.16);
+}
+
+#services-availability .sw-collab-topics li:nth-child(2n) .sw-topic-icon {
+  border-color: rgba(34, 211, 238, 0.44);
+  background: linear-gradient(145deg, rgba(34, 211, 238, 0.24), rgba(37, 99, 235, 0.13));
+  color: #a6f4fb;
+}
+
+#services-availability .sw-topic-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+#services-availability .sw-quick-links {
+  gap: 8px;
+}
+
+#services-availability .sw-quick-links li {
+  --quick-accent: #e2e8f0;
+  --quick-rgb: 226, 232, 240;
+}
+
+#services-availability .sw-quick-links li:nth-child(2) {
+  --quick-accent: #60a5fa;
+  --quick-rgb: 96, 165, 250;
+}
+
+#services-availability .sw-quick-links li:nth-child(3) {
+  --quick-accent: #22d3ee;
+  --quick-rgb: 34, 211, 238;
+}
+
+#services-availability .sw-quick-links li:nth-child(4) {
+  --quick-accent: #c084fc;
+  --quick-rgb: 192, 132, 252;
+}
+
+#services-availability .sw-quick-links li:nth-child(5) {
+  --quick-accent: #4ade80;
+  --quick-rgb: 74, 222, 128;
+}
+
+#services-availability .sw-quick-links a {
+  min-height: 45px;
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+  padding: 7px 11px;
+  border-color: rgba(var(--quick-rgb), 0.3);
+  background: linear-gradient(110deg, rgba(var(--quick-rgb), 0.12), rgba(16, 26, 53, 0.94));
+  color: #f5f8ff;
+  font-size: 0.79rem;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+#services-availability .sw-quick-links a:hover {
+  border-color: rgba(var(--quick-rgb), 0.72);
+  background: linear-gradient(110deg, rgba(var(--quick-rgb), 0.2), rgba(16, 26, 53, 0.96));
+  box-shadow: 0 8px 18px rgba(var(--quick-rgb), 0.12);
+}
+
+#services-availability .sw-quick-link-icon {
+  width: 31px;
+  height: 31px;
+  border-color: rgba(var(--quick-rgb), 0.42);
+  background: rgba(var(--quick-rgb), 0.14);
+  color: var(--quick-accent);
+}
+
+#services-availability .sw-quick-link-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+#services-availability .sw-link-arrow {
+  color: #cbd8f1;
+  font-size: 1rem;
+}
+
+#services-availability .sw-workspace-art svg {
+  filter: drop-shadow(0 12px 20px rgba(37, 99, 235, 0.18));
 }
