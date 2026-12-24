@@ -13,7 +13,7 @@
     collection: byId('milestonesCollection'),
     collectionCount: byId('milestonesCollectionCount'),
     certs: byId('milestonesCertifications'),
-    viewAllCerts: byId('milestonesViewAllCerts'),
+    credentialCount: byId('milestonesCredentialCount'),
     timeline: byId('milestonesTimeline'),
     timelineProgress: byId('milestonesTimelineProgress'),
     modal: byId('milestonesModal'),
@@ -216,7 +216,7 @@
     el.collection.innerHTML = list.length ? list
       .map(
         item => `
-        <article class="ms-ach-card">
+        <article class="ms-ach-card" data-tone="${esc(item.tone || 'purple')}" data-category="${esc(item.category)}">
           <div>
             <div class="ms-ach-top">
               <span class="ms-ach-icon" data-tone="${esc(item.tone || 'purple')}" aria-hidden="true">${ICONS[item.iconKey] || ICONS.trophy}</span>
@@ -288,24 +288,38 @@
   /* 4. Certifications & Honors */
   if (el.certs) {
     el.certs.innerHTML = data.certifications
-      .map(
-        cred => `
-        <article class="ms-cert-card">
+      .map(cred => {
+        const kind = cred.category === 'certifications'
+          ? 'Certification'
+          : cred.category === 'competitions'
+            ? 'Competition recognition'
+            : cred.category === 'hackathons'
+              ? 'Hackathon recognition'
+              : 'Portfolio recognition';
+        const hasCertificate = Boolean(cred.previewFile || cred.downloadFile || cred.verificationUrl);
+        return `
+        <article class="ms-cert-card" data-org="${esc(cred.orgKey)}" data-category="${esc(cred.category)}">
           <div class="ms-cert-top">
             <span class="ms-org-logo" aria-hidden="true">${ORG_LOGOS[cred.orgKey] || ICONS.award}</span>
             <div class="ms-cert-info">
+              <span class="ms-cert-kind">${esc(kind)}</span>
               <h4>${esc(cred.title)}</h4>
               <p>${esc(cred.issuer)}</p>
             </div>
           </div>
-          <button type="button" class="ms-cert-btn" data-open-cert="${esc(cred.id)}" aria-label="View certificate for ${esc(cred.title)}">
-            <span>View Certificate</span>
-            ${ICONS.external}
+          <button type="button" class="ms-cert-btn" data-open-cert="${esc(cred.id)}" aria-label="${hasCertificate ? 'Open certificate' : 'View details'} for ${esc(cred.title)}">
+            <span>${hasCertificate ? 'Open certificate' : 'View details'}</span>
+            ${hasCertificate ? ICONS.external : ICONS.arrowRight}
           </button>
         </article>
-      `
-      )
+      `;
+      })
       .join('');
+
+    if (el.credentialCount) {
+      const count = data.certifications.length;
+      el.credentialCount.textContent = `${count} ${count === 1 ? 'record' : 'records'}`;
+    }
 
     el.certs.addEventListener('click', e => {
       const btn = e.target.closest('[data-open-cert]');
@@ -314,11 +328,6 @@
       if (found) openItemModal({ ...found, type: 'credential' });
     });
   }
-
-  el.viewAllCerts?.addEventListener('click', () => {
-    const first = data.certifications[0];
-    if (first) openItemModal({ ...first, type: 'credential' });
-  });
 
   /* 5. My Journey Timeline */
   if (el.timeline) {
