@@ -16,6 +16,7 @@
     credentialCount: byId('milestonesCredentialCount'),
     timeline: byId('milestonesTimeline'),
     timelineProgress: byId('milestonesTimelineProgress'),
+    bottomStrip: byId('milestonesBottomStats'),
     modal: byId('milestonesModal'),
     modalDialog: document.querySelector('.milestones-dialog'),
     modalPreview: byId('milestonesModalPreview'),
@@ -37,6 +38,8 @@
     award: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
     users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
     calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+    idCard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5m-5 4h3"/></svg>`,
+    download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
     tag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
     crown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>`,
     arrowRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
@@ -198,16 +201,11 @@
       : data.achievements.filter(a => a.category === activeFilter);
 
     if (query) {
-      list = list.filter(item => `${item.title} ${item.categoryLabel || ''} ${item.badge || ''}`.toLowerCase().includes(query));
-    } else if (activeFilter === 'all' && !showAllAchievements) {
-      list = list.filter(item => item.featuredInRow);
+      list = list.filter(item => `${item.title} ${item.description || ''} ${item.categoryLabel || ''} ${item.badge || ''}`.toLowerCase().includes(query));
     }
 
     if (el.showAll) {
-      const canExpand = activeFilter === 'all' && !query && data.achievements.length > data.achievements.filter(a => a.featuredInRow).length;
-      el.showAll.hidden = !canExpand;
-      el.showAll.setAttribute('aria-expanded', String(showAllAchievements));
-      el.showAll.textContent = showAllAchievements ? 'Show featured' : 'View all achievements';
+      el.showAll.hidden = true;
     }
     if (el.collectionCount) {
       el.collectionCount.textContent = `${list.length} ${list.length === 1 ? 'achievement' : 'achievements'}`;
@@ -217,21 +215,15 @@
       .map(
         item => `
         <article class="ms-ach-card" data-tone="${esc(item.tone || 'purple')}" data-category="${esc(item.category)}">
-          <div>
+          <div class="ms-ach-body">
             <div class="ms-ach-top">
               <span class="ms-ach-icon" data-tone="${esc(item.tone || 'purple')}" aria-hidden="true">${ICONS[item.iconKey] || ICONS.trophy}</span>
-              <div class="ms-ach-heading">
-                <h4 class="ms-ach-title">${esc(item.title)}</h4>
-                ${item.badge ? `<span class="ms-ach-badge">${esc(item.badge)}</span>` : ''}
-              </div>
+              <h4 class="ms-ach-title">${esc(item.title)}</h4>
             </div>
-            <p class="ms-ach-desc" style="margin-top:12px;">${esc(item.description)}</p>
+            <p class="ms-ach-desc">${esc(item.description)}</p>
           </div>
           <div class="ms-ach-footer">
-            <div class="ms-ach-chips">
-              <span class="ms-meta-chip">${ICONS.calendar} ${esc(item.date)}</span>
-              <span class="ms-meta-chip">${ICONS.tag} ${esc(item.categoryLabel)}</span>
-            </div>
+            <span class="ms-ach-badge">${esc(item.date)} · ${esc(item.categoryLabel)}</span>
             <button type="button" class="ms-ach-arrow" data-open-ach="${esc(item.id)}" aria-label="View details for ${esc(item.title)}">${ICONS.arrowRight}</button>
           </div>
         </article>
@@ -285,32 +277,47 @@
 
   renderCollection();
 
-  /* 4. Certifications & Honors */
+  /* 4. Certifications & Honors (rich issuer-accented cards) */
   if (el.certs) {
     el.certs.innerHTML = data.certifications
       .map(cred => {
         const kind = cred.category === 'certifications'
           ? 'Certification'
           : cred.category === 'competitions'
-            ? 'Competition recognition'
+            ? 'Competition'
             : cred.category === 'hackathons'
-              ? 'Hackathon recognition'
-              : 'Portfolio recognition';
+              ? 'Hackathon'
+              : 'Honor';
         const hasCertificate = Boolean(cred.previewFile || cred.downloadFile || cred.verificationUrl);
+        const logoHtml = ORG_LOGOS[cred.orgKey] || ICONS.award;
+        const thumbInner = cred.previewFile
+          ? `<img src="${esc(cred.previewFile)}" alt="${esc(cred.title)} certificate preview" loading="lazy">`
+          : `<div class="ms-cert-thumb-badge">${logoHtml}<span>${esc(kind)}</span></div>`;
+        const dlControl = cred.downloadFile
+          ? `<a class="ms-cert-dl" href="${esc(cred.downloadFile)}" download aria-label="Download ${esc(cred.title)} certificate" title="Download certificate">${ICONS.download}</a>`
+          : `<button type="button" class="ms-cert-dl" disabled aria-label="Certificate file unavailable for ${esc(cred.title)}" title="Certificate file unavailable">${ICONS.download}</button>`;
         return `
         <article class="ms-cert-card" data-org="${esc(cred.orgKey)}" data-category="${esc(cred.category)}">
           <div class="ms-cert-top">
-            <span class="ms-org-logo" aria-hidden="true">${ORG_LOGOS[cred.orgKey] || ICONS.award}</span>
-            <div class="ms-cert-info">
-              <span class="ms-cert-kind">${esc(kind)}</span>
-              <h4>${esc(cred.title)}</h4>
-              <p>${esc(cred.issuer)}</p>
-            </div>
+            <span class="ms-org-logo" aria-hidden="true">${logoHtml}</span>
+            <span class="ms-cert-pill">${esc(kind)}</span>
           </div>
-          <button type="button" class="ms-cert-btn" data-open-cert="${esc(cred.id)}" aria-label="${hasCertificate ? 'Open certificate' : 'View details'} for ${esc(cred.title)}">
-            <span>${hasCertificate ? 'Open certificate' : 'View details'}</span>
-            ${hasCertificate ? ICONS.external : ICONS.arrowRight}
-          </button>
+          <div class="ms-cert-info">
+            <h4>${esc(cred.title)}</h4>
+            <p>${esc(cred.issuer)}</p>
+          </div>
+          <div class="ms-cert-meta-line">
+            <span>${esc(cred.issueDate || 'Date not listed')}</span>
+            <span aria-hidden="true">·</span>
+            <span>${cred.credentialId ? esc(`ID: ${cred.credentialId}`) : 'ID not listed'}</span>
+          </div>
+          <div class="ms-cert-actions">
+            <button type="button" class="ms-cert-btn" data-open-cert="${esc(cred.id)}" aria-label="${hasCertificate ? 'View Certificate' : 'View Details'} for ${esc(cred.title)}">
+              <span>${hasCertificate ? 'View Certificate' : 'View Details'}</span>
+              ${hasCertificate ? ICONS.external : ICONS.arrowRight}
+            </button>
+            ${dlControl}
+          </div>
         </article>
       `;
       })
@@ -329,38 +336,70 @@
     });
   }
 
-  /* 5. My Journey Timeline */
+  /* 5. My Journey Timeline — sequential draw & activation with calendar year pills */
   if (el.timeline) {
     el.timeline.innerHTML = data.timeline
       .map(
-        m => `
-        <li class="ms-tl-item${m.highlight ? ' is-highlight' : ''}">
+        (m, idx) => `
+        <li class="ms-tl-item${m.highlight ? ' is-highlight' : ''}" data-step="${idx}">
           <span class="ms-tl-node" aria-hidden="true">${ICONS[m.iconKey] || ICONS.award}</span>
-          <span class="ms-tl-year">${esc(m.year)}</span>
-          <h4>${esc(m.title)}</h4>
-          <p>${esc(m.description)}</p>
+          <div class="ms-tl-card">
+            <h4>${esc(m.title)}</h4>
+            <p>${esc(m.description)}</p>
+            <span class="ms-tl-year">${ICONS.calendar}<span>${esc(m.year)}</span></span>
+          </div>
         </li>
       `
       )
       .join('');
 
     const timelineWrap = el.timeline.closest('.milestones-timeline-wrap');
-    const updateTimelineProgress = () => {
-      if (!timelineWrap || !el.timelineProgress) return;
-      const rect = timelineWrap.getBoundingClientRect();
-      const range = window.innerHeight + rect.height;
-      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / range));
-      if (window.matchMedia('(max-width: 768px)').matches) {
-        el.timelineProgress.style.height = `${progress * 100}%`;
-        el.timelineProgress.style.width = '100%';
-      } else {
-        el.timelineProgress.style.width = `${progress * 100}%`;
-        el.timelineProgress.style.height = '100%';
+    const tlItems = Array.from(el.timeline.querySelectorAll('.ms-tl-item'));
+    const reducedTl = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let tlActivated = false;
+
+    const activateTimeline = () => {
+      if (tlActivated) return;
+      tlActivated = true;
+      timelineWrap?.classList.add('is-drawn');
+      if (reducedTl) {
+        tlItems.forEach(item => item.classList.add('is-active'));
+        return;
       }
+      tlItems.forEach((item, idx) => {
+        setTimeout(() => item.classList.add('is-active'), 160 + idx * 240);
+      });
     };
-    updateTimelineProgress();
-    window.addEventListener('scroll', updateTimelineProgress, { passive: true });
-    window.addEventListener('resize', updateTimelineProgress, { passive: true });
+
+    if (reducedTl || !('IntersectionObserver' in window) || !timelineWrap) {
+      activateTimeline();
+    } else {
+      const tlObserver = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          activateTimeline();
+          tlObserver.disconnect();
+        }
+      }, { threshold: 0.22 });
+      tlObserver.observe(timelineWrap);
+    }
+  }
+
+  /* 6. Bottom Achievement Summary Strip (verified data only) */
+  if (el.bottomStrip) {
+    const bottomLabels = ['Projects Built', 'Hackathon Recognition', 'Certifications Earned', 'DSA Problems Solved'];
+    el.bottomStrip.innerHTML = data.statistics
+      .map(
+        (stat, idx) => `
+        <div class="ms-bottom-item" title="${esc(stat.note)}">
+          <span class="ms-bottom-icon" aria-hidden="true">${ICONS[stat.iconKey] || ICONS.trophy}</span>
+          <div class="ms-bottom-copy">
+            <strong>${esc(`${stat.value}${stat.suffix || ''}`)}</strong>
+            <span>${esc(bottomLabels[idx] || stat.label)}</span>
+          </div>
+        </div>
+      `
+      )
+      .join('');
   }
 
   /* 6. Accessible Details & Certificate Modal */
@@ -448,8 +487,12 @@
       if (item.link) {
         const a = document.createElement('a');
         a.href = item.link;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
+        if (item.link.startsWith('#')) {
+          a.addEventListener('click', () => closeModal());
+        } else {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
         a.textContent = item.linkLabel || 'Open Project ↗';
         el.modalActions.appendChild(a);
       }

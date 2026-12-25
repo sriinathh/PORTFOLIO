@@ -1,0 +1,1008 @@
+/* ============================================================================
+   SRINATH.DEV — MASTER GLOBAL COLOR THEME & PASTEL EDITORIAL SYSTEM
+   Supports:
+   - `pastel-editorial` ("Pastel Editorial (Light)" — new default theme):
+     Exact master tokens (#F4F6FF, #EEF2FF, #FFFFFF, #101F46, #263B69, #34415F,
+     #77839E, #FF514F, #EF4444, #3988E8, #8B50E8, #FFE9F0, #E5F0FF, #F0E9FF,
+     #FFF0E5, #E4F8EF, #DFE5F2, rgba(40, 65, 120, 0.08)).
+   - `arctic-blue` ("Arctic Blue (Light)"):
+     Fixed Contact section visibility + crisp light theme harmonization.
+   - All 8 dark themes remain completely functional via the Theme Switcher.
+   ZERO backend, API, DB, JS data, or functionality modifications.
+   ============================================================================ */
+
+:root {
+  --bg-primary: #F4F6FF;
+  --bg-secondary: #EEF2FF;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --text-primary: #101F46;
+  --text-heading-2: #263B69;
+  --text-secondary: #34415F;
+  --text-muted: #77839E;
+  --accent-coral: #FF514F;
+  --accent-deep-coral: #EF4444;
+  --accent-blue: #3988E8;
+  --accent-purple: #8B50E8;
+  --soft-pink: #FFE9F0;
+  --soft-blue: #E5F0FF;
+  --soft-lavender: #F0E9FF;
+  --soft-peach: #FFF0E5;
+  --soft-mint: #E4F8EF;
+  --border-color: #DFE5F2;
+  --soft-shadow: 0 12px 30px rgba(40, 65, 120, 0.08), 0 1px 3px rgba(16, 31, 70, 0.03);
+  --soft-shadow-hover: 0 18px 38px rgba(40, 65, 120, 0.13);
+  --grad-pink: linear-gradient(135deg, #FFE9F0, #FFF5F8);
+  --grad-blue: linear-gradient(135deg, #E5F0FF, #F4F8FF);
+  --grad-purple: linear-gradient(135deg, #F0E9FF, #FAF7FF);
+  --grad-peach: linear-gradient(135deg, #FFF0E5, #FFF8F2);
+  --grad-main: linear-gradient(135deg, #F4F6FF, #FFFFFF, #F0EFFF);
+}
+
+/* Shared light-theme token bindings for BOTH Arctic Blue & Pastel Editorial */
+body[data-theme="arctic-blue"],
+body[data-theme="pastel-editorial"] {
+  --bg: var(--bg-primary);
+  --surface: var(--bg-secondary);
+  --card: var(--bg-surface);
+  --card-hover: #F8FAFF;
+  --border: var(--border-color);
+  --border-hover: rgba(139, 80, 232, 0.34);
+  --text: var(--text-primary);
+  --soft: var(--text-secondary);
+  --muted: var(--text-muted);
+  --ff-head: 'Outfit', 'Poppins', system-ui, sans-serif;
+  --ff-body: 'Inter', 'Poppins', system-ui, sans-serif;
+  background: var(--grad-main) !important;
+  color: var(--text-primary) !important;
+  color-scheme: light !important;
+}
+
+/* Pastel Editorial exact accent identity */
+body[data-theme="pastel-editorial"] {
+  --theme-primary: var(--accent-coral);
+  --theme-secondary: var(--accent-blue);
+  --theme-accent: var(--accent-purple);
+  --theme-primary-rgb: 255, 81, 79;
+  --theme-secondary-rgb: 57, 136, 232;
+  --theme-accent-rgb: 139, 80, 232;
+  --green: var(--accent-coral);
+  --cyan: var(--accent-blue);
+  --purple: var(--accent-purple);
+  --orange: var(--accent-deep-coral);
+  --amber: #F59E0B;
+}
+
+/* Arctic Blue retains blue-led accent while keeping crisp contrast */
+body[data-theme="arctic-blue"] {
+  --theme-primary: #3988E8;
+  --theme-secondary: #8B50E8;
+  --theme-accent: #FF514F;
+  --theme-primary-rgb: 57, 136, 232;
+  --theme-secondary-rgb: 139, 80, 232;
+  --theme-accent-rgb: 255, 81, 79;
+  --green: #3988E8;
+  --cyan: #0EA5E9;
+  --purple: #8B50E8;
+}
+
+/* Remove dark film grain overlay & muddy green cursor glow on BOTH light themes */
+body[data-theme="arctic-blue"]::before,
+body[data-theme="pastel-editorial"]::before {
+  opacity: 0 !important;
+  display: none !important;
+}
+
+body[data-theme="arctic-blue"] .cursor-glow,
+body[data-theme="pastel-editorial"] .cursor-glow {
+  background: radial-gradient(circle, rgba(139, 80, 232, 0.045), transparent 68%) !important;
+}
+
+body[data-theme="arctic-blue"] #progress-bar,
+body[data-theme="pastel-editorial"] #progress-bar {
+  background: linear-gradient(90deg, var(--accent-coral), var(--accent-purple), var(--accent-blue)) !important;
+  box-shadow: none !important;
+}
+
+body[data-theme="arctic-blue"] .section-divider,
+body[data-theme="pastel-editorial"] .section-divider {
+  background: var(--border-color) !important;
+  opacity: 0.75;
+}
+
+/* --- 1. NAVBAR & MOBILE MENU --- */
+body[data-theme="arctic-blue"] #main-nav,
+body[data-theme="pastel-editorial"] #main-nav {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  box-shadow: 0 6px 22px rgba(40, 65, 120, 0.06) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body[data-theme="pastel-editorial"] #main-nav .nav-logo {
+  color: var(--accent-coral) !important;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+body[data-theme="arctic-blue"] #main-nav .nav-logo {
+  color: var(--accent-blue) !important;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+body[data-theme="arctic-blue"] #main-nav .nav-logo span,
+body[data-theme="pastel-editorial"] #main-nav .nav-logo span {
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="arctic-blue"] #main-nav .nav-links a,
+body[data-theme="pastel-editorial"] #main-nav .nav-links a {
+  color: var(--text-heading-2) !important;
+  font-weight: 600 !important;
+}
+
+body[data-theme="pastel-editorial"] #main-nav .nav-links a:hover,
+body[data-theme="pastel-editorial"] #main-nav .nav-links a.active {
+  color: var(--accent-coral) !important;
+}
+
+body[data-theme="arctic-blue"] #main-nav .nav-links a:hover,
+body[data-theme="arctic-blue"] #main-nav .nav-links a.active {
+  color: var(--accent-blue) !important;
+}
+
+body[data-theme="arctic-blue"] #main-nav :is(.nav-terminal, .nav-resume, .theme-trigger),
+body[data-theme="pastel-editorial"] #main-nav :is(.nav-terminal, .nav-resume, .theme-trigger) {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  border-radius: 999px !important;
+}
+
+body[data-theme="pastel-editorial"] #main-nav .nav-cta {
+  background: linear-gradient(95deg, var(--accent-coral), var(--accent-deep-coral)) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 18px rgba(255, 81, 79, 0.28) !important;
+}
+
+body[data-theme="arctic-blue"] #main-nav .nav-cta {
+  background: linear-gradient(95deg, var(--accent-blue), #2563EB) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 18px rgba(57, 136, 232, 0.28) !important;
+}
+
+body[data-theme="arctic-blue"] .nav-mobile-btn span,
+body[data-theme="pastel-editorial"] .nav-mobile-btn span {
+  background: var(--text-primary) !important;
+}
+
+body[data-theme="arctic-blue"] .mobile-menu,
+body[data-theme="pastel-editorial"] .mobile-menu {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  box-shadow: 0 18px 40px rgba(40, 65, 120, 0.12) !important;
+}
+
+body[data-theme="arctic-blue"] .mobile-menu a,
+body[data-theme="pastel-editorial"] .mobile-menu a {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+/* --- 2. HERO / HOME SECTION --- */
+body[data-theme="pastel-editorial"] #home.hero,
+body[data-theme="arctic-blue"] #home.hero {
+  background:
+    radial-gradient(ellipse 46% 36% at 8% 10%, var(--soft-pink), transparent 64%),
+    radial-gradient(ellipse 44% 36% at 92% 12%, var(--soft-blue), transparent 64%),
+    radial-gradient(ellipse 40% 34% at 72% 88%, var(--soft-lavender), transparent 68%),
+    var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="pastel-editorial"] #home :is(.hero-name-white, .hero-role-white),
+body[data-theme="arctic-blue"] #home :is(.hero-name-white, .hero-role-white) {
+  color: var(--text-primary) !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+}
+
+body[data-theme="pastel-editorial"] #home :is(.hero-name-gradient, .hero-role-gradient) {
+  background: linear-gradient(95deg, var(--accent-coral), var(--accent-purple)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+body[data-theme="pastel-editorial"] #home .hero-badge {
+  background: var(--grad-pink) !important;
+  border: 1px solid #FAD7DC !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="pastel-editorial"] #home :is(.hero-bio-card, .bio-feat-item, .meta-pill, .hero-round-btn) {
+  background: #FFFFFF !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--soft-shadow) !important;
+}
+
+body[data-theme="pastel-editorial"] #home .hero-specialty,
+body[data-theme="pastel-editorial"] #home .hero-mobile-specialty,
+body[data-theme="pastel-editorial"] #home .bio-feat-content span {
+  color: var(--text-secondary) !important;
+}
+
+body[data-theme="pastel-editorial"] #home .bio-feat-content strong {
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="pastel-editorial"] #home .hero-code-snippet {
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--soft-shadow) !important;
+}
+
+body[data-theme="pastel-editorial"] #home .hero-glow,
+body[data-theme="pastel-editorial"] #home .hero-glow-2 {
+  opacity: 0.16 !important;
+}
+
+/* --- 3. ABOUT, SKILLS, EDUCATION & INTERNSHIPS IN PASTEL EDITORIAL --- */
+body[data-theme="pastel-editorial"] #about,
+body[data-theme="pastel-editorial"] #skills,
+body[data-theme="pastel-editorial"] #experience {
+  background: var(--grad-main) !important;
+  color: var(--text-primary) !important;
+  color-scheme: light !important;
+}
+
+body[data-theme="pastel-editorial"] #experience .internship-journey {
+  background: #FFFFFF !important;
+  border-color: var(--border-color) !important;
+  box-shadow: var(--soft-shadow) !important;
+}
+
+body[data-theme="pastel-editorial"] #experience :is(.internship-heading h3, .internship-step-name, .internship-detail-copy h4, .internship-detail-period, .experience-stat strong) {
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="pastel-editorial"] #experience .internship-detail-panel,
+body[data-theme="pastel-editorial"] #experience .internship-detail-panel[data-company],
+body[data-theme="pastel-editorial"] #experience .internship-detail-panel[data-entry-type="offer"] {
+  background: #F8FAFF !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="pastel-editorial"] #experience :is(.internship-detail-role, .timeline-context, .internship-step-period, .internship-technologies-label, .experience-stat > div > span) {
+  color: var(--text-secondary) !important;
+}
+
+body[data-theme="pastel-editorial"] #experience .internship-tech {
+  background: #FFFFFF !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="pastel-editorial"] #experience .experience-stats {
+  background: #FFFFFF !important;
+  border-color: var(--border-color) !important;
+}
+
+body[data-theme="pastel-editorial"] #experience .internship-control {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --- 4. STREAMVIEW (`#flagship-project`) — BOTH LIGHT THEMES --- */
+body[data-theme="arctic-blue"] #flagship-project,
+body[data-theme="pastel-editorial"] #flagship-project {
+  --sv-bg: var(--bg-primary);
+  --sv-primary: var(--accent-purple);
+  --sv-secondary: var(--accent-blue);
+  --sv-accent: var(--accent-coral);
+  --sv-heading: var(--text-primary);
+  --sv-body: var(--text-secondary);
+  --sv-muted: var(--text-muted);
+  --sv-card: var(--bg-surface);
+  --sv-border: var(--border-color);
+  background: var(--bg-primary) !important;
+  color-scheme: light !important;
+}
+
+body[data-theme="pastel-editorial"] #flagship-project .sv-shell {
+  background:
+    radial-gradient(ellipse 42% 32% at 8% 8%, var(--soft-pink), transparent 66%),
+    radial-gradient(ellipse 42% 32% at 92% 10%, var(--soft-blue), transparent 66%),
+    var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: var(--soft-shadow) !important;
+}
+
+body[data-theme="pastel-editorial"] #flagship-project .sv-eyebrow {
+  background: var(--grad-pink) !important;
+  border-color: #FAD7DC !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="pastel-editorial"] #flagship-project .sv-eyebrow svg {
+  color: var(--accent-coral) !important;
+}
+
+body[data-theme="pastel-editorial"] #flagship-project .sv-title-accent {
+  background: linear-gradient(95deg, var(--accent-coral), var(--accent-purple)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body[data-theme="pastel-editorial"] #flagship-project .sv-btn-primary {
+  background: linear-gradient(95deg, var(--accent-coral), var(--accent-purple)) !important;
+}
+
+/* --- 5. ACHIEVEMENTS (`#achievements`) — BOTH LIGHT THEMES --- */
+body[data-theme="arctic-blue"] #achievements.milestones-section,
+body[data-theme="pastel-editorial"] #achievements.milestones-section {
+  --ms-bg: var(--bg-primary);
+  --ms-bg-2: var(--bg-secondary);
+  --ms-card: var(--bg-surface);
+  --ms-card-el: #F8FAFF;
+  --ms-primary: var(--accent-coral);
+  --ms-cyan: var(--accent-blue);
+  --ms-purple: var(--accent-purple);
+  --ms-gold: #D97706;
+  --ms-text: var(--text-primary);
+  --ms-soft: var(--text-secondary);
+  --ms-muted: var(--text-muted);
+  --ms-border: var(--border-color);
+  --ms-border-soft: var(--border-color);
+  --ms-border-strong: rgba(139, 80, 232, 0.44);
+  --ms-grad: linear-gradient(100deg, var(--accent-coral) 0%, var(--accent-purple) 55%, var(--accent-blue) 100%);
+  --ms-btn-grad: linear-gradient(100deg, var(--accent-coral) 0%, var(--accent-deep-coral) 100%);
+  --ms-btn-ink: #FFFFFF;
+  --ms-shadow: var(--soft-shadow);
+  --ms-shadow-hover: var(--soft-shadow-hover);
+  background:
+    radial-gradient(ellipse 46% 32% at 6% 6%, var(--soft-pink), transparent 65%),
+    radial-gradient(ellipse 44% 32% at 94% 12%, var(--soft-blue), transparent 65%),
+    var(--bg-primary) !important;
+  color-scheme: light !important;
+}
+
+/* --- 6. FEATURED PROJECTS (`#projects`) — BOTH LIGHT THEMES --- */
+body[data-theme="arctic-blue"] #projects,
+body[data-theme="pastel-editorial"] #projects {
+  background:
+    radial-gradient(ellipse 42% 30% at 8% 8%, var(--soft-blue), transparent 64%),
+    radial-gradient(ellipse 42% 30% at 92% 84%, var(--soft-lavender), transparent 66%),
+    var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  max-width: none !important;
+}
+
+body[data-theme="arctic-blue"] #projects .projects-eyebrow,
+body[data-theme="pastel-editorial"] #projects .projects-eyebrow {
+  background: var(--grad-pink) !important;
+  border: 1px solid #FAD7DC !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="arctic-blue"] #projects .section-title,
+body[data-theme="pastel-editorial"] #projects .section-title {
+  color: var(--text-primary) !important;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+body[data-theme="pastel-editorial"] #projects .projects-title-accent {
+  color: var(--accent-coral) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--accent-coral) !important;
+}
+
+body[data-theme="arctic-blue"] #projects .projects-title-accent {
+  color: var(--accent-blue) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--accent-blue) !important;
+}
+
+body[data-theme="arctic-blue"] #projects .projects-subtitle,
+body[data-theme="pastel-editorial"] #projects .projects-subtitle {
+  color: var(--text-secondary) !important;
+}
+
+body[data-theme="arctic-blue"] #projects .project-filter-btn,
+body[data-theme="pastel-editorial"] #projects .project-filter-btn {
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-heading-2) !important;
+  box-shadow: 0 3px 10px rgba(40, 65, 120, 0.05) !important;
+}
+
+body[data-theme="pastel-editorial"] #projects .project-filter-btn[aria-pressed="true"],
+body[data-theme="pastel-editorial"] #projects .project-filter-btn:hover {
+  background: linear-gradient(95deg, var(--accent-coral), var(--accent-purple)) !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+}
+
+body[data-theme="arctic-blue"] #projects .project-filter-btn[aria-pressed="true"],
+body[data-theme="arctic-blue"] #projects .project-filter-btn:hover {
+  background: linear-gradient(95deg, var(--accent-blue), var(--accent-purple)) !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+}
+
+body[data-theme="arctic-blue"] #projects .project-card,
+body[data-theme="pastel-editorial"] #projects .project-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--soft-shadow) !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="arctic-blue"] #projects :is(.project-title, .project-card h3),
+body[data-theme="pastel-editorial"] #projects :is(.project-title, .project-card h3) {
+  color: var(--text-primary) !important;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+body[data-theme="arctic-blue"] #projects :is(.project-desc, .project-card p, .project-details li),
+body[data-theme="pastel-editorial"] #projects :is(.project-desc, .project-card p, .project-details li) {
+  color: var(--text-secondary) !important;
+}
+
+/* --- 7. CONTACT SECTION (`#contact`) — 100% VISIBLE IN ARCTIC BLUE & PASTEL EDITORIAL --- */
+body[data-theme="arctic-blue"] #contact,
+body[data-theme="pastel-editorial"] #contact {
+  background:
+    radial-gradient(ellipse 46% 36% at 10% 10%, var(--soft-lavender), transparent 64%),
+    radial-gradient(ellipse 44% 36% at 90% 80%, var(--soft-pink), transparent 64%),
+    var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  max-width: none !important;
+  opacity: 1 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-wrapper,
+body[data-theme="pastel-editorial"] #contact .contact-wrapper {
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--soft-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-wrapper::before,
+body[data-theme="pastel-editorial"] #contact .contact-wrapper::before,
+body[data-theme="arctic-blue"] #contact .contact-wrapper::after,
+body[data-theme="pastel-editorial"] #contact .contact-wrapper::after {
+  opacity: 0.14 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .section-label,
+body[data-theme="pastel-editorial"] #contact .section-label {
+  color: var(--accent-coral) !important;
+  font-weight: 800 !important;
+}
+
+/* CRITICAL FIX: defeats `linear-gradient(#fff, #fff) + -webkit-text-fill-color: transparent` */
+body[data-theme="arctic-blue"] #contact .contact-title,
+body[data-theme="pastel-editorial"] #contact .contact-title {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #101F46 !important;
+  color: #101F46 !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-sub,
+body[data-theme="pastel-editorial"] #contact .contact-sub {
+  color: #34415F !important;
+  opacity: 1 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-sub strong,
+body[data-theme="pastel-editorial"] #contact .contact-sub strong {
+  color: var(--accent-coral) !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-email-wrap,
+body[data-theme="pastel-editorial"] #contact .contact-email-wrap {
+  background: #F4F6FF !important;
+  border: 1.5px solid #DFE5F2 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 12px rgba(40, 65, 120, 0.05) !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-email-wrap .contact-link,
+body[data-theme="pastel-editorial"] #contact .contact-email-wrap .contact-link {
+  background: transparent !important;
+  border: 0 !important;
+  border-right: 1px solid #DFE5F2 !important;
+  border-radius: 0 !important;
+  color: #101F46 !important;
+  box-shadow: none !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-link,
+body[data-theme="pastel-editorial"] #contact .contact-link {
+  background: #F4F6FF !important;
+  border: 1.5px solid #DFE5F2 !important;
+  color: #101F46 !important;
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 4px 12px rgba(40, 65, 120, 0.05) !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-link svg,
+body[data-theme="pastel-editorial"] #contact .contact-link svg,
+body[data-theme="arctic-blue"] #contact .copy-btn svg,
+body[data-theme="pastel-editorial"] #contact .copy-btn svg {
+  color: var(--accent-blue) !important;
+}
+
+body[data-theme="arctic-blue"] #contact .copy-btn,
+body[data-theme="pastel-editorial"] #contact .copy-btn {
+  background: #EEF2FF !important;
+  color: #263B69 !important;
+  font-weight: 700 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-link:hover,
+body[data-theme="pastel-editorial"] #contact .contact-link:hover,
+body[data-theme="arctic-blue"] #contact .contact-email-wrap:hover,
+body[data-theme="pastel-editorial"] #contact .contact-email-wrap:hover {
+  border-color: var(--accent-purple) !important;
+  background: #FFFFFF !important;
+  color: var(--accent-coral) !important;
+}
+
+body[data-theme="arctic-blue"] #contact .form-input,
+body[data-theme="pastel-editorial"] #contact .form-input {
+  background: #F8FAFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #101F46 !important;
+  -webkit-text-fill-color: #101F46 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .form-input:focus,
+body[data-theme="pastel-editorial"] #contact .form-input:focus {
+  background: #FFFFFF !important;
+  border-color: var(--accent-purple) !important;
+  box-shadow: 0 0 0 3px rgba(139, 80, 232, 0.14) !important;
+}
+
+body[data-theme="arctic-blue"] #contact .form-label,
+body[data-theme="pastel-editorial"] #contact .form-label {
+  color: #5C6B8A !important;
+  font-weight: 600 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .form-input:focus ~ .form-label,
+body[data-theme="arctic-blue"] #contact .form-input:not(:placeholder-shown) ~ .form-label,
+body[data-theme="pastel-editorial"] #contact .form-input:focus ~ .form-label,
+body[data-theme="pastel-editorial"] #contact .form-input:not(:placeholder-shown) ~ .form-label {
+  color: var(--accent-coral) !important;
+  font-weight: 700 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-submit-btn,
+body[data-theme="pastel-editorial"] #contact .contact-submit-btn {
+  background: linear-gradient(95deg, var(--accent-coral) 0%, var(--accent-deep-coral) 50%, var(--accent-purple) 100%) !important;
+  border: 0 !important;
+  color: #FFFFFF !important;
+  border-radius: 999px !important;
+  box-shadow: 0 12px 26px rgba(255, 81, 79, 0.28) !important;
+  opacity: 1 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-submit-btn span,
+body[data-theme="pastel-editorial"] #contact .contact-submit-btn span,
+body[data-theme="arctic-blue"] #contact .contact-submit-btn svg,
+body[data-theme="pastel-editorial"] #contact .contact-submit-btn svg {
+  color: #FFFFFF !important;
+}
+
+body[data-theme="arctic-blue"] #contact .status-badge,
+body[data-theme="pastel-editorial"] #contact .status-badge {
+  color: #101F46 !important;
+}
+
+/* --- 8. FOOTER & MODALS / THEME POPOVER --- */
+body[data-theme="arctic-blue"] footer,
+body[data-theme="pastel-editorial"] footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid var(--border-color) !important;
+  color: var(--text-secondary) !important;
+}
+
+body[data-theme="arctic-blue"] footer .footer-copy span,
+body[data-theme="pastel-editorial"] footer .footer-copy span {
+  color: var(--accent-coral) !important;
+  font-weight: 700 !important;
+}
+
+body[data-theme="arctic-blue"] footer .footer-right,
+body[data-theme="pastel-editorial"] footer .footer-right {
+  color: var(--text-heading-2) !important;
+  font-weight: 600 !important;
+}
+
+body[data-theme="arctic-blue"] footer .footer-dot,
+body[data-theme="pastel-editorial"] footer .footer-dot {
+  background: #10B981 !important;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.45) !important;
+}
+
+body[data-theme="arctic-blue"] .theme-popover,
+body[data-theme="pastel-editorial"] .theme-popover {
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 22px 48px rgba(40, 65, 120, 0.16) !important;
+}
+
+body[data-theme="arctic-blue"] :is(.theme-popover-title, .theme-option-name, .hero-style-section-title, .hero-style-name),
+body[data-theme="pastel-editorial"] :is(.theme-popover-title, .theme-option-name, .hero-style-section-title, .hero-style-name) {
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="arctic-blue"] .theme-option:hover,
+body[data-theme="pastel-editorial"] .theme-option:hover,
+body[data-theme="pastel-editorial"] .theme-option[aria-pressed="true"] {
+  background: var(--soft-lavender) !important;
+}
+
+body[data-theme="arctic-blue"] .resume-dialog-panel,
+body[data-theme="pastel-editorial"] .resume-dialog-panel {
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="arctic-blue"] .resume-dialog-header h2,
+body[data-theme="pastel-editorial"] .resume-dialog-header h2 {
+  color: var(--text-primary) !important;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+body[data-theme="arctic-blue"] .resume-dialog-header p,
+body[data-theme="pastel-editorial"] .resume-dialog-header p {
+  color: var(--text-secondary) !important;
+}
+
+/* ============================================================================
+   DISTINCT THEME SEPARATION: ARCTIC BLUE (COOL ICE & ROYAL BLUE)
+   vs PASTEL EDITORIAL (WARM CORAL, PINK, LAVENDER & PEACH)
+   Overrides coral/pink defaults on #about, #experience, #achievements,
+   #contact, #skills, #flagship-project, and footer when Arctic Blue is active.
+   ============================================================================ */
+
+/* Arctic Blue global page surface: crisp cool sky-ice (no pink/lavender wash) */
+body[data-theme="arctic-blue"] {
+  --bg-primary: #EEF6FF;
+  --bg-secondary: #E3EFFC;
+  --text-primary: #0B2240;
+  --text-heading-2: #1E3A5F;
+  --text-secondary: #334E68;
+  --text-muted: #627D98;
+  --border-color: #CFE0F5;
+  background: linear-gradient(180deg, #F5FAFF 0%, #EDF5FF 55%, #F2F8FF 100%) !important;
+}
+
+/* --- ABOUT: Arctic Blue (Cool Ice & Cyan) --- */
+body[data-theme="arctic-blue"] #about {
+  --ab-bg: #EEF6FF;
+  --ab-surface: #FFFFFF;
+  --ab-heading: #0B2240;
+  --ab-body: #334E68;
+  --ab-muted: #627D98;
+  --ab-accent: #0969DA;
+  --ab-accent-2: #0EA5E9;
+  --ab-coral-soft: #E0F2FE;
+  --ab-coral-border: #BAE6FD;
+  --ab-wave-1: #DBEAFE;
+  --ab-wave-2: #E0F2FE;
+  --ab-wave-3: #ECFEFF;
+  --ab-blob-bg: linear-gradient(155deg, #DBEAFE 0%, #E0F2FE 56%, #ECFEFF 100%);
+  --ab-blob-inner: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DBEAFE 70%, #BAE6FD 100%);
+  --ab-pink: #E0F2FE;
+  --ab-pink-border: #BAE6FD;
+  --ab-pink-ink: #0284C7;
+  --ab-blue: #DBEAFE;
+  --ab-blue-border: #BFDBFE;
+  --ab-blue-ink: #0969DA;
+  --ab-purple: #E0E7FF;
+  --ab-purple-border: #C7D2FE;
+  --ab-purple-ink: #4F46E5;
+  --ab-peach: #ECFEFF;
+  --ab-peach-border: #A5F3FC;
+  --ab-peach-ink: #0891B2;
+  --ab-peach-accent: #0969DA;
+  --ab-border: #CFE0F5;
+  --ab-card-border: #D5E4F6;
+  --ab-social-bg: #F0F7FF;
+  --ab-social-border: #CFE0F5;
+  --ab-lap-accent-1: #0EA5E9;
+  --ab-lap-accent-2: #38BDF8;
+  --ab-lap-accent-3: #2DD4BF;
+  --ab-lap-accent-4: #818CF8;
+  background:
+    radial-gradient(ellipse 38% 42% at 4% 6%, #DBEAFE 0%, rgba(219, 234, 254, 0.35) 56%, transparent 74%),
+    radial-gradient(ellipse 40% 52% at 96% 24%, #E0F2FE 0%, rgba(224, 242, 254, 0.42) 55%, transparent 76%),
+    radial-gradient(ellipse 32% 32% at 90% 96%, #ECFEFF 0%, rgba(236, 254, 255, 0.36) 54%, transparent 74%),
+    linear-gradient(180deg, #F5FAFF 0%, #EDF5FF 55%, #F2F8FF 100%) !important;
+}
+
+/* --- EDUCATION & INTERNSHIPS: Arctic Blue (Cool Ice & Ocean Blue) --- */
+body[data-theme="arctic-blue"] #experience {
+  --ed-bg: #EEF6FF;
+  --ed-surface: #FFFFFF;
+  --ed-surface-soft: #F2F8FF;
+  --ed-heading: #0B2240;
+  --ed-body: #334E68;
+  --ed-muted: #627D98;
+  --ed-accent: #0969DA;
+  --ed-accent-2: #0EA5E9;
+  --ed-pink: #E0F2FE;
+  --ed-pink-border: #BAE6FD;
+  --ed-pink-ink: #0284C7;
+  --ed-blue: #DBEAFE;
+  --ed-blue-border: #BFDBFE;
+  --ed-blue-ink: #0969DA;
+  --ed-purple: #E0E7FF;
+  --ed-purple-border: #C7D2FE;
+  --ed-purple-ink: #4338CA;
+  --ed-mint: #E0F7F4;
+  --ed-mint-border: #99F6E4;
+  --ed-mint-ink: #0F766E;
+  --ed-peach: #ECFEFF;
+  --ed-peach-border: #A5F3FC;
+  --ed-peach-ink: #0891B2;
+  --ed-border: #CFE0F5;
+  background:
+    radial-gradient(ellipse 40% 34% at 4% 4%, #DBEAFE 0%, transparent 66%),
+    radial-gradient(ellipse 40% 38% at 96% 12%, #E0F2FE 0%, transparent 66%),
+    radial-gradient(ellipse 34% 30% at 90% 94%, #ECFEFF 0%, transparent 64%),
+    #EEF6FF !important;
+}
+
+body[data-theme="arctic-blue"] #experience .edu-tl-line {
+  background: linear-gradient(90deg, #0969DA 0%, #0EA5E9 45%, #0D9488 100%) !important;
+}
+
+body[data-theme="arctic-blue"] #experience .edu-tl-step {
+  --t-ink: #0969DA; --t-bg: #DBEAFE;
+}
+body[data-theme="arctic-blue"] #experience .edu-tl-step:nth-child(2) {
+  --t-ink: #0284C7; --t-bg: #E0F2FE;
+}
+body[data-theme="arctic-blue"] #experience .edu-tl-step:nth-child(3) {
+  --t-ink: #0891B2; --t-bg: #ECFEFF;
+}
+body[data-theme="arctic-blue"] #experience .edu-tl-step:nth-child(4) {
+  --t-ink: #0D9488; --t-bg: #CCFBF1;
+}
+
+/* --- ACHIEVEMENTS: Arctic Blue (Cool Ocean / Teal / Cyan — zero coral) --- */
+body[data-theme="arctic-blue"] #achievements.milestones-section {
+  --ms-bg: #EEF6FF;
+  --ms-bg-2: #E4F0FD;
+  --ms-card: #FFFFFF;
+  --ms-card-el: #F2F8FF;
+  --ms-primary: #0969DA;
+  --ms-cyan: #0EA5E9;
+  --ms-purple: #0284C7;
+  --ms-gold: #0D9488;
+  --ms-text: #0B2240;
+  --ms-soft: #334E68;
+  --ms-muted: #627D98;
+  --ms-border: #CFE0F5;
+  --ms-border-soft: #D5E4F6;
+  --ms-border-strong: rgba(9, 105, 218, 0.5);
+  --ms-grad: linear-gradient(100deg, #0969DA 0%, #0EA5E9 55%, #0D9488 100%);
+  --ms-btn-grad: linear-gradient(100deg, #0969DA 0%, #0EA5E9 100%);
+  --ms-btn-ink: #FFFFFF;
+  background:
+    radial-gradient(ellipse 46% 32% at 6% 6%, #DBEAFE 0%, transparent 65%),
+    radial-gradient(ellipse 44% 32% at 94% 12%, #CCFBF1 0%, transparent 65%),
+    linear-gradient(180deg, #F5FAFF 0%, #ECF5FF 55%, #F2F8FF 100%) !important;
+  color-scheme: light !important;
+}
+
+body[data-theme="arctic-blue"] #achievements .milestones-eyebrow {
+  background: #DBEAFE !important;
+  border-color: #BFDBFE !important;
+  color: #0969DA !important;
+}
+
+/* --- SKILLS: Arctic Blue (Cool Ice & Blue accents — zero coral) --- */
+body[data-theme="arctic-blue"] #skills {
+  --sk-bg: #EEF6FF;
+  --sk-accent: #0969DA;
+  --sk-accent-2: #0EA5E9;
+  --sk-border: #CFE0F5;
+  --sk-heading: #0B2240;
+  --sk-body: #334E68;
+  background:
+    radial-gradient(ellipse 40% 34% at 6% 8%, #DBEAFE 0%, transparent 64%),
+    radial-gradient(ellipse 40% 34% at 94% 12%, #E0F2FE 0%, transparent 64%),
+    #EEF6FF !important;
+}
+
+/* --- STREAMVIEW: Arctic Blue (Crisp Ocean Blue & Cyan) --- */
+body[data-theme="arctic-blue"] #flagship-project {
+  --sv-bg: #EEF6FF;
+  --sv-primary: #0969DA;
+  --sv-secondary: #0EA5E9;
+  --sv-accent: #0284C7;
+  --sv-heading: #0B2240;
+  --sv-body: #334E68;
+  --sv-muted: #627D98;
+  --sv-card: #FFFFFF;
+  --sv-border: #CFE0F5;
+  background: #EEF6FF !important;
+}
+
+body[data-theme="arctic-blue"] #flagship-project .sv-shell {
+  background:
+    radial-gradient(ellipse 42% 32% at 8% 8%, #DBEAFE, transparent 66%),
+    radial-gradient(ellipse 42% 32% at 92% 10%, #E0F2FE, transparent 66%),
+    #F5FAFF !important;
+  border-color: #CFE0F5 !important;
+}
+
+body[data-theme="arctic-blue"] #flagship-project .sv-eyebrow {
+  background: #DBEAFE !important;
+  border-color: #BFDBFE !important;
+  color: #0969DA !important;
+}
+
+body[data-theme="arctic-blue"] #flagship-project .sv-title-accent {
+  background: linear-gradient(95deg, #0969DA, #0EA5E9) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body[data-theme="arctic-blue"] #flagship-project .sv-btn-primary,
+body[data-theme="arctic-blue"] #flagship-project .sv-mode-btn.is-active,
+body[data-theme="arctic-blue"] #flagship-project .sv-nav-btn.is-active {
+  background: linear-gradient(95deg, #0969DA, #0EA5E9) !important;
+}
+
+/* --- CONTACT: Arctic Blue (Distinct Cool Ocean Blue — zero coral/pink) --- */
+body[data-theme="arctic-blue"] #contact {
+  background:
+    radial-gradient(ellipse 46% 36% at 10% 10%, #DBEAFE, transparent 64%),
+    radial-gradient(ellipse 44% 36% at 90% 80%, #E0F2FE, transparent 64%),
+    #EEF6FF !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-wrapper {
+  background: #FFFFFF !important;
+  border-color: #CFE0F5 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .section-label {
+  color: #0969DA !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-title {
+  color: #0B2240 !important;
+  -webkit-text-fill-color: #0B2240 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-sub strong {
+  color: #0969DA !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-link,
+body[data-theme="arctic-blue"] #contact .contact-email-wrap {
+  background: #F0F7FF !important;
+  border-color: #CFE0F5 !important;
+  color: #0B2240 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-link:hover,
+body[data-theme="arctic-blue"] #contact .contact-email-wrap:hover {
+  border-color: #0969DA !important;
+  color: #0969DA !important;
+}
+
+body[data-theme="arctic-blue"] #contact .copy-btn {
+  background: #E0F2FE !important;
+  color: #0B2240 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .form-input {
+  background: #F5FAFF !important;
+  border-color: #CFE0F5 !important;
+  color: #0B2240 !important;
+  -webkit-text-fill-color: #0B2240 !important;
+}
+
+body[data-theme="arctic-blue"] #contact .form-input:focus {
+  border-color: #0969DA !important;
+  box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.14) !important;
+}
+
+body[data-theme="arctic-blue"] #contact .form-input:focus ~ .form-label,
+body[data-theme="arctic-blue"] #contact .form-input:not(:placeholder-shown) ~ .form-label {
+  color: #0969DA !important;
+}
+
+body[data-theme="arctic-blue"] #contact .contact-submit-btn {
+  background: linear-gradient(95deg, #0969DA 0%, #0EA5E9 100%) !important;
+  box-shadow: 0 12px 26px rgba(9, 105, 218, 0.28) !important;
+}
+
+body[data-theme="arctic-blue"] #projects .projects-eyebrow {
+  background: #DBEAFE !important;
+  border-color: #BFDBFE !important;
+  color: #0969DA !important;
+}
+
+body[data-theme="arctic-blue"] #home .hero-badge {
+  background: #DBEAFE !important;
+  border-color: #BFDBFE !important;
+  color: #0969DA !important;
+}
+
+body[data-theme="arctic-blue"] #home :is(.hero-name-gradient, .hero-role-gradient) {
+  background: linear-gradient(95deg, #0969DA, #0EA5E9) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body[data-theme="arctic-blue"] footer .footer-copy span {
+  color: #0969DA !important;
+}
+
+body[data-theme="arctic-blue"] .theme-option[aria-pressed="true"] {
+  background: #DBEAFE !important;
+}
+
+/* Explicitly confirm Pastel Editorial stays warm coral + pink + lavender + peach */
+body[data-theme="pastel-editorial"] #about {
+  --ab-accent: #FF514F;
+  --ab-accent-2: #8B50E8;
+  --ab-pink: #FFE9F0;
+  --ab-blue: #E5F0FF;
+  --ab-purple: #F0E9FF;
+  --ab-peach: #FFF0E5;
+  --ab-heading: #101F46;
+  --ab-body: #34415F;
+  --ab-muted: #77839E;
+  --ab-border: #DFE5F2;
+}
+
+body[data-theme="pastel-editorial"] #experience {
+  --ed-accent: #FF514F;
+  --ed-accent-2: #8B50E8;
+  --ed-pink: #FFE9F0;
+  --ed-blue: #E5F0FF;
+  --ed-purple: #F0E9FF;
+  --ed-peach: #FFF0E5;
+  --ed-mint: #E4F8EF;
+  --ed-heading: #101F46;
+  --ed-body: #34415F;
+  --ed-muted: #77839E;
+  --ed-border: #DFE5F2;
+}

@@ -1,0 +1,856 @@
+/* ============================================================================
+   SRINATH.DEV — THEME-AWARE SKILLS SHOWCASE
+   Preserves the exact existing 3D rotating .skills-hologram / .holo-orbit
+   animation while supporting all global portfolio themes (1 light + 8 dark).
+   Strictly scoped to #skills; zero changes to other sections or backend.
+   ============================================================================ */
+
+#skills,
+body[data-theme] #skills {
+  --sk-bg: #F4F6FF;
+  --sk-card: #FFFFFF;
+  --sk-card-soft: rgba(244, 246, 255, 0.72);
+  --sk-navy: #102344;
+  --sk-muted: #53627A;
+  --sk-coral: #FF514B;
+  --sk-accent: var(--sk-coral);
+  --sk-accent-2: #2563EB;
+  --sk-accent-3: #6366F1;
+  --sk-active-ink: #FFFFFF;
+  --sk-coral-soft: #FFE9EF;
+  --sk-blue: #DCEBFF;
+  --sk-lavender: #EAE5FF;
+  --sk-pink: #FFE9EF;
+  --sk-mint: #E2F8EE;
+  --sk-blue-ink: #1D4ED8;
+  --sk-lavender-ink: #6D28D9;
+  --sk-mint-ink: #047857;
+  --sk-pink-ink: #E11D48;
+  --sk-border: #DCE5F2;
+  --sk-border-hover: rgba(255, 81, 75, 0.36);
+  --sk-shadow: 0 10px 30px rgba(16, 35, 68, 0.06), 0 1px 2px rgba(16, 35, 68, 0.03);
+  --sk-shadow-hover: 0 16px 36px rgba(16, 35, 68, 0.1), 0 0 0 1px rgba(255, 81, 75, 0.22);
+  --sk-holo-bg:
+    radial-gradient(ellipse 68% 58% at 50% 62%, rgba(220, 235, 255, 0.85), transparent 65%),
+    radial-gradient(ellipse 52% 45% at 50% 28%, rgba(234, 229, 255, 0.65), transparent 68%),
+    linear-gradient(180deg, #F9FBFF 0%, #F1F5FF 100%);
+  --sk-holo-border: #E3EBFA;
+  --sk-holo-inset: inset 0 1px 0 #FFFFFF;
+  --sk-holo-node-bg: #FFFFFF;
+  --sk-holo-node-shadow: 0 8px 20px rgba(16, 35, 68, 0.12);
+  --sk-plate-bg: linear-gradient(135deg, #2563EB 0%, #6366F1 55%, #FF514B 100%);
+  --sk-plate-border: #FFFFFF;
+  --sk-plate-shadow: 0 14px 28px rgba(37, 99, 235, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --sk-tech-card-bg: #F8FAFF;
+  --sk-mark-bg: #FFFFFF;
+  --sk-is-dark: 0;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(64px, 7vw, 96px) clamp(16px, 3vw, 44px) !important;
+  background:
+    radial-gradient(ellipse 46% 36% at 8% 8%, var(--sk-blue) 0%, transparent 64%),
+    radial-gradient(ellipse 42% 34% at 94% 10%, var(--sk-lavender) 0%, transparent 64%),
+    radial-gradient(ellipse 40% 30% at 90% 94%, var(--sk-pink) 0%, transparent 62%),
+    var(--sk-bg) !important;
+  color: var(--sk-navy) !important;
+  font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+  color-scheme: light;
+  overflow-x: clip;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* --- ARCTIC BLUE (LIGHT THEME) --- */
+body[data-theme="arctic-blue"] #skills {
+  --sk-bg: var(--bg, #f7faff);
+  --sk-card: var(--card, #ffffff);
+  --sk-card-soft: #F1F6FC;
+  --sk-navy: var(--text, #101828);
+  --sk-muted: var(--soft, #475467);
+  --sk-accent: var(--theme-primary, #1677e8);
+  --sk-accent-2: var(--theme-secondary, #38bdf8);
+  --sk-accent-3: var(--theme-accent, #315f9d);
+  --sk-active-ink: #FFFFFF;
+  --sk-border: var(--border, #e2eaf5);
+  --sk-border-hover: rgba(var(--theme-primary-rgb, 22, 119, 232), 0.42);
+  --sk-shadow: 0 10px 28px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.03);
+  --sk-shadow-hover: 0 16px 36px rgba(var(--theme-primary-rgb, 22, 119, 232), 0.14), 0 0 0 1px rgba(var(--theme-primary-rgb, 22, 119, 232), 0.24);
+  --sk-plate-bg: linear-gradient(135deg, var(--theme-primary, #1677e8) 0%, var(--theme-accent, #315f9d) 55%, var(--theme-secondary, #38bdf8) 100%);
+  color-scheme: light;
+}
+
+/* --- ALL 8 DARK THEMES (cyber-green, purple-galaxy, deep-ocean, sunset-ember,
+       crimson-pro, graphite-gold, midnight-sapphire, obsidian-purple) --- */
+body[data-theme]:not([data-theme="arctic-blue"]):not([data-theme="pastel-editorial"]) #skills {
+  --sk-bg: var(--bg, #0c0b11);
+  --sk-card: color-mix(in srgb, var(--card, #14121b) 94%, var(--surface, #0e0e1c));
+  --sk-card-soft: color-mix(in srgb, var(--surface, #14121b) 72%, var(--card-hover, #24202f));
+  --sk-navy: var(--text, #f5f1fb);
+  --sk-muted: var(--soft, #c5bdd2);
+  --sk-accent: var(--theme-primary, #a778f2);
+  --sk-accent-2: var(--theme-secondary, #c5a4ff);
+  --sk-accent-3: var(--theme-accent, #8054d6);
+  --sk-active-ink: #FFFFFF;
+  --sk-coral-soft: rgba(var(--theme-primary-rgb, 167, 120, 242), 0.16);
+  --sk-blue: rgba(var(--theme-primary-rgb, 167, 120, 242), 0.16);
+  --sk-lavender: rgba(var(--theme-accent-rgb, 128, 84, 214), 0.18);
+  --sk-pink: rgba(var(--theme-secondary-rgb, 197, 164, 255), 0.14);
+  --sk-mint: rgba(var(--theme-secondary-rgb, 197, 164, 255), 0.15);
+  --sk-blue-ink: var(--theme-primary, #a778f2);
+  --sk-lavender-ink: var(--theme-accent, #c084fc);
+  --sk-mint-ink: var(--theme-secondary, #38bdf8);
+  --sk-pink-ink: var(--theme-secondary, #f472b6);
+  --sk-border: var(--border, rgba(255, 255, 255, 0.12));
+  --sk-border-hover: rgba(var(--theme-primary-rgb, 167, 120, 242), 0.5);
+  --sk-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --sk-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(var(--theme-primary-rgb, 167, 120, 242), 0.38);
+  --sk-holo-bg:
+    radial-gradient(ellipse 68% 58% at 50% 62%, rgba(var(--theme-primary-rgb, 167, 120, 242), 0.2), transparent 65%),
+    radial-gradient(ellipse 52% 45% at 50% 26%, rgba(var(--theme-accent-rgb, 128, 84, 214), 0.16), transparent 68%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface, #14121b) 88%, #000000) 0%, var(--bg, #0c0b11) 100%);
+  --sk-holo-border: rgba(var(--theme-primary-rgb, 167, 120, 242), 0.24);
+  --sk-holo-inset: inset 0 0 36px rgba(var(--theme-secondary-rgb, 197, 164, 255), 0.06);
+  --sk-holo-node-bg: color-mix(in srgb, var(--card, #1a1723) 94%, #000000);
+  --sk-holo-node-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 16px rgba(var(--theme-primary-rgb, 167, 120, 242), 0.14);
+  --sk-plate-bg: linear-gradient(135deg, var(--theme-primary, #a778f2) 0%, var(--theme-accent, #8054d6) 55%, var(--theme-secondary, #c5a4ff) 100%);
+  --sk-plate-border: rgba(255, 255, 255, 0.55);
+  --sk-plate-shadow: 0 14px 32px rgba(var(--theme-primary-rgb, 167, 120, 242), 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  --sk-tech-card-bg: color-mix(in srgb, var(--surface, #14121b) 82%, var(--card, #1a1723));
+  --sk-mark-bg: color-mix(in srgb, var(--card-hover, #24202f) 88%, #000000);
+  --sk-is-dark: 1;
+
+  background:
+    radial-gradient(ellipse 46% 36% at 8% 8%, rgba(var(--theme-primary-rgb, 167, 120, 242), 0.14) 0%, transparent 64%),
+    radial-gradient(ellipse 42% 34% at 94% 10%, rgba(var(--theme-accent-rgb, 128, 84, 214), 0.13) 0%, transparent 64%),
+    radial-gradient(ellipse 40% 30% at 90% 94%, rgba(var(--theme-secondary-rgb, 197, 164, 255), 0.1) 0%, transparent 62%),
+    var(--sk-bg) !important;
+  color-scheme: dark;
+}
+
+/* High-contrast active pill ink on bright dark-theme primary accents */
+body[data-theme="cyber-green"] #skills,
+body[data-theme="deep-ocean"] #skills,
+body[data-theme="sunset-ember"] #skills,
+body[data-theme="graphite-gold"] #skills {
+  --sk-active-ink: #07111a;
+}
+
+#skills * {
+  box-sizing: border-box;
+}
+
+/* ============================================================================
+   SECTION HEADER
+   ============================================================================ */
+#skills .sk-shell {
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+#skills .skills-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#skills .sk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sk-card);
+  border: 1px solid var(--sk-border);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  color: var(--sk-accent);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#skills .skills-heading .section-title {
+  margin: 0;
+  font-family: 'Outfit', 'Poppins', sans-serif !important;
+  font-size: clamp(2rem, 4.4vw, 3.2rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--sk-navy) !important;
+}
+
+#skills .sk-accent {
+  color: var(--sk-accent) !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+}
+
+#skills .skills-subtitle {
+  margin: 0;
+  max-width: 640px;
+  color: var(--sk-muted) !important;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+  line-height: 1.62;
+}
+
+#skills .sk-coral-rule {
+  width: 58px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sk-accent), var(--sk-accent-2));
+  margin-top: 2px;
+}
+
+/* ============================================================================
+   MAIN 2-COLUMN SHOWCASE (LEFT ~32% | RIGHT ~68%)
+   ============================================================================ */
+#skills .sk-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.34fr) minmax(0, 0.66fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* --- LEFT COLUMN: TECH AT A GLANCE + PRESERVED 3D ROTATING HOLOGRAM --- */
+#skills .sk-glance-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 26px;
+  background: var(--sk-card);
+  border: 1px solid var(--sk-border);
+  box-shadow: var(--sk-shadow);
+  min-width: 0;
+}
+
+#skills .sk-pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+#skills .sk-float-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--sk-navy);
+  border: 1px solid var(--sk-border);
+  box-shadow: 0 3px 10px rgba(16, 35, 68, 0.05);
+}
+
+#skills .sk-float-pill.is-blue { background: var(--sk-blue); }
+#skills .sk-float-pill.is-lavender { background: var(--sk-lavender); }
+#skills .sk-float-pill.is-pink { background: var(--sk-pink); }
+#skills .sk-float-pill.is-mint { background: var(--sk-mint); }
+
+/* Preserved 3D rotating hologram styled seamlessly for the active theme */
+#skills .skills-hologram {
+  position: relative;
+  display: grid;
+  min-height: 318px;
+  width: 100%;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--sk-holo-border);
+  border-radius: 20px;
+  background: var(--sk-holo-bg) !important;
+  box-shadow: var(--sk-holo-inset) !important;
+  perspective: 900px;
+}
+
+#skills .skills-hologram::before {
+  border-color: var(--sk-border) !important;
+}
+
+#skills .skills-hologram::after {
+  background: linear-gradient(90deg, transparent, var(--sk-accent-2), var(--sk-accent), transparent) !important;
+  box-shadow: none !important;
+  opacity: 0.48 !important;
+}
+
+/* Exact preserved orbit container & 34s continuous spin (from index.html) */
+#skills .holo-orbit {
+  width: min(82%, 278px) !important;
+  border-color: color-mix(in srgb, var(--sk-accent-2) 38%, transparent) !important;
+  animation: skills-orbit-spin 34s linear infinite;
+}
+
+#skills .holo-orbit::before {
+  border-color: color-mix(in srgb, var(--sk-accent-3) 36%, transparent) !important;
+}
+
+#skills .holo-orbit::after {
+  border-color: color-mix(in srgb, var(--sk-accent) 28%, transparent) !important;
+}
+
+/* Crisp theme-aware orbiting nodes keeping original staggered float timing & placement */
+#skills .holo-node {
+  width: 50px !important;
+  height: 50px !important;
+  background: var(--sk-holo-node-bg) !important;
+  color: var(--sk-navy) !important;
+  border: 1.5px solid var(--sk-border) !important;
+  border-radius: 15px !important;
+  box-shadow: var(--sk-holo-node-shadow) !important;
+  font-size: 0.74rem !important;
+}
+
+#skills .holo-node-label {
+  color: var(--sk-muted) !important;
+  font-size: 0.44rem !important;
+}
+
+#skills .holo-stack {
+  width: 176px !important;
+  height: 162px !important;
+}
+
+#skills .holo-plate {
+  width: 152px !important;
+  height: 76px !important;
+  border: 1.5px solid var(--sk-plate-border) !important;
+  background: var(--sk-plate-bg) !important;
+  box-shadow: var(--sk-plate-shadow) !important;
+}
+
+#skills .holo-code {
+  width: 58px !important;
+  height: 58px !important;
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)) !important;
+}
+
+#skills .holo-base {
+  width: min(76%, 248px) !important;
+  height: 44px !important;
+  border: 1.5px solid color-mix(in srgb, var(--sk-accent) 42%, transparent) !important;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--sk-accent) 24%, transparent), transparent 72%) !important;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--sk-accent) 18%, transparent) !important;
+}
+
+#skills .sk-glance-heading {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--sk-navy);
+}
+
+#skills .sk-glance-stats {
+  display: flex;
+  flex-direction: column;
+}
+
+#skills .sk-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 0;
+  border-top: 1px solid var(--sk-border);
+}
+
+#skills .sk-stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--sk-navy);
+}
+
+#skills .sk-stat-icon.is-blue { background: var(--sk-blue); color: var(--sk-blue-ink); }
+#skills .sk-stat-icon.is-lavender { background: var(--sk-lavender); color: var(--sk-lavender-ink); }
+#skills .sk-stat-icon.is-mint { background: var(--sk-mint); color: var(--sk-mint-ink); }
+
+#skills .sk-stat-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+#skills .sk-stat-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+#skills .sk-stat-copy strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--sk-navy);
+}
+
+#skills .sk-stat-copy span {
+  font-size: 0.74rem;
+  color: var(--sk-muted);
+}
+
+/* --- RIGHT COLUMN: FILTERS + 6 CATEGORY CARDS (2×3) OR FULL LIST --- */
+#skills .sk-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+#skills .skills-filter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#skills .skill-cat-btn {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: var(--sk-card) !important;
+  border: 1px solid var(--sk-border) !important;
+  color: var(--sk-muted) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(16, 35, 68, 0.04) !important;
+  transition: all 0.2s ease !important;
+}
+
+#skills .skill-cat-btn:hover {
+  color: var(--sk-navy) !important;
+  border-color: var(--sk-border-hover) !important;
+  transform: translateY(-1px);
+}
+
+#skills .skill-cat-btn[aria-pressed="true"] {
+  background: var(--sk-accent) !important;
+  border-color: var(--sk-accent) !important;
+  color: var(--sk-active-ink) !important;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--sk-accent) 30%, transparent) !important;
+}
+
+/* 6 Modern Technology Category Cards (2 cols × 3 rows) */
+#skills .sk-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  flex: 1;
+}
+
+#skills .sk-categories-grid[hidden],
+#skills .sk-filtered-panel[hidden] {
+  display: none !important;
+}
+
+#skills .sk-cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--sk-card);
+  border: 1px solid var(--sk-border);
+  box-shadow: var(--sk-shadow);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: skills-card-in 0.3s ease both;
+}
+
+/* Subtle pastel corner gradient */
+#skills .sk-cat-card::before {
+  content: "";
+  position: absolute;
+  top: -36px;
+  right: -36px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--cat-pastel, var(--sk-blue));
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+#skills .sk-cat-card[data-pastel="blue"] { --cat-pastel: var(--sk-blue); --cat-ink: var(--sk-blue-ink); }
+#skills .sk-cat-card[data-pastel="lavender"] { --cat-pastel: var(--sk-lavender); --cat-ink: var(--sk-lavender-ink); }
+#skills .sk-cat-card[data-pastel="mint"] { --cat-pastel: var(--sk-mint); --cat-ink: var(--sk-mint-ink); }
+#skills .sk-cat-card[data-pastel="pink"] { --cat-pastel: var(--sk-pink); --cat-ink: var(--sk-pink-ink); }
+
+#skills .sk-cat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sk-border-hover);
+  box-shadow: var(--sk-shadow-hover);
+}
+
+#skills .sk-cat-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#skills .sk-cat-head-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+#skills .sk-cat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--cat-pastel);
+  color: var(--cat-ink);
+  flex-shrink: 0;
+}
+
+#skills .sk-cat-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+#skills .sk-cat-title {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--sk-navy);
+  line-height: 1.2;
+}
+
+#skills .sk-cat-desc {
+  margin: 3px 0 0;
+  font-size: 0.77rem;
+  color: var(--sk-muted);
+  line-height: 1.4;
+}
+
+#skills .sk-cat-more {
+  border: 1px solid var(--sk-border);
+  background: var(--sk-mark-bg);
+  color: var(--sk-navy);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.67rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+#skills .sk-cat-more:hover {
+  border-color: var(--sk-accent);
+  color: var(--sk-accent);
+}
+
+#skills .sk-tech-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#skills .sk-logo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: var(--sk-card-soft);
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+#skills .sk-logo-item:hover {
+  transform: translateY(-3px);
+  background: var(--sk-card);
+  border-color: var(--sk-border-hover);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+#skills .sk-logo-box {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--brand-light, var(--sk-navy));
+  border-radius: 8px;
+}
+
+body[data-theme]:not([data-theme="arctic-blue"]):not([data-theme="pastel-editorial"]) #skills .sk-logo-box {
+  color: var(--brand-dark, var(--sk-navy));
+}
+
+body[data-theme]:not([data-theme="arctic-blue"]):not([data-theme="pastel-editorial"]) #skills .sk-logo-item[data-skill-name="AWS"] .sk-logo-box,
+body[data-theme]:not([data-theme="arctic-blue"]):not([data-theme="pastel-editorial"]) #skills .tech-card[aria-label="AWS"] .skill-mark {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  padding: 3px;
+}
+
+#skills .sk-logo-box svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+#skills .sk-logo-name {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--sk-navy);
+  line-height: 1.18;
+  word-break: break-word;
+}
+
+/* Filtered full-category panel */
+#skills .sk-filtered-panel {
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--sk-card);
+  border: 1px solid var(--sk-border);
+  box-shadow: var(--sk-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: skills-card-in 0.28s ease both;
+}
+
+#skills .sk-filtered-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#skills .sk-filtered-head h3 {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--sk-navy);
+}
+
+#skills .sk-back-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--sk-border);
+  background: var(--sk-bg);
+  color: var(--sk-navy);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#skills .sk-back-btn:hover {
+  border-color: var(--sk-accent);
+  color: var(--sk-accent);
+}
+
+#skills .skills-grid {
+  display: grid !important;
+  max-height: 440px !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  overflow-y: auto;
+  padding: 2px 4px 6px 2px !important;
+}
+
+#skills .tech-card {
+  background: var(--sk-tech-card-bg) !important;
+  border: 1px solid var(--sk-border) !important;
+  border-radius: 14px !important;
+  color: var(--sk-navy) !important;
+  box-shadow: none !important;
+}
+
+#skills .tech-card:hover {
+  background: var(--sk-card) !important;
+  border-color: var(--sk-border-hover) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14) !important;
+}
+
+#skills .tech-card .skill-mark {
+  background: var(--sk-mark-bg) !important;
+  border: 1px solid var(--sk-border) !important;
+  color: var(--brand-light, var(--sk-navy)) !important;
+  text-shadow: none !important;
+}
+
+body[data-theme]:not([data-theme="arctic-blue"]):not([data-theme="pastel-editorial"]) #skills .tech-card .skill-mark {
+  color: var(--brand-dark, var(--sk-navy)) !important;
+}
+
+#skills .tech-card[aria-label="gRPC"] .skill-mark {
+  background: #102344 !important;
+  border-color: #102344 !important;
+}
+
+#skills .skill-icon-graphic svg {
+  width: 20px;
+  height: 20px;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+#skills .skill-icon-mark {
+  display: none !important;
+}
+
+#skills .skills-results {
+  margin: 0 !important;
+  color: var(--sk-muted) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.74rem !important;
+}
+
+#skills .sk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced Motion: respect accessibility preference without removing normal animation */
+@media (prefers-reduced-motion: reduce) {
+  #skills .holo-orbit,
+  #skills .holo-node,
+  #skills .holo-stack,
+  #skills .sk-cat-card,
+  #skills .sk-logo-item,
+  #skills .skill-cat-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================================ */
+@media (max-width: 1120px) {
+  #skills .sk-layout {
+    grid-template-columns: minmax(270px, 0.38fr) minmax(0, 0.62fr);
+    gap: 16px;
+  }
+
+  #skills .sk-tech-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #skills .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 920px) {
+  #skills .sk-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #skills .sk-glance-card {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  #skills .sk-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  #skills,
+  body[data-theme] #skills {
+    padding: 50px 14px !important;
+  }
+
+  #skills .sk-categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #skills .skills-filter-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #skills .skills-filter-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  #skills .skill-cat-btn {
+    flex: 0 0 auto;
+  }
+
+  #skills .sk-tech-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #skills .sk-logo-name {
+    font-size: 0.6rem;
+  }
+
+  #skills .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #skills .skills-hologram {
+    min-height: 270px;
+  }
+
+  #skills .holo-orbit {
+    width: min(70%, 220px) !important;
+  }
+
+  #skills .holo-stack {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 420px) {
+  #skills .sk-tech-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

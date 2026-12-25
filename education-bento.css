@@ -1,0 +1,1082 @@
+/* ============================================================================
+   SRINATH.DEV — EDUCATION BENTO REDESIGN & UNIFIED THEME MATCHING
+   Matches the attached Education reference layout while keeping the Internship
+   Experience section intact and harmonizing both UIs across all 9 themes.
+   Strictly scoped to #experience; zero backend changes.
+   ============================================================================ */
+
+#experience,
+body[data-theme] #experience {
+  --ed-bg: #F5F7FF;
+  --ed-surface: #FFFFFF;
+  --ed-surface-soft: #F8FAFF;
+  --ed-heading: #0D2047;
+  --ed-body: #253453;
+  --ed-muted: #52617C;
+  --ed-accent: #FF4B45;
+  --ed-accent-2: #FF6B5C;
+  --ed-pink: #FFF0F2;
+  --ed-pink-border: #FAD7DC;
+  --ed-pink-ink: #EF4444;
+  --ed-blue: #EDF5FF;
+  --ed-blue-border: #D5E6FC;
+  --ed-blue-ink: #2563EB;
+  --ed-purple: #F3EEFF;
+  --ed-purple-border: #E2D5FA;
+  --ed-purple-ink: #8B5CF6;
+  --ed-mint: #EBF9F2;
+  --ed-mint-border: #C9EEDB;
+  --ed-mint-ink: #16A34A;
+  --ed-peach: #FFF5EB;
+  --ed-peach-border: #FCE2C9;
+  --ed-peach-ink: #F97316;
+  --ed-border: #E4EAF5;
+  --ed-shadow: 0 12px 32px rgba(34, 54, 110, 0.06), 0 1px 3px rgba(34, 54, 110, 0.03);
+  --ed-shadow-hover: 0 16px 38px rgba(34, 54, 110, 0.1);
+
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 38% 36% at 4% 4%, #E9E4FF 0%, transparent 66%),
+    radial-gradient(ellipse 38% 40% at 96% 12%, #E3EDFF 0%, transparent 66%),
+    radial-gradient(ellipse 32% 30% at 92% 94%, #FFE7EE 0%, transparent 64%),
+    var(--ed-bg) !important;
+  color: var(--ed-heading) !important;
+  font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+  color-scheme: light;
+  padding: clamp(54px, 6vw, 80px) clamp(16px, 3vw, 44px) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Automatic Dark Theme Adaptation for all 8 dark portfolio themes */
+body[data-theme]:not([data-theme="arctic-blue"]):not([data-theme="pastel-editorial"]) #experience {
+  --ed-bg: var(--bg, #080d18);
+  --ed-surface: color-mix(in srgb, var(--card, #141b2d) 94%, var(--surface, #0e1422));
+  --ed-surface-soft: color-mix(in srgb, var(--surface, #101827) 80%, var(--card-hover, #1c2840));
+  --ed-heading: var(--text, #f5f7ff);
+  --ed-body: var(--soft, #c4d0e6);
+  --ed-muted: var(--muted, #8c9db8);
+  --ed-accent: var(--theme-primary, #38bdf8);
+  --ed-accent-2: var(--theme-secondary, #a855f7);
+  --ed-pink: rgba(244, 63, 94, 0.13);
+  --ed-pink-border: rgba(244, 63, 94, 0.3);
+  --ed-pink-ink: #FB7185;
+  --ed-blue: rgba(59, 130, 246, 0.14);
+  --ed-blue-border: rgba(59, 130, 246, 0.3);
+  --ed-blue-ink: #60A5FA;
+  --ed-purple: rgba(168, 85, 247, 0.15);
+  --ed-purple-border: rgba(168, 85, 247, 0.32);
+  --ed-purple-ink: #C084FC;
+  --ed-mint: rgba(34, 197, 94, 0.13);
+  --ed-mint-border: rgba(34, 197, 94, 0.3);
+  --ed-mint-ink: #4ADE80;
+  --ed-peach: rgba(249, 115, 22, 0.13);
+  --ed-peach-border: rgba(249, 115, 22, 0.3);
+  --ed-peach-ink: #FB923C;
+  --ed-border: var(--border, rgba(255, 255, 255, 0.12));
+  --ed-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --ed-shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.48);
+
+  --journey-bg: var(--bg, #080d18);
+  --journey-surface: var(--surface, #0e1422);
+  --journey-card: var(--card, #141b2d);
+  --journey-card-soft: var(--card-hover, #1c2840);
+  --journey-cyan: var(--theme-secondary, #38bdf8);
+  --journey-blue: var(--theme-primary, #5b8dff);
+  --journey-violet: var(--theme-accent, #a855f7);
+  --journey-text: var(--text, #f5f7ff);
+  --journey-muted: var(--soft, #aab9d5);
+  --journey-line: var(--border, rgba(154, 181, 224, 0.2));
+
+  background:
+    radial-gradient(ellipse 40% 34% at 6% 6%, rgba(var(--theme-primary-rgb, 56, 189, 248), 0.12) 0%, transparent 66%),
+    radial-gradient(ellipse 38% 36% at 94% 16%, rgba(var(--theme-accent-rgb, 168, 85, 247), 0.11) 0%, transparent 66%),
+    var(--ed-bg) !important;
+  color-scheme: dark;
+}
+
+/* Harmonize untouched Internship Experience section in Arctic Blue Light Mode */
+body[data-theme="arctic-blue"] #experience {
+  --journey-bg: #F5F7FF;
+  --journey-surface: #FFFFFF;
+  --journey-card: #F8FAFF;
+  --journey-card-soft: #EEF4FF;
+  --journey-cyan: #2563EB;
+  --journey-blue: #1677E8;
+  --journey-violet: #7C3AED;
+  --journey-orange: #EA580C;
+  --journey-text: #0D2047;
+  --journey-muted: #52617C;
+  --journey-line: #DFE6F3;
+}
+
+body[data-theme="arctic-blue"] #experience .internship-journey {
+  background: var(--ed-surface) !important;
+  border-color: var(--ed-border) !important;
+  box-shadow: var(--ed-shadow) !important;
+  color: var(--ed-heading) !important;
+}
+
+body[data-theme="arctic-blue"] #experience .internship-heading h3,
+body[data-theme="arctic-blue"] #experience .internship-step-name,
+body[data-theme="arctic-blue"] #experience .internship-detail-panel h4 {
+  color: var(--ed-heading) !important;
+}
+
+body[data-theme="arctic-blue"] #experience .internship-step,
+body[data-theme="arctic-blue"] #experience .internship-detail-panel,
+body[data-theme="arctic-blue"] #experience .internship-control,
+body[data-theme="arctic-blue"] #experience .experience-source {
+  background: var(--ed-surface-soft) !important;
+  border-color: var(--ed-border) !important;
+  color: var(--ed-heading) !important;
+}
+
+body[data-theme="arctic-blue"] #experience .internship-step[aria-selected="true"] {
+  background: var(--ed-blue) !important;
+  border-color: var(--ed-blue-ink) !important;
+}
+
+body[data-theme="arctic-blue"] #experience .internship-count-badge {
+  background: var(--ed-blue) !important;
+  border-color: var(--ed-blue-border) !important;
+  color: var(--ed-blue-ink) !important;
+}
+
+#experience * {
+  box-sizing: border-box;
+}
+
+#experience .experience-shell {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+/* ============================================================================
+   EDUCATION HEADER (MATCHES REFERENCE)
+   ============================================================================ */
+#experience .edu-header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#experience .edu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--ed-pink);
+  border: 1px solid var(--ed-pink-border);
+  color: var(--ed-heading);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#experience .edu-badge svg {
+  width: 15px;
+  height: 15px;
+  color: var(--ed-heading);
+}
+
+#experience .edu-title {
+  margin: 0;
+  font-family: 'Outfit', 'Poppins', sans-serif !important;
+  font-size: clamp(2.15rem, 4.5vw, 3.2rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--ed-heading) !important;
+}
+
+#experience .edu-title span {
+  color: var(--ed-accent) !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+}
+
+#experience .edu-subtitle {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.55;
+  color: var(--ed-muted);
+}
+
+#experience .edu-rule {
+  width: 52px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ed-accent), var(--ed-accent-2));
+  margin-top: 2px;
+}
+
+/* ============================================================================
+   EDUCATION BENTO GRID (ROW 1: CAMPUS + CURRENT | ROW 2: HIGHLIGHTS + COURSES
+                         ROW 3: FULL-WIDTH TIMELINE)
+   ============================================================================ */
+#experience .edu-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 34px;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#experience .edu-row-top,
+#experience .edu-row-mid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.84fr) minmax(0, 1.16fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+#experience .edu-card {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: 20px;
+  box-shadow: var(--ed-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+#experience .edu-card:hover {
+  box-shadow: var(--ed-shadow-hover);
+}
+
+/* --- ROW 1 LEFT: MLRIT CAMPUS BANNER CARD --- */
+#experience .edu-campus-card {
+  position: relative;
+  min-height: 224px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--ed-border);
+  box-shadow: var(--ed-shadow);
+  background: #1E293B;
+}
+
+#experience .edu-campus-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: transform 0.45s ease;
+}
+
+#experience .edu-campus-card:hover .edu-campus-img {
+  transform: scale(1.04);
+}
+
+#experience .edu-campus-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.22) 42%, rgba(13, 32, 71, 0.16) 100%);
+  pointer-events: none;
+}
+
+#experience .edu-campus-brand {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 13px 7px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(13, 32, 71, 0.08);
+  box-shadow: 0 8px 20px rgba(13, 32, 71, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+#experience .edu-campus-brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+#experience .edu-campus-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+#experience .edu-campus-brand-copy strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #DC2626;
+  letter-spacing: -0.02em;
+}
+
+#experience .edu-campus-brand-copy span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #0D2047;
+}
+
+#experience .edu-campus-ext {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(37, 99, 235, 0.92);
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#experience .edu-campus-ext:hover {
+  transform: scale(1.08);
+  background: #1D4ED8;
+}
+
+#experience .edu-campus-ext svg { width: 16px; height: 16px; }
+
+#experience .edu-campus-loc {
+  position: absolute;
+  bottom: 13px;
+  left: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(13, 32, 71, 0.88);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+#experience .edu-campus-loc svg {
+  width: 14px;
+  height: 14px;
+  color: #FB7185;
+}
+
+/* --- ROW 1 RIGHT: CURRENT EDUCATION CARD --- */
+#experience .edu-current-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 156px;
+  gap: 18px;
+  align-items: center;
+  padding: 22px 24px;
+}
+
+#experience .edu-current-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+#experience .edu-cur-pill {
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--ed-pink);
+  border: 1px solid var(--ed-pink-border);
+  color: var(--ed-pink-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+#experience .edu-current-copy h3 {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.28rem, 1.9vw, 1.56rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ed-heading);
+}
+
+#experience .edu-college-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ed-body);
+}
+
+#experience .edu-college-line svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ed-pink-ink);
+  flex-shrink: 0;
+}
+
+#experience .edu-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+#experience .edu-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ed-heading);
+  border: 1px solid var(--pill-border);
+  background: var(--pill-bg);
+}
+
+#experience .edu-meta-pill svg {
+  width: 14px;
+  height: 14px;
+  color: var(--pill-ink);
+}
+
+#experience .edu-meta-pill.is-pink { --pill-bg: var(--ed-pink); --pill-border: var(--ed-pink-border); --pill-ink: var(--ed-pink-ink); }
+#experience .edu-meta-pill.is-purple { --pill-bg: var(--ed-purple); --pill-border: var(--ed-purple-border); --pill-ink: var(--ed-purple-ink); }
+#experience .edu-meta-pill.is-mint { --pill-bg: var(--ed-mint); --pill-border: var(--ed-mint-border); --pill-ink: var(--ed-mint-ink); }
+
+#experience .edu-current-desc {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.56;
+  color: var(--ed-muted);
+}
+
+#experience .edu-cap-art {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+#experience .edu-cap-art svg {
+  width: 100%;
+  max-width: 156px;
+  height: auto;
+  display: block;
+}
+
+/* --- ROW 2 LEFT: ACADEMIC HIGHLIGHTS (2×2 PASTEL GRID) --- */
+#experience .edu-panel {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+#experience .edu-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#experience .edu-panel-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--ed-heading);
+}
+
+#experience .edu-panel-title svg {
+  width: 19px;
+  height: 19px;
+  color: var(--ed-accent);
+  flex-shrink: 0;
+}
+
+#experience .edu-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+}
+
+#experience .edu-hl-tile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 13px;
+  border-radius: 13px;
+  background: var(--hl-bg);
+  border: 1px solid var(--hl-border);
+  transition: transform 0.2s ease;
+}
+
+#experience .edu-hl-tile:hover { transform: translateY(-2px); }
+#experience .edu-hl-tile.is-pink { --hl-bg: var(--ed-pink); --hl-border: var(--ed-pink-border); --hl-ink: var(--ed-pink-ink); }
+#experience .edu-hl-tile.is-blue { --hl-bg: var(--ed-blue); --hl-border: var(--ed-blue-border); --hl-ink: var(--ed-blue-ink); }
+#experience .edu-hl-tile.is-purple { --hl-bg: var(--ed-purple); --hl-border: var(--ed-purple-border); --hl-ink: var(--ed-purple-ink); }
+#experience .edu-hl-tile.is-mint { --hl-bg: var(--ed-mint); --hl-border: var(--ed-mint-border); --hl-ink: var(--ed-mint-ink); }
+
+#experience .edu-hl-tile svg {
+  width: 24px;
+  height: 24px;
+  color: var(--hl-ink);
+  flex-shrink: 0;
+}
+
+#experience .edu-hl-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+#experience .edu-hl-copy strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ed-heading);
+}
+
+#experience .edu-hl-copy span {
+  font-size: 0.72rem;
+  color: var(--ed-muted);
+  margin-top: 2px;
+}
+
+/* --- ROW 2 RIGHT: RELEVANT COURSEWORK & LEARNING (4×2 CLICKABLE PASTEL TILES) --- */
+#experience .edu-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#experience .edu-courses-grid .academic-course-badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 12px 11px !important;
+  min-height: 58px;
+  border-radius: 13px !important;
+  background: var(--c-bg) !important;
+  border: 1px solid var(--c-border) !important;
+  color: var(--ed-heading) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  text-align: left !important;
+  cursor: pointer;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#experience .edu-courses-grid .academic-course-badge:hover,
+#experience .edu-courses-grid .academic-course-badge[aria-pressed="true"] {
+  transform: translateY(-2px);
+  border-color: var(--c-ink) !important;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--c-ink) 18%, transparent) !important;
+  color: var(--ed-heading) !important;
+}
+
+#experience .edu-courses-grid .academic-course-badge svg {
+  width: 20px !important;
+  height: 20px !important;
+  color: var(--c-ink) !important;
+  flex-shrink: 0;
+}
+
+#experience .edu-courses-grid .is-pink { --c-bg: var(--ed-pink); --c-border: var(--ed-pink-border); --c-ink: var(--ed-pink-ink); }
+#experience .edu-courses-grid .is-blue { --c-bg: var(--ed-blue); --c-border: var(--ed-blue-border); --c-ink: var(--ed-blue-ink); }
+#experience .edu-courses-grid .is-purple { --c-bg: var(--ed-purple); --c-border: var(--ed-purple-border); --c-ink: var(--ed-purple-ink); }
+#experience .edu-courses-grid .is-mint { --c-bg: var(--ed-mint); --c-border: var(--ed-mint-border); --c-ink: var(--ed-mint-ink); }
+#experience .edu-courses-grid .is-peach { --c-bg: var(--ed-peach); --c-border: var(--ed-peach-border); --c-ink: var(--ed-peach-ink); }
+
+#experience .edu-panel .coursework-selection {
+  margin: 0 !important;
+  font-size: 0.7rem !important;
+  color: var(--ed-muted) !important;
+}
+
+/* --- ROW 3: FULL-WIDTH MY EDUCATION TIMELINE --- */
+#experience .edu-timeline-card {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#experience .edu-tl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ed-purple);
+  border: 1px solid var(--ed-purple-border);
+  color: var(--ed-purple-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#experience .edu-tl-pill svg { width: 14px; height: 14px; }
+
+#experience .edu-tl-wrap {
+  position: relative;
+  padding-top: 22px;
+}
+
+#experience .edu-tl-line {
+  position: absolute;
+  top: 7px;
+  left: 11%;
+  right: 11%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FB7185 0%, #3B82F6 34%, #8B5CF6 68%, #F97316 100%);
+}
+
+#experience .edu-tl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#experience .edu-tl-step {
+  --t-ink: #FB7185;
+  --t-bg: var(--ed-pink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 16px;
+  gap: 6px;
+}
+
+#experience .edu-tl-step:nth-child(2) { --t-ink: #3B82F6; --t-bg: var(--ed-blue); }
+#experience .edu-tl-step:nth-child(3) { --t-ink: #8B5CF6; --t-bg: var(--ed-purple); }
+#experience .edu-tl-step:nth-child(4) { --t-ink: #F97316; --t-bg: var(--ed-peach); }
+
+#experience .edu-tl-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 22px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--ed-border);
+}
+
+#experience .edu-tl-dot {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--ed-surface);
+  border: 4px solid var(--t-ink);
+  box-shadow: 0 0 0 4px var(--ed-surface);
+}
+
+#experience .edu-tl-year-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+#experience .edu-tl-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--t-bg);
+  color: var(--t-ink);
+}
+
+#experience .edu-tl-icon svg { width: 16px; height: 16px; }
+
+#experience .edu-tl-year {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--t-ink);
+}
+
+#experience .edu-tl-step h5 {
+  margin: 2px 0 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ed-heading);
+}
+
+#experience .edu-tl-step p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--ed-muted);
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================================ */
+@media (max-width: 1120px) {
+  #experience .edu-row-top,
+  #experience .edu-row-mid {
+    grid-template-columns: 1fr;
+  }
+
+  #experience .edu-campus-card {
+    min-height: 240px;
+  }
+
+  #experience .edu-courses-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  #experience .edu-current-card {
+    grid-template-columns: 1fr;
+  }
+
+  #experience .edu-cap-art {
+    max-width: 150px;
+    margin: 0 auto;
+  }
+
+  #experience .edu-courses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #experience .edu-tl-line {
+    display: none;
+  }
+
+  #experience .edu-tl-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+
+  #experience .edu-tl-step:not(:last-child)::after {
+    display: none;
+  }
+
+  #experience .edu-tl-dot {
+    position: static;
+    transform: none;
+  }
+
+  #experience .edu-tl-wrap {
+    padding-top: 0;
+  }
+}
+
+/* ============================================================================
+   INTERNSHIP JOURNEY — NEAT ALIGNMENT, HIGH VISIBILITY & FULL 9-THEME SUPPORT
+   Fixes nested global <section> padding, aligns timeline + detail card + stats
+   directly with the Education Bento, and overrides hardcoded dark colors in
+   education-experience.css for both Arctic Blue light & all 8 dark themes.
+   ============================================================================ */
+#experience .internship-journey,
+body[data-theme] #experience .internship-journey {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: clamp(24px, 3vw, 34px) !important;
+  border-radius: 22px !important;
+  border: 1px solid var(--ed-border) !important;
+  background: var(--ed-surface) !important;
+  box-shadow: var(--ed-shadow) !important;
+  color: var(--ed-heading) !important;
+  overflow: visible !important;
+}
+
+#experience .internship-heading {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  margin-bottom: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+#experience .internship-heading h3,
+body[data-theme] #experience .internship-heading h3 {
+  margin: 6px 0 0 !important;
+  color: var(--ed-heading) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+}
+
+#experience .internship-heading p,
+body[data-theme] #experience .internship-heading p,
+#experience .timeline-context,
+body[data-theme] #experience .timeline-context {
+  color: var(--ed-muted) !important;
+  margin-bottom: 22px !important;
+  line-height: 1.55 !important;
+}
+
+#experience .internship-heading p {
+  margin-bottom: 0 !important;
+}
+
+#experience .internship-count-badge,
+body[data-theme] #experience .internship-count-badge {
+  background: var(--ed-blue) !important;
+  border: 1px solid var(--ed-blue-border) !important;
+  color: var(--ed-blue-ink) !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+/* Progress track centered vertically across the 48px icon marks */
+#experience .internship-timeline-progress {
+  top: 23px !important;
+  left: 10% !important;
+  right: 10% !important;
+  height: 3px !important;
+  border-radius: 999px !important;
+  background: var(--ed-border) !important;
+}
+
+#experience .internship-timeline-progress span {
+  background: linear-gradient(90deg, var(--ed-accent), var(--ed-blue-ink), var(--ed-purple-ink)) !important;
+}
+
+#experience .internship-timeline {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: start !important;
+}
+
+#experience .internship-step,
+body[data-theme] #experience .internship-step {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  padding: 0 6px 12px !important;
+  color: var(--ed-heading) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+#experience .internship-step:hover {
+  background: var(--ed-surface-soft) !important;
+}
+
+#experience .internship-step-mark {
+  margin: 0 auto 10px !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 15px !important;
+}
+
+#experience .internship-step-name,
+body[data-theme] #experience .internship-step-name {
+  color: var(--ed-heading) !important;
+  font-weight: 700 !important;
+  font-size: 0.78rem !important;
+  opacity: 1 !important;
+}
+
+#experience .internship-step-period,
+body[data-theme] #experience .internship-step-period {
+  color: var(--ed-muted) !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+#experience .internship-step[aria-selected="true"],
+body[data-theme] #experience .internship-step[aria-selected="true"] {
+  background: var(--ed-surface-soft) !important;
+  border-color: var(--ed-border) !important;
+}
+
+#experience .internship-step[aria-selected="true"] .internship-step-name {
+  color: var(--ed-heading) !important;
+}
+
+#experience .internship-step[aria-selected="true"] .internship-step-period {
+  color: var(--ed-muted) !important;
+}
+
+/* Detail panel: sharp contrast across light + all 8 dark themes */
+#experience .internship-detail-panel,
+#experience .internship-detail-panel[data-company],
+#experience .internship-detail-panel[data-entry-type="offer"],
+body[data-theme] #experience .internship-detail-panel,
+body[data-theme] #experience .internship-detail-panel[data-company],
+body[data-theme] #experience .internship-detail-panel[data-entry-type="offer"] {
+  margin-top: 18px !important;
+  padding: clamp(20px, 2.6vw, 28px) !important;
+  border-radius: 18px !important;
+  background: var(--ed-surface-soft) !important;
+  border: 1.5px solid rgba(var(--internship-rgb, 37, 99, 235), 0.42) !important;
+  box-shadow: var(--ed-shadow) !important;
+  color: var(--ed-heading) !important;
+  min-height: 0 !important;
+}
+
+#experience .internship-detail-copy h4,
+body[data-theme] #experience .internship-detail-copy h4 {
+  color: var(--ed-heading) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+#experience .internship-detail-role,
+body[data-theme] #experience .internship-detail-role {
+  color: var(--ed-body) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+}
+
+#experience .internship-detail-period,
+body[data-theme] #experience .internship-detail-period {
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  color: var(--ed-heading) !important;
+  font-weight: 700 !important;
+}
+
+#experience .internship-technologies-label,
+body[data-theme] #experience .internship-technologies-label {
+  color: var(--ed-muted) !important;
+  font-weight: 700 !important;
+}
+
+#experience .internship-detail-panel[data-company] .internship-tech,
+#experience .internship-detail-panel[data-entry-type="offer"] .internship-tech,
+body[data-theme] #experience .internship-tech {
+  background: var(--ed-surface) !important;
+  border: 1px solid rgba(var(--internship-rgb, 37, 99, 235), 0.34) !important;
+  color: var(--ed-heading) !important;
+  font-weight: 600 !important;
+}
+
+#experience .internship-control,
+body[data-theme] #experience .internship-control {
+  background: var(--ed-surface-soft) !important;
+  border: 1px solid var(--ed-border) !important;
+  color: var(--ed-heading) !important;
+}
+
+#experience .internship-control:hover {
+  border-color: var(--ed-accent) !important;
+}
+
+/* Bottom 4-column Experience Stats Strip aligned cleanly underneath */
+#experience .experience-stats,
+body[data-theme] #experience .experience-stats {
+  width: 100% !important;
+  margin-top: 18px !important;
+  border-radius: 20px !important;
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  box-shadow: var(--ed-shadow) !important;
+  overflow: hidden !important;
+}
+
+#experience .experience-stat + .experience-stat {
+  border-left-color: var(--ed-border) !important;
+}
+
+#experience .experience-stat strong,
+body[data-theme] #experience .experience-stat strong {
+  color: var(--ed-heading) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+#experience .experience-stat > div > span,
+body[data-theme] #experience .experience-stat > div > span {
+  color: var(--ed-muted) !important;
+}
+
+/* Arctic Blue crisp light tint on company step icon marks & offer accent */
+body[data-theme="arctic-blue"] #experience .internship-step[data-company="sprintm"] .internship-step-mark,
+body[data-theme="arctic-blue"] #experience .internship-detail-panel[data-company="sprintm"] .internship-detail-mark {
+  --internship-accent: #0284C7; --internship-rgb: 2, 132, 199;
+}
+body[data-theme="arctic-blue"] #experience .internship-step[data-company="pantech"] .internship-step-mark,
+body[data-theme="arctic-blue"] #experience .internship-detail-panel[data-company="pantech"] .internship-detail-mark {
+  --internship-accent: #7C3AED; --internship-rgb: 124, 58, 237;
+}
+body[data-theme="arctic-blue"] #experience .internship-step[data-company="nexbyte"] .internship-step-mark,
+body[data-theme="arctic-blue"] #experience .internship-detail-panel[data-company="nexbyte"] .internship-detail-mark {
+  --internship-accent: #2563EB; --internship-rgb: 37, 99, 235;
+}
+body[data-theme="arctic-blue"] #experience .internship-step[data-company="itqhub"] .internship-step-mark,
+body[data-theme="arctic-blue"] #experience .internship-detail-panel[data-company="itqhub"] .internship-detail-mark {
+  --internship-accent: #059669; --internship-rgb: 5, 150, 105;
+}
+body[data-theme="arctic-blue"] #experience .internship-step[data-company="zaalima"] .internship-step-mark,
+body[data-theme="arctic-blue"] #experience .internship-detail-panel[data-company="zaalima"] .internship-detail-mark {
+  --internship-accent: #EA580C; --internship-rgb: 234, 88, 12;
+}
+
+@media (max-width: 620px) {
+  #experience .internship-timeline {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #experience .internship-timeline-progress {
+    top: 24px !important;
+    right: auto !important;
+    bottom: 24px !important;
+    left: 23px !important;
+    width: 3px !important;
+    height: auto !important;
+  }
+
+  #experience .internship-step-mark {
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 520px) {
+  #experience,
+  body[data-theme] #experience {
+    padding: 46px 14px !important;
+  }
+
+  #experience .edu-highlights-grid,
+  #experience .edu-courses-grid,
+  #experience .edu-tl-list {
+    grid-template-columns: 1fr;
+  }
+
+  #experience .edu-campus-brand {
+    max-width: calc(100% - 68px);
+  }
+}

@@ -24,7 +24,7 @@
   <meta name="twitter:description"
     content="Full-Stack Developer, MLRIT Hyderabad student, and Cybersecurity &amp; Ethical Hacking Enthusiast building production-grade software.">
 
-  <meta name="theme-color" content="#3DDC84">
+  <meta name="theme-color" content="#F4F6FF">
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/dfeyi8eom/image/upload/srinath_konql6.png">
 
   <script type="application/ld+json">
@@ -71,7 +71,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
   <style>
     /* ===== DESIGN TOKENS ===== */
@@ -20440,9 +20440,6 @@
     }
 
     body[data-theme="arctic-blue"] .theme-option[data-theme-choice="arctic-blue"] .theme-swatches i:first-child {
-      box-shadow: inset 0 0 0 1px rgba(20, 35, 62, .28);
-    }
-
     body[data-theme="arctic-blue"] .hero-matrix-btn .text-white {
       color: var(--text) !important;
     }
@@ -20528,18 +20525,26 @@
   <link rel="stylesheet" href="./resume-selector.css">
   <link rel="stylesheet" href="./milestones.css">
   <link rel="stylesheet" href="./services-work-availability.css">
+  <link rel="stylesheet" href="./services-showcase.css">
   <link rel="stylesheet" href="./cybersecurity-projects.css">
+  <link rel="stylesheet" href="./cybersecurity-redesign.css">
+  <link rel="stylesheet" href="./streamview-showcase.css">
   <link rel="stylesheet" href="./education-experience.css">
+  <link rel="stylesheet" href="./education-bento.css">
+  <link rel="stylesheet" href="./skills-showcase.css">
+  <link rel="stylesheet" href="./about-showcase.css">
+  <link rel="stylesheet" href="./global-theme.css">
 
 </head>
 
 <body>
   <script>
     {
-      let initialTheme = 'cyber-green';
+      const validThemes = ['cyber-green', 'purple-galaxy', 'deep-ocean', 'sunset-ember', 'crimson-pro', 'graphite-gold', 'midnight-sapphire', 'arctic-blue', 'pastel-editorial', 'obsidian-purple'];
+      let initialTheme = 'pastel-editorial';
       try {
         const savedTheme = localStorage.getItem('portfolioTheme');
-        if (['cyber-green', 'purple-galaxy', 'deep-ocean', 'sunset-ember', 'crimson-pro', 'graphite-gold', 'midnight-sapphire', 'arctic-blue', 'obsidian-purple'].includes(savedTheme)) {
+        if (validThemes.includes(savedTheme)) {
           initialTheme = savedTheme;
         }
       } catch (e) { }
@@ -20736,6 +20741,11 @@
             class="theme-swatches" aria-hidden="true"><i style="background:#ffffff"></i><i
               style="background:#0969da"></i><i style="background:#b9d8ff"></i></span><span
             class="theme-option-name">Arctic Blue (Light)</span><span class="theme-check"
+            aria-hidden="true"></span></button>
+        <button class="theme-option" type="button" data-theme-choice="pastel-editorial" aria-pressed="false"><span
+            class="theme-swatches" aria-hidden="true"><i style="background:#F4F6FF"></i><i
+              style="background:#FF514F"></i><i style="background:#8B50E8"></i></span><span
+            class="theme-option-name">Pastel Editorial (Light)</span><span class="theme-check"
             aria-hidden="true"></span></button>
         <button class="theme-option" type="button" data-theme-choice="obsidian-purple" aria-pressed="false"><span
             class="theme-swatches" aria-hidden="true"><i style="background:#0c0b11"></i><i
@@ -21191,153 +21201,264 @@
 
   <!-- ABOUT -->
   <section id="about" class="reveal" aria-labelledby="about-heading">
-    <header class="who-about-header">
-      <span class="who-about-kicker">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="8" r="3.5"></circle>
-          <path d="M5 20a7 7 0 0 1 14 0"></path>
-        </svg>
-        Who I Am
-      </span>
-      <h2 id="about-heading" class="who-about-title">Who I <span>Am</span></h2>
-      <p class="who-about-subtitle">Full-Stack Developer, Cybersecurity Enthusiast and Problem Solver.</p>
-    </header>
-
-    <div class="about-grid who-about-grid">
-      <article class="who-profile-card" aria-label="Srinath Potharaju profile">
-        <div class="who-profile-photo-frame">
-          <img src="https://res.cloudinary.com/dfeyi8eom/image/upload/WhatsApp_Image_2026-12-03_at_19.53.06_na9t4z.jpg"
-            alt="Srinath Potharaju" class="who-profile-photo" width="144" height="144" loading="lazy" decoding="async">
-        </div>
-        <h3>Srinath Potharaju</h3>
-        <p class="who-profile-role">Full-Stack Developer &amp;<br>Cybersecurity Enthusiast</p>
-        <p class="who-profile-location">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
-            <circle cx="12" cy="10" r="2.5"></circle>
-          </svg>
-          Hyderabad, Telangana, India
-        </p>
-        <div class="who-social-links" role="group" aria-label="Profile links">
-          <a href="https://github.com/sriinathh" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 1.94 3.85 1.47.1-.71.39-1.2.7-1.48-2.48-.28-5.08-1.24-5.08-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.6 5.25-5.09 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z">
-              </path>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/srinath-potharaju/" target="_blank" rel="noopener noreferrer"
-            aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z">
-              </path>
-            </svg>
-          </a>
-          <a href="mailto:sri.nxth@yahoo.com" aria-label="Email Srinath">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-              <path d="m3 7 9 6 9-6"></path>
-            </svg>
-          </a>
-        </div>
-      </article>
-
-      <div class="about-text">
-        <article class="about-lead-card who-intro-card">
-          <p>I'm <strong>Srinath Potharaju</strong>, a <strong>Full-Stack Developer</strong> and <strong>Cybersecurity
-              &amp; Ethical Hacking Enthusiast</strong> based in <strong>Hyderabad, Telangana, India</strong>. I build
-            scalable, secure, and production-ready web and backend applications with clean architectures and seamless
-            user experiences.</p>
-          <p>My core technical skillset spans <strong>JavaScript, React, Node.js, Express.js, MongoDB, MERN Stack,
-              Python, Go, Cybersecurity, Ethical Hacking, Artificial Intelligence, Backend Engineering, Cloud Computing,
-              and RESTful APIs.</strong></p>
-          <p>Beyond building applications, I continuously practice secure coding, explore modern cloud and AI systems,
-            and engineer reliable software that solves real-world challenges.</p>
-          <div class="about-badge-bar">
-            <span class="about-tag green"><span>⚡</span> Full-Stack</span>
-            <span class="about-tag cyan"><span>🛡️</span> Cybersecurity</span>
-            <span class="about-tag purple"><span>🤖</span> AI Systems</span>
-            <span class="about-tag amber"><span>☁️</span> Cloud Architecture</span>
-          </div>
-        </article>
-      </div>
-      <div class="who-competencies-column">
-        <div class="about-stats">
-          <div class="stat-card who-stat-card">
-            <div class="stat-num who-count" data-count="40" data-suffix="+">40+</div>
-            <div class="stat-lbl">Projects Built</div>
-          </div>
-          <div class="stat-card who-stat-card">
-            <div class="stat-num who-count" data-count="300" data-suffix="+">300+</div>
-            <div class="stat-lbl">DSA Problems Solved</div>
-          </div>
-          <div class="stat-card who-stat-card">
-            <div class="stat-num who-count" data-count="5" data-suffix="+">5+</div>
-            <div class="stat-lbl" title="Four internships and one internship offer">Internships / Roles</div>
-          </div>
-        </div>
-
-      </div>
+    <!-- Subtle organic pastel wave background matching reference -->
+    <div class="ab-bg-waves" aria-hidden="true">
+      <svg class="ab-wave-tl" viewBox="0 0 420 260" fill="none">
+        <path d="M-20 -10H330C270 60 220 35 160 110C110 172 60 225 -20 240V-10Z" fill="#E9E4FF" opacity="0.85"/>
+      </svg>
+      <svg class="ab-wave-tr" viewBox="0 0 520 420" fill="none">
+        <path d="M540 0V420H180C120 355 210 280 265 210C330 128 310 58 430 0H540Z" fill="#E2ECFF" opacity="0.82"/>
+      </svg>
+      <svg class="ab-wave-br" viewBox="0 0 360 220" fill="none">
+        <path d="M370 230H0C80 185 115 115 215 95C285 81 330 40 370 0V230Z" fill="#FFE6EE" opacity="0.8"/>
+      </svg>
     </div>
 
-    <!-- Value Add Cards for Opportunities -->
-    <div class="value-title-wrap who-value-heading">
-      <h3>Direct Value I Add to Engineering Teams</h3>
-    </div>
-    <div class="value-grid">
-      <div class="value-card">
-        <div class="value-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-            <line x1="12" y1="2" x2="12" y2="22"></line>
+    <div class="ab-shell">
+      <header class="ab-header">
+        <span class="ab-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+          About Me
+        </span>
+        <div class="ab-title-wrap">
+          <h2 id="about-heading" class="ab-title">Who <span>I Am</span></h2>
+          <svg class="ab-title-sparks" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M6 12L11 3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M12 16L22 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14 22L24 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </div>
-        <h4>Clean Architecture & Solid APIs</h4>
-        <p>I build modular backend systems using patterns like MVVM, clean architectures, and secure RESTful APIs,
-          prioritizing longevity and ease of scale.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-          </svg>
+        <p class="ab-subtitle">Full-Stack Developer, Cybersecurity Enthusiast and Problem Solver.</p>
+        <span class="ab-rule" aria-hidden="true"></span>
+      </header>
+
+      <div class="ab-main-grid">
+        <!-- LEFT COLUMN: PERSONAL PROFILE CARD -->
+        <aside class="ab-profile-card" aria-label="Srinath Potharaju profile">
+          <div class="ab-portrait-stage">
+            <span class="ab-portrait-blob-pink" aria-hidden="true"></span>
+            <div class="ab-portrait-blob-lavender">
+              <img src="https://res.cloudinary.com/dfeyi8eom/image/upload/WhatsApp_Image_2026-12-03_at_19.53.06_na9t4z.jpg"
+                alt="Srinath Potharaju" class="ab-portrait-img" width="214" height="232" loading="lazy" decoding="async">
+            </div>
+            <svg class="ab-portrait-arc" viewBox="0 0 222 238" fill="none" aria-hidden="true">
+              <path d="M196 108C204 168 164 226 104 230C62 233 24 208 14 172" stroke="#FF4B45" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <svg class="ab-portrait-sparks" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M8 14L13 4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M14 18L24 12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M16 24L27 23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <h3 class="ab-profile-name">Srinath Potharaju</h3>
+          <span class="ab-role-pill">Full-Stack Developer</span>
+
+          <div class="ab-meta-list">
+            <div class="ab-meta-row">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"></path>
+              </svg>
+              <span>Hyderabad, Telangana, India</span>
+            </div>
+            <div class="ab-meta-row">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 14L5 13.18V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82L12 17Z"></path>
+              </svg>
+              <span>B.Tech CSE (2023 – 2027)</span>
+            </div>
+          </div>
+
+          <div class="ab-social-row" role="group" aria-label="Profile and contact links">
+            <a class="ab-social-btn" href="https://github.com/sriinathh" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 1.94 3.85 1.47.1-.71.39-1.2.7-1.48-2.48-.28-5.08-1.24-5.08-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.6 5.25-5.09 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"></path>
+              </svg>
+            </a>
+            <a class="ab-social-btn" href="https://www.linkedin.com/in/srinath-potharaju/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+              </svg>
+            </a>
+            <a class="ab-social-btn" href="https://wa.me/919705149936?text=Hi%20Srinath,%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path>
+                <path d="M9.5 9.5c.3 1.8 2.2 3.8 4 4.3l1.1-1.1a.6.6 0 0 1 .7-.1l1.6.7a.6.6 0 0 1 .3.7c-.2 1-.9 1.7-1.9 1.8-2.8.1-6.5-3.4-6.9-6.5-.1-1 .5-1.7 1.4-2a.6.6 0 0 1 .7.3l.6 1.5a.6.6 0 0 1-.1.7l-.5.5Z"></path>
+              </svg>
+            </a>
+            <a class="ab-social-btn" href="mailto:sri.nxth@yahoo.com" title="Email (sri.nxth@yahoo.com)" aria-label="Email Srinath">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+            </a>
+            <a class="ab-social-btn" href="tel:+919705149936" title="Call (+91 97051 49936)" aria-label="Call Srinath">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"></path>
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: OPEN INTRO + LAPTOP ART + 4 COMPACT STAT CARDS + 4 FOCUS CARDS -->
+        <div class="ab-right-col">
+          <div class="ab-intro-row">
+            <div class="ab-intro-copy">
+              <p>I'm <strong>Srinath Potharaju</strong>, a Computer Science student at MLR Institute of Technology and developer based in Hyderabad, India. I enjoy building scalable, secure, and production-ready applications with clean architecture and seamless user experiences.</p>
+              <p>My interests span <strong>full-stack development, backend engineering, cybersecurity, artificial intelligence, cloud computing</strong>, and modern software architecture.</p>
+            </div>
+            <div class="ab-laptop-scene" aria-hidden="true">
+              <span class="ab-lap-chip is-top">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                Secure APIs
+              </span>
+              <div class="ab-laptop-lid">
+                <span class="ab-laptop-cam"></span>
+                <div class="ab-laptop-screen">
+                  <div class="ab-screen-bar">
+                    <i></i><i></i><i></i>
+                    <span>srinath.dev</span>
+                  </div>
+                  <div class="ab-screen-code">
+                    <div><span class="c-kw">const</span> <span class="c-fn">dev</span> = {</div>
+                    <div>&nbsp;&nbsp;<span class="c-key">role</span>: <span class="c-str">'Full-Stack'</span>,</div>
+                    <div>&nbsp;&nbsp;<span class="c-key">focus</span>: <span class="c-str">'Security &amp; AI'</span>,</div>
+                    <div>&nbsp;&nbsp;<span class="c-key">stack</span>: <span class="c-str">'MERN · Go · Py'</span>,</div>
+                    <div>&nbsp;&nbsp;<span class="c-key">city</span>: <span class="c-str">'Hyderabad'</span></div>
+                    <div>};</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ab-laptop-base"><span class="ab-laptop-notch"></span></div>
+              <div class="ab-laptop-shadow"></div>
+              <span class="ab-lap-chip is-bottom">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                40+ Projects
+              </span>
+            </div>
+          </div>
+
+          <!-- 4 HORIZONTAL COMPACT PASTEL STAT CARDS (100% VERIFIED DATA) -->
+          <div class="ab-stats-grid" aria-label="Verified highlights">
+            <div class="ab-stat-card is-pink">
+              <span class="ab-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 7 3 12 8 17"></polyline>
+                  <polyline points="16 7 21 12 16 17"></polyline>
+                  <line x1="14" y1="4" x2="10" y2="20"></line>
+                </svg>
+              </span>
+              <div class="ab-stat-copy">
+                <strong class="ab-stat-value who-count" data-count="40" data-suffix="+">40+</strong>
+                <span class="ab-stat-label">Projects Built</span>
+              </div>
+            </div>
+
+            <div class="ab-stat-card is-blue">
+              <span class="ab-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                  <path d="M16 8l5-5M17 3h4v4"></path>
+                </svg>
+              </span>
+              <div class="ab-stat-copy">
+                <strong class="ab-stat-value who-count" data-count="300" data-suffix="+">300+</strong>
+                <span class="ab-stat-label">DSA Problems Solved</span>
+              </div>
+            </div>
+
+            <div class="ab-stat-card is-purple">
+              <span class="ab-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2.5"></rect>
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                  <path d="M2 12h20"></path>
+                </svg>
+              </span>
+              <div class="ab-stat-copy">
+                <strong class="ab-stat-value who-count" data-count="5" data-suffix="+">5+</strong>
+                <span class="ab-stat-label" title="Four internships and one internship offer">Internships / Roles</span>
+              </div>
+            </div>
+
+            <div class="ab-stat-card is-peach">
+              <span class="ab-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1a4 4 0 0 0 4 4h.2A5 5 0 0 0 11 15.9V19H8v2h8v-2h-3v-3.1A5 5 0 0 0 16.8 12H17a4 4 0 0 0 4-4V7a2 2 0 0 0-2-2ZM5 8V7h2v3a2 2 0 0 1-2-2Zm14 0a2 2 0 0 1-2 2V7h2v1Z"></path>
+                </svg>
+              </span>
+              <div class="ab-stat-copy">
+                <strong class="ab-stat-value">4th Year</strong>
+                <span class="ab-stat-label">B.Tech CSE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MY FOCUS AREAS -->
+          <div class="ab-focus-section">
+            <div class="ab-focus-head">
+              <span class="ab-focus-dash" aria-hidden="true"></span>
+              <h3 class="ab-focus-title">My Focus Areas</h3>
+              <span class="ab-focus-line" aria-hidden="true"></span>
+              <a class="ab-work-link" href="#projects">View My Work &rarr;</a>
+            </div>
+
+            <div class="ab-focus-grid">
+              <article class="ab-focus-card is-pink">
+                <div class="ab-focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="8 7 3 12 8 17"></polyline>
+                    <polyline points="16 7 21 12 16 17"></polyline>
+                    <line x1="14" y1="4" x2="10" y2="20"></line>
+                  </svg>
+                </div>
+                <h4>Clean Architecture &amp; Solid APIs</h4>
+                <p>Designing modular, scalable and maintainable systems with best practices.</p>
+              </article>
+
+              <article class="ab-focus-card is-blue">
+                <div class="ab-focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"></path>
+                  </svg>
+                </div>
+                <h4>High-Performance Applications</h4>
+                <p>Building optimized, efficient and responsive applications for real-world use.</p>
+              </article>
+
+              <article class="ab-focus-card is-purple">
+                <div class="ab-focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                  </svg>
+                </div>
+                <h4>Full Stack &amp; Cloud Delivery</h4>
+                <p>End-to-end development and deployment using modern cloud platforms.</p>
+              </article>
+
+              <article class="ab-focus-card is-peach">
+                <div class="ab-focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2Zm7 12 .9 2.6L22.5 17.5l-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9L19 14ZM6 15l.7 1.8 1.8.7-1.8.7L6 20l-.7-1.8-1.8-.7 1.8-.7L6 15Z"></path>
+                  </svg>
+                </div>
+                <h4>Continuous Innovation &amp; AI</h4>
+                <p>Exploring AI/ML, automation and emerging technologies to solve real problems.</p>
+              </article>
+            </div>
+          </div>
         </div>
-        <h4>High-Performance Apps</h4>
-        <p>Experienced in crafting optimized Android apps using Kotlin/Java and high-speed web applications with clean
-          user experience flows.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-            </path>
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-          </svg>
-        </div>
-        <h4>Full Stack & Cloud Delivery</h4>
-        <p>Deploying full-stack applications with secure Express/Node.js backends and cloud services such as AWS,
-          Firebase, Render and Vercel.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M12 16v-4"></path>
-            <path d="M12 8h.01"></path>
-          </svg>
-        </div>
-        <h4>Continuous Innovation & AI</h4>
-        <p>Building and integrating agentic LLM solutions, automated web scrapers and modern software patterns.</p>
       </div>
     </div>
   </section>
@@ -21347,206 +21468,286 @@
   <!-- EDUCATION & EXPERIENCE -->
   <section id="experience" class="reveal" aria-labelledby="experience-heading">
     <div class="experience-shell">
-      <header class="experience-section-header">
-        <div class="section-label">02 — Education &amp; Experience</div>
-        <h2 class="section-title" id="experience-heading">Education <span class="journey-title-accent">&amp;
-            Internship Experience</span></h2>
-        <p class="experience-intro">Academic foundations, a growing technical toolkit, and hands-on industry experience.</p>
+      <header class="edu-header">
+        <span class="edu-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 14L5 13.18V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82L12 17Z"></path>
+          </svg>
+          Education
+        </span>
+        <h2 class="edu-title" id="experience-heading">Academic <span>Background</span></h2>
+        <p class="edu-subtitle">My academic journey, institutional experience, and the core knowledge that shapes my tech career.</p>
+        <span class="edu-rule" aria-hidden="true"></span>
       </header>
 
-      <article class="academic-profile" aria-labelledby="academic-profile-title">
-        <header class="academic-profile-heading">
-          <div>
-            <span class="academic-eyebrow">ACADEMIC PROFILE</span>
-            <h3 id="academic-profile-title">A foundation for what comes next</h3>
-          </div>
-          <span class="academic-period-badge">2023 — 2027</span>
-        </header>
-
-        <div class="academic-profile-grid">
-          <div class="academic-overview">
-            <div class="academic-identity">
-              <div class="academic-identity-copy">
-                <div class="academic-brand">
-                  <img class="college-logo" src="https://mlrit.ac.in/vectors/mlrit-logo-colorful.svg"
-                    alt="MLR Institute of Technology logo" width="48" height="48" loading="lazy" decoding="async">
-                  <span>Academic overview</span>
-                </div>
-                <h4>MLR Institute of Technology <span>(MLRIT)</span></h4>
-                <p class="academic-location">Dundigal, Hyderabad, Telangana</p>
+      <article class="edu-bento" aria-labelledby="academic-profile-title">
+        <!-- ROW 1: MLRIT CAMPUS PHOTO CARD + CURRENT EDUCATION CARD -->
+        <div class="edu-row-top">
+          <div class="edu-campus-card">
+            <img class="edu-campus-img" src="./assets/mlrit-campus-banner.jpg"
+              alt="MLR Institute of Technology modern campus architecture" width="640" height="360" loading="lazy" decoding="async">
+            <div class="edu-campus-scrim" aria-hidden="true"></div>
+            <div class="edu-campus-brand">
+              <img src="https://mlrit.ac.in/vectors/mlrit-logo-colorful.svg"
+                alt="MLR Institute of Technology logo" width="38" height="38" loading="lazy" decoding="async">
+              <div class="edu-campus-brand-copy">
+                <strong>MLRIT</strong>
+                <span>MLR Institute of Technology</span>
               </div>
-              <div class="academic-illustration" aria-hidden="true">
-                <svg viewBox="0 0 240 180" fill="none">
-                  <defs>
-                    <linearGradient id="academicCap" x1="42" y1="45" x2="196" y2="123" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#00D9FF" />
-                      <stop offset="1" stop-color="#8055E8" />
-                    </linearGradient>
-                    <linearGradient id="academicBook" x1="64" y1="113" x2="175" y2="164" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#287BFF" />
-                      <stop offset="1" stop-color="#00D9FF" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M28 151c42-20 138-20 184 0" stroke="#31527F" stroke-width="2" stroke-linecap="round" />
-                  <path d="M43 143c37-15 118-15 155 0v14c-39-14-116-14-155 0v-14Z" fill="#152B4D" stroke="#496B9C" stroke-width="2" />
-                  <path d="M51 135c34-12 103-12 137 0v9c-34-11-103-11-137 0v-9Z" fill="#1B3B69" stroke="url(#academicBook)" stroke-width="2" />
-                  <path d="m120 37 83 35-83 35-83-35 83-35Z" fill="url(#academicCap)" fill-opacity=".22" stroke="url(#academicCap)" stroke-width="3" stroke-linejoin="round" />
-                  <path d="M73 87v25c25 19 69 19 94 0V87" fill="#112849" stroke="url(#academicCap)" stroke-width="3" stroke-linejoin="round" />
-                  <path d="M203 72v37" stroke="#FF9D32" stroke-width="3" stroke-linecap="round" />
-                  <circle cx="203" cy="112" r="5" fill="#FF9D32" />
-                  <circle cx="53" cy="46" r="3" fill="#00D9FF" />
-                  <circle cx="189" cy="34" r="2.5" fill="#A855F7" />
-                  <path d="M40 32h20M50 22v20M184 50h15M191.5 42.5v15" stroke="#466B9B" stroke-width="1.5" stroke-linecap="round" />
+            </div>
+            <a class="edu-campus-ext" href="https://mlrit.ac.in/" target="_blank" rel="noopener noreferrer"
+              title="Visit MLRIT official website" aria-label="Visit MLR Institute of Technology website">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+            <span class="edu-campus-loc">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"></path>
+              </svg>
+              Dundigal, Hyderabad, Telangana
+            </span>
+          </div>
+
+          <div class="edu-card edu-current-card">
+            <div class="edu-current-copy">
+              <span class="edu-cur-pill">Current Education</span>
+              <h3 id="academic-profile-title">B.Tech in Computer Science &amp; Engineering</h3>
+              <div class="edu-college-line">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 21h18M4 10h16M5 6l7-3 7 3M6 10v11M10 10v11M14 10v11M18 10v11"></path>
                 </svg>
+                <span>MLR Institute of Technology (MLRIT)</span>
               </div>
+              <div class="edu-chip-row">
+                <span class="edu-meta-pill is-pink">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  2023 – 2027
+                </span>
+                <span class="edu-meta-pill is-purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                  4th Year
+                </span>
+                <span class="edu-meta-pill is-mint">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                  CGPA: 7.80 / 10
+                </span>
+              </div>
+              <p class="edu-current-desc">Pursuing a Bachelor's degree in Computer Science &amp; Engineering, with a strong focus on software development, system design, cybersecurity, and emerging technologies.</p>
             </div>
 
-            <dl class="academic-facts">
-              <div>
-                <dt>Degree</dt>
-                <dd>B.Tech</dd>
-              </div>
-              <div>
-                <dt>Branch</dt>
-                <dd>Computer Science and Engineering</dd>
-              </div>
-              <div>
-                <dt>Academic period</dt>
-                <dd>2023–2027</dd>
-              </div>
-              <div>
-                <dt>Current status</dt>
-                <dd>4th Year · 2026–27</dd>
-              </div>
-            </dl>
+            <div class="edu-cap-art" aria-hidden="true">
+              <svg viewBox="0 0 180 164" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="edCapTop" x1="25" y1="18" x2="150" y2="75" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6366F1"/><stop offset="1" stop-color="#3B48A8"/>
+                  </linearGradient>
+                  <linearGradient id="edBookBlue" x1="34" y1="106" x2="146" y2="152" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#7C3AED"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                  <linearGradient id="edBookOrange" x1="40" y1="80" x2="140" y2="118" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FBBF24"/><stop offset="1" stop-color="#F97316"/>
+                  </linearGradient>
+                </defs>
+                <!-- Soft sparks -->
+                <path d="M138 22l5-10M146 28l11-5M148 36l11 2" stroke="#FF4B45" stroke-width="3" stroke-linecap="round"/>
+                <!-- Subtle laurel sprigs -->
+                <path d="M32 138c-14-14-16-36-7-52M22 108c6-1 10 3 11 9M25 124c7 0 11 4 12 10" stroke="#818CF8" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+                <path d="M148 138c14-14 16-36 7-52M158 108c-6-1-10 3-11 9M155 124c-7 0-11 4-12 10" stroke="#818CF8" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+                <!-- Floor shadow -->
+                <ellipse cx="90" cy="149" rx="54" ry="8" fill="#6366F1" opacity="0.16"/>
+                <!-- Bottom purple book -->
+                <path d="M34 118l56-20 56 20-56 22-56-22Z" fill="url(#edBookBlue)"/>
+                <path d="M34 118v15l56 22v-15l-56-22Z" fill="#4338CA"/>
+                <path d="M90 140v15l56-22v-15l-56 22Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+                <!-- Top orange book -->
+                <path d="M40 94l50-18 50 18-50 20-50-20Z" fill="url(#edBookOrange)"/>
+                <path d="M40 94v13l50 20v-13L40 94Z" fill="#EA580C"/>
+                <path d="M90 114v13l50-20V94l-50 20Z" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+                <!-- Graduation cap -->
+                <path d="M61 62v17c17 12 41 12 58 0V62" fill="#312E81"/>
+                <path d="M32 50l58-22 58 22-58 24-58-24Z" fill="url(#edCapTop)"/>
+                <path d="M90 50l34 11v24" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="90" cy="50" r="4" fill="#FBBF24"/>
+                <path d="M120 85h8l1.5 11h-11L120 85Z" fill="#F59E0B"/>
+              </svg>
+            </div>
+          </div>
+        </div>
 
-            <div class="academic-highlights-grid" aria-label="Academic highlights">
-              <div class="academic-highlight">
-                <strong class="academic-highlight-value" data-count-target="7.8" data-count-decimals="2"
-                  data-count-suffix="">7.80</strong>
-                <span>Current CGPA <small>/ 10</small></span>
+        <!-- ROW 2: ACADEMIC HIGHLIGHTS (2x2) + RELEVANT COURSEWORK (4x2) -->
+        <div class="edu-row-mid">
+          <div class="edu-card edu-panel">
+            <h4 class="edu-panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v6a6 6 0 0 1-12 0V4zM12 16v4M8 20h8"></path>
+              </svg>
+              Academic Highlights
+            </h4>
+            <div class="edu-highlights-grid">
+              <div class="edu-hl-tile is-pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <div class="edu-hl-copy">
+                  <strong><span data-count-target="7.8" data-count-decimals="2" data-count-suffix="">7.80</span> / 10</strong>
+                  <span>Current CGPA</span>
+                </div>
               </div>
-              <div class="academic-highlight">
-                <strong class="academic-highlight-value" data-count-target="4" data-count-decimals="0"
-                  data-count-suffix="th">4th</strong>
-                <span>Year of study</span>
+              <div class="edu-hl-tile is-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <div class="edu-hl-copy">
+                  <strong>4th Year</strong>
+                  <span>(2026 – 27)</span>
+                </div>
               </div>
-              <div class="academic-highlight">
-                <strong class="academic-highlight-value">2027</strong>
-                <span>Expected graduation</span>
+              <div class="edu-hl-tile is-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <div class="edu-hl-copy">
+                  <strong>2023 – 2027</strong>
+                  <span>B.Tech Duration</span>
+                </div>
+              </div>
+              <div class="edu-hl-tile is-mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+                <div class="edu-hl-copy">
+                  <strong>MLRIT</strong>
+                  <span>Dundigal</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="academic-detail">
-            <section class="academic-block academic-coursework-block" aria-labelledby="coursework-heading">
-              <div class="academic-block-heading">
-                <span class="academic-block-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" />
-                    <path d="M4 6v16M8 7h8M8 11h7" />
-                  </svg>
-                </span>
-                <div>
-                  <h4 id="coursework-heading">Relevant coursework</h4>
-                  <p>Select a topic to highlight it.</p>
-                </div>
-              </div>
-              <div class="academic-coursework" aria-label="Relevant coursework">
-                <button class="academic-course-badge" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 3h8M4 8h5M4 13h8M2 4v8M14 6v4" /></svg>
-                  <span>Data Structures &amp; Algorithms</span>
-                </button>
-                <button class="academic-course-badge" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" /><path d="M5 6h6M5 9h3M6 13v1M10 13v1" /></svg>
-                  <span>Operating Systems</span>
-                </button>
-                <button class="academic-course-badge" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><ellipse cx="8" cy="4" rx="5.5" ry="2" /><path d="M2.5 4v4c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4M2.5 8v4c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V8" /></svg>
-                  <span>Database Management Systems</span>
-                </button>
-                <button class="academic-course-badge" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="3" cy="8" r="1.5" /><circle cx="13" cy="4" r="1.5" /><circle cx="13" cy="12" r="1.5" /><path d="m4.5 7.5 7-3M4.5 8.5l7 3" /></svg>
-                  <span>Computer Networks</span>
-                </button>
-                <button class="academic-course-badge" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.5 3.5L13 7l-3.5 1.5L8 12 6.5 8.5 3 7l3.5-1.5L8 2ZM12.5 10.5l.7 1.4 1.3.6-1.3.6-.7 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z" /></svg>
-                  <span>Artificial Intelligence</span>
-                </button>
-                <button class="academic-course-badge" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="3" cy="12" r="1.5" /><circle cx="8" cy="4" r="1.5" /><circle cx="13" cy="9" r="1.5" /><path d="m4 10.7 3.2-5.4M9.4 5l2.7 2.7M4.5 12h7" /></svg>
-                  <span>Machine Learning</span>
-                </button>
-                <button class="academic-course-badge" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 5 2.5L8 7 3 4.5 8 2Z" /><path d="m3 7.5 5 2.5 5-2.5M3 10.5 8 13l5-2.5" /></svg>
-                  <span>Deep Learning</span>
-                </button>
-                <button class="academic-course-badge" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 4-3 4 3 4M10.5 4l3 4-3 4M9 3 7 13" /></svg>
-                  <span>Compiler Design</span>
-                </button>
-                <button class="academic-course-badge" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="4" rx="1" /><rect x="2" y="9.5" width="12" height="4" rx="1" /><path d="M4.5 4.5h.01M4.5 11.5h.01M7 4.5h5M7 11.5h5" /></svg>
-                  <span>Distributed Systems</span>
-                </button>
-              </div>
-              <p class="coursework-selection" aria-live="polite">No topic selected</p>
-            </section>
+          <div class="edu-card edu-panel">
+            <div class="edu-panel-head">
+              <h4 class="edu-panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                Relevant Coursework &amp; Learning
+              </h4>
+              <p class="coursework-selection" aria-live="polite">Click a topic</p>
+            </div>
+            <div class="edu-courses-grid" aria-label="Relevant coursework">
+              <button class="academic-course-badge is-pink" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 7 3 12 8 17"></polyline><polyline points="16 7 21 12 16 17"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
+                <span>Data Structures &amp; Algorithms</span>
+              </button>
+              <button class="academic-course-badge is-blue" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <span>Operating Systems</span>
+              </button>
+              <button class="academic-course-badge is-purple" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
+                <span>Database Management</span>
+              </button>
+              <button class="academic-course-badge is-mint" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"></circle><circle cx="5" cy="18" r="2.2"></circle><circle cx="19" cy="18" r="2.2"></circle><path d="m10.5 6.8-4 9.2m7-9.2 4 9.2M7.2 18h9.6"></path></svg>
+                <span>Computer Networks</span>
+              </button>
+              <button class="academic-course-badge is-peach" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"></path></svg>
+                <span>Software Engineering</span>
+              </button>
+              <button class="academic-course-badge is-purple" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-5.8 1.1A3.5 3.5 0 0 0 4 10.7a3 3 0 0 0 1 5.8A3 3 0 0 0 12 19M12 3a3 3 0 0 1 5.8 1.1 3.5 3.5 0 0 1 2.2 6.6 3 3 0 0 1-1 5.8A3 3 0 0 1 12 19M12 3v18"></path></svg>
+                <span>Artificial Intelligence</span>
+              </button>
+              <button class="academic-course-badge is-blue" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+                <span>Cloud Computing</span>
+              </button>
+              <button class="academic-course-badge is-pink" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m12 8 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"></path></svg>
+                <span>Cyber Security</span>
+              </button>
+            </div>
+          </div>
+        </div>
 
-            <section class="academic-block foundation-block" aria-labelledby="foundation-heading">
-              <div class="academic-block-heading">
-                <span class="academic-block-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m12 3 9 5-9 5-9-5 9-5Z" />
-                    <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
-                  </svg>
-                </span>
-                <div>
-                  <h4 id="foundation-heading">Technical academic foundation</h4>
-                  <p>Core areas reflected in coursework and development experience.</p>
-                </div>
-              </div>
-              <div class="foundation-grid">
-                <article class="foundation-card">
-                  <span class="foundation-index">01</span>
-                  <h5>Programming &amp; Problem Solving</h5>
-                  <p>Data structures and algorithms, with JavaScript, Python, and Go.</p>
-                </article>
-                <article class="foundation-card">
-                  <span class="foundation-index">02</span>
-                  <h5>Computer Science Fundamentals</h5>
-                  <p>Operating systems, databases, networks, compilers, and distributed systems.</p>
-                </article>
-                <article class="foundation-card">
-                  <span class="foundation-index">03</span>
-                  <h5>Artificial Intelligence &amp; Machine Learning</h5>
-                  <p>AI, machine learning, and deep-learning coursework.</p>
-                </article>
-                <article class="foundation-card">
-                  <span class="foundation-index">04</span>
-                  <h5>Software Engineering &amp; Development</h5>
-                  <p>Full-stack development through listed projects and internship experience.</p>
-                </article>
-              </div>
-            </section>
+        <!-- ROW 3: MY EDUCATION TIMELINE (FULL WIDTH) -->
+        <div class="edu-card edu-timeline-card">
+          <div class="edu-panel-head">
+            <h4 class="edu-panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="5" r="2"></circle><circle cx="18" cy="19" r="2"></circle><path d="M6 7v10a2 2 0 0 0 2 2h8M6 12h12"></path>
+              </svg>
+              My Education Timeline
+            </h4>
+            <span class="edu-tl-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+              </svg>
+              Key Academic Milestones
+            </span>
           </div>
 
-          <section class="learning-journey" aria-labelledby="learning-journey-heading">
-            <div class="learning-journey-heading">
-              <div>
-                <span class="academic-eyebrow">2023 — 2027</span>
-                <h4 id="learning-journey-heading">Learning journey</h4>
-              </div>
-              <p>Broad academic milestones</p>
-            </div>
-            <ol class="academic-timeline">
-              <li><time datetime="2023">2023</time><span>Started B.Tech CSE</span></li>
-              <li><time datetime="2024">2024</time><span>Strengthened programming fundamentals</span></li>
-              <li><time datetime="2025">2025</time><span>Focused on projects and technical development</span></li>
-              <li><time datetime="2026">2026</time><span>Advanced development and internship experience</span></li>
-              <li><time datetime="2027">2027</time><span>Expected graduation</span></li>
+          <div class="edu-tl-wrap">
+            <div class="edu-tl-line" aria-hidden="true"></div>
+            <ol class="edu-tl-list">
+              <li class="edu-tl-step">
+                <span class="edu-tl-dot" aria-hidden="true"></span>
+                <div class="edu-tl-year-row">
+                  <span class="edu-tl-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 14L5 13.18V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82L12 17Z"></path></svg>
+                  </span>
+                  <span class="edu-tl-year">2023</span>
+                </div>
+                <h5>Started B.Tech</h5>
+                <p>Joined MLRIT, CSE and began my engineering journey.</p>
+              </li>
+
+              <li class="edu-tl-step">
+                <span class="edu-tl-dot" aria-hidden="true"></span>
+                <div class="edu-tl-year-row">
+                  <span class="edu-tl-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"></polyline><polyline points="16 7 21 12 16 17"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
+                  </span>
+                  <span class="edu-tl-year">2024</span>
+                </div>
+                <h5>Built Foundations</h5>
+                <p>Strengthened core CS concepts and problem-solving skills.</p>
+              </li>
+
+              <li class="edu-tl-step">
+                <span class="edu-tl-dot" aria-hidden="true"></span>
+                <div class="edu-tl-year-row">
+                  <span class="edu-tl-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  </span>
+                  <span class="edu-tl-year">2025</span>
+                </div>
+                <h5>Projects &amp; Development</h5>
+                <p>Worked on real-world projects and explored AI/ML, cloud and security.</p>
+              </li>
+
+              <li class="edu-tl-step">
+                <span class="edu-tl-dot" aria-hidden="true"></span>
+                <div class="edu-tl-year-row">
+                  <span class="edu-tl-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                  </span>
+                  <span class="edu-tl-year">2026 – 2027</span>
+                </div>
+                <h5>Final Year &amp; Major Project</h5>
+                <p>Focusing on my major project, placements and career growth.</p>
+              </li>
             </ol>
-          </section>
+          </div>
         </div>
       </article>
 
@@ -21696,277 +21897,262 @@
   <section id="cybersecurity-projects" class="reveal" aria-labelledby="cyber-heading">
     <div class="cyber-bg-grid" aria-hidden="true"></div>
 
-    <div class="cyber-shell">
-      <!-- Top Hero Section -->
-      <header class="cyber-hero">
-        <div class="cyber-hero-copy">
+    <div class="cs-frame">
+      <!-- 1. HERO SECTION: LEFT INTRO + RIGHT ANIMATED KALI LINUX TERMINAL -->
+      <header class="cs-hero">
+        <div class="cs-hero-copy">
           <div class="cyber-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="m9 12 2 2 4-4" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" />
             </svg>
             <span>CYBERSECURITY PROJECTS</span>
           </div>
 
-          <h2 class="cyber-heading" id="cyber-heading">
-            <span>Cybersecurity</span>
-            <span class="cyber-heading-accent">&amp; Ethical Hacking</span>
+          <h2 class="cs-hero-title" id="cyber-heading">
+            Cybersecurity &amp;<br>
+            Ethical Hacking <span class="cs-title-accent">Projects</span>
           </h2>
 
-          <p class="cyber-subtitle">
+          <p class="cs-hero-desc">
             A collection of my hands-on cybersecurity, penetration testing, network analysis, vulnerability assessment
             and security automation projects using Kali Linux and modern security tools.
           </p>
-        </div>
 
-        <!-- Right-side Cybersecurity Illustration + Live Kali Terminal -->
-        <div class="cyber-hero-visual" aria-label="Kali Linux terminal simulation and cybersecurity illustration">
-          <img
-            class="cyber-illustration-img"
-            src="assets/cyber-hero-reference.png"
-            alt="Cybersecurity engineer illustration with Kali Linux emblem and laptop"
-            width="948"
-            height="315"
-            loading="eager"
-            decoding="async"
-          >
-
-          <div class="cyber-terminal-card" role="region" aria-label="Interactive Kali Linux workflow preview">
-            <div class="cyber-terminal-bar">
-              <span class="cyber-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="cyber-terminal-title" id="cyberTermTitle">srinath@kali: ~/VULNEXA</span>
-            </div>
-            <div class="cyber-terminal-body">
-              <div class="cyber-term-prompt">
-                  <span>srinath@kali:~$</span>
-                  <span class="cmd" id="cyberTermCmd"></span>
-                <span class="cyber-term-cursor" aria-hidden="true"></span>
-              </div>
-              <ul class="cyber-term-lines" id="cyberTermLines">
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Reconnaissance</span></li>
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Vulnerability Scan</span></li>
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Exploitation</span></li>
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Post Exploitation</span></li>
-                <li class="is-shown"><span class="cyber-term-check">&#10003;</span><span>Reporting</span></li>
-              </ul>
-            </div>
+          <div class="cs-hero-chips" role="group" aria-label="Quick focus categories">
+            <button type="button" class="cs-hero-chip" style="--hc-color:#2584F5" data-cs-hero-focus="Kali Linux">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Kali Linux</span>
+            </button>
+            <button type="button" class="cs-hero-chip" style="--hc-color:#7C3AED" data-cs-hero-focus="Penetration Testing">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              <span>Penetration Testing</span>
+            </button>
+            <button type="button" class="cs-hero-chip" style="--hc-color:#5636E9" data-cs-hero-focus="Vulnerability Assessment">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Vulnerability Analysis</span>
+            </button>
+            <button type="button" class="cs-hero-chip" style="--hc-color:#06B6D4" data-cs-hero-focus="Security Automation">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/></svg>
+              <span>Security Automation</span>
+            </button>
+            <button type="button" class="cs-hero-chip" style="--hc-color:#D97706" data-cs-hero-focus="CTF / Labs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v6a6 6 0 0 1-12 0V4zM12 16v4M8 20h8"/></svg>
+              <span>CTF / Labs</span>
+            </button>
           </div>
         </div>
 
-        <!-- 5 Focus Indicators in One Single Horizontal Row -->
-        <div class="cyber-indicators" aria-label="Primary security focus indicators">
-          <div class="cyber-indicator-pill">
-            <span class="cyber-indicator-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <polyline points="4 17 10 11 4 5" />
-                <line x1="12" y1="19" x2="20" y2="19" />
-              </svg>
-            </span>
-            <span class="cyber-indicator-copy"><strong>Kali Linux Lab Environment</strong></span>
+        <!-- Center: Kali Linux Dragon + Ethical Hacker Illustration -->
+        <div class="cs-hero-hacker" aria-hidden="true">
+          <img class="cs-hero-hacker-img" src="./assets/cyber-hacker-mascot.jpg"
+            alt="" width="360" height="270" loading="eager" decoding="async">
+        </div>
+
+        <!-- Premium Animated Kali Linux Terminal (cycles all 14 real project names) -->
+        <div class="cs-hero-term" role="region" aria-label="Animated Kali Linux project showcase terminal">
+          <div class="cs-term-bar">
+            <span class="cs-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cs-term-brand">SRINATH@KALI &mdash; SECURITY WORKSPACE</span>
+            <span class="cs-term-running"><i aria-hidden="true"></i>RUNNING</span>
           </div>
-          <div class="cyber-indicator-pill">
-            <span class="cyber-indicator-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <circle cx="12" cy="12" r="5" />
-                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-              </svg>
-            </span>
-            <span class="cyber-indicator-copy"><strong>Penetration Testing</strong></span>
-          </div>
-          <div class="cyber-indicator-pill">
-            <span class="cyber-indicator-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </span>
-            <span class="cyber-indicator-copy"><strong>Vulnerability Assessment</strong></span>
-          </div>
-          <div class="cyber-indicator-pill">
-            <span class="cyber-indicator-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </span>
-            <span class="cyber-indicator-copy"><strong>Security Automation</strong></span>
-          </div>
-          <div class="cyber-indicator-pill">
-            <span class="cyber-indicator-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M6 9H4a2 2 0 0 1-2-2V5h4" />
-                <path d="M18 9h2a2 2 0 0 0 2-2V5h-4" />
-                <path d="M6 4h12v6a6 6 0 0 1-12 0V4z" />
-                <path d="M12 16v4" />
-                <path d="M8 20h8" />
-              </svg>
-            </span>
-            <span class="cyber-indicator-copy"><strong>CTF / Labs</strong></span>
+          <div class="cs-term-screen" id="csHeroTermScreen" aria-live="polite"></div>
+          <div class="cs-term-foot">
+            <span class="cs-term-counter" id="csHeroTermCounter">01 / 14</span>
+            <span>Interactive workspace showcase</span>
+            <div class="cs-term-controls">
+              <button type="button" class="cs-term-btn" id="csHeroTermPause" aria-pressed="false">Pause</button>
+              <button type="button" class="cs-term-btn" id="csHeroTermNext">Next &rarr;</button>
+            </div>
           </div>
         </div>
       </header>
 
-      <!-- Main Workspace -->
-      <div class="cyber-workspace">
-        <!-- Left Sidebar: Focus Areas -->
-        <aside class="cyber-sidebar cyber-left-sidebar" aria-label="Cybersecurity focus areas">
-          <div class="cyber-panel cyber-focus-panel">
+      <!-- 2. MAIN TWO-COLUMN DASHBOARD (LEFT WHITE SIDEBAR | 3+3+3+3+2 PROJECT GRID) -->
+      <div class="cs-workspace">
+        <aside class="cs-sidebar" aria-label="Focus areas and security dashboard">
+          <div class="cyber-panel">
             <div class="cyber-panel-heading">
               <h3 class="cyber-panel-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="5" />
-                  <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
                 Focus Areas
               </h3>
             </div>
-            <div class="cyber-focus-list" id="cyberFocusList"></div>
-          </div>
-          <div class="cyber-panel cyber-lab-card">
-            <div class="cyber-lab-emblem" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
-                stroke-linejoin="round">
-                <polyline points="4 17 10 11 4 5" />
-                <line x1="12" y1="19" x2="20" y2="19" />
-              </svg>
-            </div>
-            <div class="cyber-lab-copy">
-              <strong><span class="cyber-lab-dot" aria-hidden="true"></span>Kali Linux Lab</strong>
-              <span>Primary Testing Environment</span>
-            </div>
+            <div class="cyber-focus-list" id="cyberFocusList" role="group" aria-label="Focus area filters"></div>
           </div>
 
-          <div class="cyber-panel cyber-dashboard-card">
-            <div class="cyber-dash-block">
-              <div class="cyber-panel-heading">
-                <h3 class="cyber-panel-title">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-                  </svg>
-                  Project Dashboard
-                </h3>
-                <span class="cyber-live-pill">Portfolio</span>
-              </div>
-              <div class="cyber-metrics-grid" id="cyberMetricsGrid"></div>
+          <button type="button" class="cs-kali-card" id="csKaliLabCard" aria-label="Open interactive Kali Linux terminal drawer">
+            <span class="cs-kali-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </span>
+            <span class="cs-kali-copy">
+              <strong>Kali Linux Lab</strong>
+              <span>My pentesting environment</span>
+            </span>
+            <span class="cs-kali-chevron" aria-hidden="true">&rsaquo;</span>
+          </button>
+
+          <div class="cyber-panel">
+            <div class="cyber-panel-heading">
+              <h3 class="cyber-panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Project Dashboard
+              </h3>
             </div>
-            <div class="cyber-dash-divider" aria-hidden="true"></div>
-            <div class="cyber-dash-block">
-              <h4 class="cyber-dash-subtitle">Tool Activity <span>Familiarity</span></h4>
-              <div class="cyber-tools-list" id="cyberToolsList"></div>
+            <div class="cyber-metrics-grid" id="cyberMetricsGrid"></div>
+          </div>
+
+          <div class="cyber-panel">
+            <div class="cyber-panel-heading">
+              <h3 class="cyber-panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Tool Activity
+              </h3>
             </div>
-            <div class="cyber-dash-divider" aria-hidden="true"></div>
-            <div class="cyber-dash-block">
-              <h4 class="cyber-dash-subtitle">Recent Activity <span>Timeline</span></h4>
-              <div class="cyber-activity-list" id="cyberActivityList"></div>
+            <div class="cyber-tools-list" id="cyberToolsList"></div>
+            <p class="cyber-dash-note">Illustrative hands-on familiarity, not measured scan telemetry.</p>
+          </div>
+
+          <div class="cyber-panel">
+            <div class="cyber-panel-heading">
+              <h3 class="cyber-panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                Recent Activity
+              </h3>
             </div>
+            <div class="cyber-activity-list" id="cyberActivityList"></div>
           </div>
         </aside>
 
-        <!-- Center Column: Filter Tabs + Search + 2-Column Project Cards -->
-        <div class="cyber-center">
+        <div class="cs-main-col">
+          <!-- Category Pills + Search + Grid/List Toggle -->
           <div class="cyber-toolbar">
-            <div class="cyber-filters-scroll" id="cyberFilterTabs" role="group"
-              aria-label="Filter cybersecurity projects"></div>
-            <div class="cyber-search-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <input type="search" id="cyberSearchInput" class="cyber-search-input" placeholder="Search projects..."
-                aria-label="Search cybersecurity projects">
-              <span class="cyber-search-kbd" id="cyberSearchKbd">Ctrl K</span>
-              <button type="button" class="cyber-search-clear" id="cyberSearchClear" aria-label="Clear search"
-                hidden>&times;</button>
+            <div class="cyber-filters-scroll" id="cyberFilterTabs" role="group" aria-label="Filter cybersecurity projects"></div>
+            <div class="cs-toolbar-right">
+              <div class="cyber-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="search" id="cyberSearchInput" class="cyber-search-input" placeholder="Search projects..." aria-label="Search cybersecurity projects">
+                <span class="cyber-search-kbd" id="cyberSearchKbd">Ctrl K</span>
+                <button type="button" class="cyber-search-clear" id="cyberSearchClear" aria-label="Clear search" hidden>&times;</button>
+              </div>
+              <div class="cs-view-toggle" role="group" aria-label="Switch project layout">
+                <button type="button" class="cs-view-btn is-active" data-cs-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </button>
+                <button type="button" class="cs-view-btn" data-cs-view="list" aria-pressed="false" aria-label="List view" title="List view">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </button>
+              </div>
             </div>
           </div>
 
           <div class="cyber-results-meta" id="cyberResultsMeta" aria-live="polite"></div>
 
+          <!-- 14 Project Cards (3+3+3+3 + 2 wide final cards) -->
           <div class="cyber-grid" id="cyberProjectGrid"></div>
+
+          <!-- Expanded Interactive Security Console & AI Security Assistant -->
+          <div class="cs-tools-drawer">
+            <details class="cs-accordion" id="csTermDrawer" open>
+              <summary>
+                <span class="cs-acc-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  Interactive Security Terminal
+                </span>
+                <span class="cs-acc-pill">KALI LAB</span>
+              </summary>
+              <div class="cs-accordion-body">
+                <section class="cyber-panel cyber-console-panel" aria-labelledby="cyber-console-title">
+                  <div class="cyber-console-heading">
+                    <div>
+                      <span class="cyber-console-status" aria-hidden="true"></span>
+                      <h3 id="cyber-console-title">Kali Linux Console</h3>
+                    </div>
+                    <span class="cyber-console-mode">SANDBOX</span>
+                  </div>
+                  <div class="cyber-console-screen" id="cyberTerminalOutput" role="log" aria-live="polite">
+                    <div><span class="cyber-console-prompt">srinath@kali</span><span class="cyber-console-dim">:</span><span class="cyber-console-path">~</span><span>$</span> <span>Welcome to Srinath Security Lab</span></div>
+                    <div class="cyber-console-muted">Type <span>help</span> or tap a command below &middot; safe browser sandbox.</div>
+                  </div>
+                  <div class="cs-quick-cmds" aria-label="Quick terminal commands">
+                    <button type="button" class="cs-qcmd-btn" data-cs-cmd="help">help</button>
+                    <button type="button" class="cs-qcmd-btn" data-cs-cmd="about">about</button>
+                    <button type="button" class="cs-qcmd-btn" data-cs-cmd="projects">projects</button>
+                    <button type="button" class="cs-qcmd-btn" data-cs-cmd="skills">skills</button>
+                    <button type="button" class="cs-qcmd-btn" data-cs-cmd="tools">tools</button>
+                    <button type="button" class="cs-qcmd-btn" data-cs-cmd="whoami">whoami</button>
+                    <button type="button" class="cs-qcmd-btn" data-cs-cmd="date">date</button>
+                  </div>
+                  <form class="cyber-console-form" id="cyberTerminalForm">
+                    <label class="cyber-console-input-wrap" for="cyberTerminalInput">
+                      <span class="cyber-console-prompt">srinath@kali</span><span class="cyber-console-dim">:</span><span class="cyber-console-path">~</span><span>$</span>
+                      <input id="cyberTerminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type command (e.g. projects)" aria-label="Terminal command">
+                    </label>
+                  </form>
+                  <div class="cyber-console-actions">
+                    <button type="button" id="cyberTerminalDemo">Run Tour</button>
+                    <button type="button" id="cyberTerminalExamples">Examples</button>
+                    <button type="button" id="cyberTerminalClear">Clear</button>
+                  </div>
+                </section>
+              </div>
+            </details>
+
+            <details class="cs-accordion" open>
+              <summary>
+                <span class="cs-acc-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2z"/></svg>
+                  AI Security Assistant
+                </span>
+                <span class="cs-acc-pill">ONLINE</span>
+              </summary>
+              <div class="cs-accordion-body">
+                <div class="cyber-assistant-chat" id="cyberAssistantChat" role="log" aria-live="polite">
+                  <div class="cyber-chat-message is-assistant"><strong>Assistant</strong><p>Ask me about any of my 14 cybersecurity projects, Kali Linux lab setup, OSINT, OWASP Top 10, or pentesting tools.</p></div>
+                </div>
+                <div class="cyber-suggested-questions" id="cyberSuggestedQuestions" aria-label="Suggested questions">
+                  <button type="button">What is VULNEXA?</button>
+                  <button type="button">Explain OSINT.</button>
+                  <button type="button">OWASP Top 10.</button>
+                  <button type="button">Kali Linux setup?</button>
+                  <button type="button">PhishGuard-AI</button>
+                  <button type="button">SENTRIX</button>
+                  <button type="button">NOCTRYX</button>
+                  <button type="button">Best pentest tools?</button>
+                </div>
+                <form class="cyber-assistant-form" id="cyberAssistantForm">
+                  <input id="cyberAssistantInput" type="text" placeholder="Ask about a project or security topic..." aria-label="Ask the AI security assistant">
+                  <button type="submit" aria-label="Send message">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </button>
+                </form>
+                <div class="cs-ai-foot">
+                  <span>Answers grounded in portfolio data</span>
+                  <button type="button" id="cyberAssistantClear">Clear chat</button>
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
-
-        <!-- Right Column: Security Terminal + AI Security Assistant -->
-        <aside class="cyber-sidebar cyber-right-sidebar" aria-label="Security tools">
-          <section class="cyber-panel cyber-console-panel" aria-labelledby="cyber-console-title">
-            <div class="cyber-console-heading">
-              <div>
-                <span class="cyber-console-status" aria-hidden="true"></span>
-                <h3 id="cyber-console-title">Security Terminal</h3>
-              </div>
-              <span class="cyber-console-mode">DEMO</span>
-            </div>
-            <div class="cyber-console-screen" id="cyberTerminalOutput" role="log" aria-live="polite">
-              <div><span class="cyber-console-prompt">srinath@kali</span><span class="cyber-console-dim">:</span><span class="cyber-console-path">~</span><span>$</span> <span>Welcome to Srinath Security Lab</span></div>
-              <div class="cyber-console-muted">Type <span>help</span> or run the demo.</div>
-            </div>
-            <form class="cyber-console-form" id="cyberTerminalForm">
-              <label class="cyber-console-input-wrap" for="cyberTerminalInput">
-                <span class="cyber-console-prompt">srinath@kali</span><span class="cyber-console-dim">:</span><span class="cyber-console-path">~</span><span>$</span>
-                <input id="cyberTerminalInput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command">
-              </label>
-            </form>
-            <div class="cyber-console-actions">
-              <button type="button" id="cyberTerminalDemo">Run Demo</button>
-              <button type="button" id="cyberTerminalExamples">Examples</button>
-              <button type="button" id="cyberTerminalClear">Clear</button>
-            </div>
-          </section>
-
-          <section class="cyber-panel cyber-assistant-panel" aria-labelledby="cyber-assistant-title">
-            <div class="cyber-assistant-heading">
-              <div class="cyber-assistant-avatar" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
-              </div>
-              <div>
-                <h3 id="cyber-assistant-title">AI Security Assistant</h3>
-                <span><i aria-hidden="true"></i> Local demo online</span>
-              </div>
-              <button type="button" id="cyberAssistantClear" aria-label="Clear chat" title="Clear chat">&times;</button>
-            </div>
-            <div class="cyber-assistant-chat" id="cyberAssistantChat" role="log" aria-live="polite">
-              <div class="cyber-chat-message is-assistant"><strong>Assistant</strong><p>Ask me about my projects, Kali Linux, OSINT, or OWASP security topics.</p></div>
-            </div>
-            <div class="cyber-suggested-questions" id="cyberSuggestedQuestions" aria-label="Suggested questions">
-              <button type="button">What is VULNEXA?</button>
-              <button type="button">Explain OSINT.</button>
-              <button type="button">Kali Linux setup.</button>
-              <button type="button">OWASP Top 10.</button>
-              <button type="button">Best pentest tools.</button>
-              <button type="button">Explain my projects.</button>
-            </div>
-            <form class="cyber-assistant-form" id="cyberAssistantForm">
-              <input id="cyberAssistantInput" type="text" placeholder="Ask about cybersecurity..." aria-label="Ask the AI security assistant">
-              <button type="submit" aria-label="Send message">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              </button>
-            </form>
-          </section>
-        </aside>
-
       </div>
 
-      <!-- Full-Width Bottom Project Highlights Strip -->
-      <div class="cyber-highlights" aria-label="Cybersecurity project highlights">
+      <!-- 3. BOTTOM FULL-WIDTH PROJECT HIGHLIGHTS BAR -->
+      <div class="cyber-highlights" aria-label="Verified cybersecurity project highlights">
         <div class="cyber-highlights-banner">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
           </svg>
-          <span>Project Highlights</span>
+          <span>Project<br>Highlights</span>
         </div>
-        <div id="cyberHighlightsStats" style="display:contents;"></div>
+        <div id="cyberHighlightsStats" class="cs-highlights-stats"></div>
+      </div>
+
+      <!-- Hidden hooks keeping legacy cybersecurity-projects.js hero terminal calls null-safe -->
+      <div class="cs-legacy-hidden-hooks" aria-hidden="true">
+        <span id="cyberTermTitle"></span>
+        <span id="cyberTermCmd"></span>
+        <ul id="cyberTermLines"></ul>
       </div>
     </div>
   </section>
@@ -21975,125 +22161,364 @@
 
   <div class="section-divider"></div>
 
-  <!-- FLAGSHIP PROJECT -->
-  <section id="flagship-project" class="reveal">
-    <div class="flagship-glow-blob flagship-purple-glow"></div>
-    <div class="flagship-glow-blob flagship-orange-glow"></div>
+  <!-- FLAGSHIP PROJECT — STREAMVIEW SAAS SHOWCASE -->
+  <section id="flagship-project" class="reveal" aria-labelledby="svMainTitle">
+    <!-- Subtle flowing top lavender waves -->
+    <div class="sv-bg-waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 310" preserveAspectRatio="none" fill="none">
+        <path d="M-40 120 C160 10, 320 200, 560 95 C800 -10, 1020 180, 1480 60" stroke="#C4B5FD" stroke-width="1.6" stroke-opacity="0.55"/>
+        <path d="M-40 145 C190 45, 340 230, 610 115 C860 10, 1060 205, 1480 92" stroke="#A78BFA" stroke-width="1.2" stroke-opacity="0.38"/>
+        <path d="M-40 175 C210 85, 390 250, 660 140 C930 35, 1140 230, 1480 122" stroke="#DDD6FE" stroke-width="1.1" stroke-opacity="0.45"/>
+      </svg>
+    </div>
 
-    <div class="flagship-wrapper">
-      <div class="flagship-badge-wrapper">
-        <div class="flagship-badge">
-          <svg class="flagship-badge-logo" viewBox="0 0 48 46" aria-hidden="true" focusable="false">
-            <path fill="currentColor"
-              d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" />
-          </svg>
-          <span class="flagship-badge-text">03 — STREAMVIEW &middot; REAL-TIME ANALYTICS</span>
+    <div class="sv-shell">
+      <!-- 1. Centered Product Header -->
+      <header class="sv-hero">
+        <!-- Floating 3D-style translucent left art -->
+        <div class="sv-float sv-float-left" aria-hidden="true">
+          <div class="sv-hero-card-art sv-art-bars"><i></i><i></i><i></i></div>
+          <div class="sv-hero-card-art sv-art-play">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+          </div>
         </div>
-      </div>
 
-      <div class="flagship-header">
-        <h2 class="flagship-title">StreamView</h2>
-        <p class="flagship-subtitle"
-          style="font-size: clamp(11px, 2.5vw, 13px); font-weight: 600; color: #71717A; letter-spacing: 0.2em; text-transform: uppercase; margin: 0;">
-          Self-hosted streaming analytics engine</p>
-      </div>
+        <!-- Floating purple stacked database cylinders on right -->
+        <div class="sv-float sv-float-right" aria-hidden="true">
+          <svg viewBox="0 0 120 130" fill="none">
+            <defs>
+              <linearGradient id="svCylTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DDD6FE"/><stop offset="100%" stop-color="#A78BFA"/>
+              </linearGradient>
+              <linearGradient id="svCylSide" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#6D28D9"/><stop offset="55%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#C084FC"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(8,4)">
+              <path d="M12 88 v16 c0 9 18 16 40 16 s40-7 40-16 V88 Z" fill="url(#svCylSide)"/>
+              <ellipse cx="52" cy="88" rx="40" ry="15" fill="url(#svCylTop)"/>
+              <path d="M12 61 v16 c0 9 18 16 40 16 s40-7 40-16 V61 Z" fill="url(#svCylSide)"/>
+              <ellipse cx="52" cy="61" rx="40" ry="15" fill="url(#svCylTop)"/>
+              <path d="M12 34 v16 c0 9 18 16 40 16 s40-7 40-16 V34 Z" fill="url(#svCylSide)"/>
+              <ellipse cx="52" cy="34" rx="40" ry="15" fill="url(#svCylTop)"/>
+              <rect x="26" y="47" width="12" height="3.5" rx="1.7" fill="#E0E7FF" opacity="0.88"/>
+              <rect x="26" y="74" width="12" height="3.5" rx="1.7" fill="#E0E7FF" opacity="0.88"/>
+              <rect x="26" y="101" width="12" height="3.5" rx="1.7" fill="#E0E7FF" opacity="0.88"/>
+            </g>
+          </svg>
+        </div>
 
-      <div class="flagship-project-actions">
-        <a class="flagship-project-link" href="https://stream-view-bice.vercel.app" target="_blank"
-          rel="noopener noreferrer" aria-label="Open StreamView live project in a new tab">
-          View live project <span aria-hidden="true">↗</span>
-        </a>
-        <a class="flagship-project-link" href="https://github.com/sriinathh/StreamView" target="_blank"
-          rel="noopener noreferrer" aria-label="Open StreamView GitHub repository in a new tab">
-          GitHub repository <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+        <div class="sv-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+          </svg>
+          <span>03 — STREAMVIEW &bull; REAL-TIME ANALYTICS</span>
+        </div>
 
-      <div class="flagship-preview-outer">
-        <div class="flagship-preview-inner">
-          <a class="flagship-preview-link" href="https://stream-view-bice.vercel.app" target="_blank"
-            rel="noopener noreferrer" aria-label="Open the StreamView live project in a new tab">
-            <img class="flagship-preview-image"
+        <div class="sv-title-wrap">
+          <h2 class="sv-title" id="svMainTitle">Stream<span class="sv-title-accent">View</span></h2>
+          <svg class="sv-orbit-svg" viewBox="0 0 160 80" fill="none" aria-hidden="true">
+            <path d="M6 62 C55 78, 146 56, 150 22 C152 8, 126 6, 98 16" stroke="url(#svOrbitGrad)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="118" cy="11" r="3" fill="#A855F7"/>
+            <defs>
+              <linearGradient id="svOrbitGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.25"/>
+                <stop offset="60%" stop-color="#8B5CF6"/>
+                <stop offset="100%" stop-color="#7028E8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="sv-subtitle">A Self-Hosted Streaming Materialized View Engine</p>
+
+        <div class="sv-actions">
+          <a class="sv-btn sv-btn-primary" href="https://stream-view-bice.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open StreamView live project in a new tab">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+            <span>View Live Project</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="sv-btn sv-btn-outline" href="https://github.com/sriinathh/StreamView" target="_blank" rel="noopener noreferrer" aria-label="Open StreamView GitHub repository in a new tab">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <span>GitHub Repository</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- 2. Browser-Framed StreamView Dashboard Preview + Actual Screenshot Toggle -->
+      <div class="sv-browser" role="region" aria-label="StreamView product dashboard preview">
+        <div class="sv-browser-bar">
+          <span class="sv-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="sv-url-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="sv-url-text" id="svUrlText">stream-view-bice.vercel.app/dashboard</span>
+          </div>
+          <div class="sv-mode-switch" role="group" aria-label="Preview display mode">
+            <button type="button" class="sv-mode-btn is-active" data-sv-mode="preview" aria-pressed="true">Interactive Preview</button>
+            <button type="button" class="sv-mode-btn" data-sv-mode="screenshot" aria-pressed="false">Actual Screenshot</button>
+          </div>
+        </div>
+
+        <!-- Mode A: Reference-matched Interactive Dashboard Preview (explicitly labeled illustrative) -->
+        <div class="sv-view-panel" id="svPreviewPanel">
+          <div class="sv-app-shell">
+            <aside class="sv-app-sidebar" aria-label="StreamView preview navigation">
+              <div class="sv-app-brand">
+                <span class="sv-app-brand-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+                <strong>StreamView</strong>
+              </div>
+              <div class="sv-app-nav" role="navigation" aria-label="Preview workspace views">
+                <button type="button" class="sv-nav-btn is-active" data-sv-nav="dashboard" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Dashboard</span>
+                </button>
+                <button type="button" class="sv-nav-btn" data-sv-nav="ingestion" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Ingestion</span>
+                </button>
+                <button type="button" class="sv-nav-btn" data-sv-nav="views" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Materialized Views</span>
+                </button>
+                <button type="button" class="sv-nav-btn" data-sv-nav="query" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Query Console</span>
+                </button>
+                <button type="button" class="sv-nav-btn" data-sv-nav="metrics" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Real-time Metrics</span>
+                </button>
+                <button type="button" class="sv-nav-btn" data-sv-nav="storage" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Storage</span>
+                </button>
+                <button type="button" class="sv-nav-btn" data-sv-nav="health" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>System Health</span>
+                </button>
+                <button type="button" class="sv-nav-btn" data-sv-nav="settings" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/></svg><span>Settings</span>
+                </button>
+              </div>
+              <div class="sv-sidebar-note">
+                <strong>Illustrative UI Preview</strong>
+                Switch to &ldquo;Actual Screenshot&rdquo; above to inspect the live app capture.
+              </div>
+            </aside>
+
+            <div class="sv-app-main">
+              <div class="sv-app-header">
+                <div>
+                  <h3 id="svViewTitle">Dashboard</h3>
+                  <p id="svViewSubtitle">Real-time streaming analytics and materialized view management (illustrative sample)</p>
+                </div>
+                <div class="sv-app-status-group">
+                  <span class="sv-pill-demo">Illustrative</span>
+                  <span class="sv-pill-online"><i aria-hidden="true"></i>System Online</span>
+                  <span class="sv-avatar" aria-hidden="true">S</span>
+                </div>
+              </div>
+
+              <!-- Home Dashboard View -->
+              <div id="svDashHome" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="sv-metrics-row">
+                  <div class="sv-metric-card">
+                    <div class="sv-metric-top"><span class="sv-m-icon sv-m-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>Live Streams</span></div>
+                    <div class="sv-metric-val"><strong>5</strong><span class="sv-chip-delta">sample</span></div>
+                  </div>
+                  <div class="sv-metric-card">
+                    <div class="sv-metric-top"><span class="sv-m-icon sv-m-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span>Ingestion Rate</span></div>
+                    <div class="sv-metric-val"><strong>12.4K</strong><span class="sv-metric-unit">msg/s</span></div>
+                  </div>
+                  <div class="sv-metric-card">
+                    <div class="sv-metric-top"><span class="sv-m-icon sv-m-indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span>Materialized Views</span></div>
+                    <div class="sv-metric-val"><strong>8</strong><span class="sv-chip-delta">sample</span></div>
+                  </div>
+                  <div class="sv-metric-card">
+                    <div class="sv-metric-top"><span class="sv-m-icon sv-m-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span>Query Latency</span></div>
+                    <div class="sv-metric-val"><strong>56 ms</strong><span class="sv-chip-delta">REST</span></div>
+                  </div>
+                  <div class="sv-metric-card">
+                    <div class="sv-metric-top"><span class="sv-m-icon sv-m-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg></span><span>Data Processed</span></div>
+                    <div class="sv-metric-val"><strong>6.8 GB</strong><span class="sv-chip-delta">sample</span></div>
+                  </div>
+                </div>
+
+                <div class="sv-lower-row">
+                  <!-- Real-Time Throughput SVG Area Chart -->
+                  <div class="sv-subpanel">
+                    <div class="sv-subhead">
+                      <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Real-Time Throughput</strong>
+                      <span class="sv-pill-demo">Sample</span>
+                    </div>
+                    <div class="sv-chart-wrap">
+                      <span class="sv-chart-badge">12.4K msg/s</span>
+                      <svg class="sv-chart-svg" viewBox="0 0 380 130" preserveAspectRatio="none" aria-label="Illustrative throughput area chart">
+                        <defs>
+                          <linearGradient id="svAreaFill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.38"/>
+                            <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0.04"/>
+                          </linearGradient>
+                        </defs>
+                        <line x1="30" y1="22" x2="368" y2="22" stroke="#ECEBFA" stroke-width="1"/>
+                        <line x1="30" y1="54" x2="368" y2="54" stroke="#ECEBFA" stroke-width="1"/>
+                        <line x1="30" y1="86" x2="368" y2="86" stroke="#ECEBFA" stroke-width="1"/>
+                        <text x="2" y="25" font-size="9" fill="#64708F">15K</text>
+                        <text x="2" y="57" font-size="9" fill="#64708F">10K</text>
+                        <text x="7" y="89" font-size="9" fill="#64708F">5K</text>
+                        <text x="14" y="114" font-size="9" fill="#64708F">0</text>
+                        <path d="M30 82 C62 84, 78 60, 108 66 C138 72, 160 80, 188 64 C216 48, 240 60, 268 48 C294 36, 326 42, 368 28 L368 112 L30 112 Z" fill="url(#svAreaFill)"/>
+                        <path class="sv-chart-line" d="M30 82 C62 84, 78 60, 108 66 C138 72, 160 80, 188 64 C216 48, 240 60, 268 48 C294 36, 326 42, 368 28" fill="none" stroke="#7028E8" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="294" cy="40" r="5" fill="#FFFFFF" stroke="#7028E8" stroke-width="2.5"/>
+                        <text x="30" y="126" font-size="8.5" fill="#64708F">10:00</text>
+                        <text x="108" y="126" font-size="8.5" fill="#64708F">10:10</text>
+                        <text x="190" y="126" font-size="8.5" fill="#64708F">10:20</text>
+                        <text x="274" y="126" font-size="8.5" fill="#64708F">10:25</text>
+                        <text x="342" y="126" font-size="8.5" fill="#64708F">10:30</text>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- System Health -->
+                  <div class="sv-subpanel">
+                    <div class="sv-subhead">
+                      <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>System Health</strong>
+                    </div>
+                    <div class="sv-health-list">
+                      <div class="sv-health-row"><span class="sv-health-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/></svg>Ingestion Service</span><span class="sv-health-ok">&#10003; Healthy</span></div>
+                      <div class="sv-health-row"><span class="sv-health-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/></svg>View Engine</span><span class="sv-health-ok">&#10003; Healthy</span></div>
+                      <div class="sv-health-row"><span class="sv-health-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Query Service</span><span class="sv-health-ok">&#10003; Healthy</span></div>
+                      <div class="sv-health-row"><span class="sv-health-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>Storage (PostgreSQL)</span><span class="sv-health-ok">&#10003; Healthy</span></div>
+                    </div>
+                  </div>
+
+                  <!-- Cluster Overview -->
+                  <div class="sv-subpanel">
+                    <div class="sv-subhead">
+                      <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg>Cluster Overview</strong>
+                    </div>
+                    <div class="sv-cluster-top">
+                      <div><strong>3 Nodes</strong><br><span>(Illustrative topology)</span></div>
+                      <svg class="sv-cluster-cube" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <polygon points="32,6 56,19 32,32 8,19" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1.3"/>
+                        <polygon points="8,19 32,32 32,57 8,44" fill="#C4B5FD" stroke="#7C3AED" stroke-width="1.3"/>
+                        <polygon points="56,19 32,32 32,57 56,44" fill="#A78BFA" stroke="#7C3AED" stroke-width="1.3"/>
+                      </svg>
+                    </div>
+                    <p class="sv-node-detail" id="svNodeDetail">Node-1 — Illustrative role: REST/gRPC ingestion + coordinator</p>
+                    <div class="sv-nodes-row">
+                      <button type="button" class="sv-node-pill is-selected" data-sv-node="Node-1" aria-pressed="true">Node-1 <span>&#10003;</span></button>
+                      <button type="button" class="sv-node-pill" data-sv-node="Node-2" aria-pressed="false">Node-2 <span>&#10003;</span></button>
+                      <button type="button" class="sv-node-pill" data-sv-node="Node-3" aria-pressed="false">Node-3 <span>&#10003;</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Secondary Sidebar View Details -->
+              <div class="sv-tab-detail" id="svTabDetail" hidden>
+                <h4 id="svTabHeading"></h4>
+                <p id="svTabDesc"></p>
+                <pre class="sv-code-sample"><code id="svTabCode"></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: Actual StreamView Project Screenshot -->
+        <div class="sv-view-panel" id="svScreenshotPanel" hidden>
+          <a class="sv-screenshot-wrap" href="https://stream-view-bice.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open StreamView live application in a new tab">
+            <img class="sv-real-img" id="svRealScreenshot"
               src="https://res.cloudinary.com/dfeyi8eom/image/upload/Screenshot_2026-12-03_204912_kkmjlz.png"
-              alt="StreamView real-time analytics dashboard screenshot" loading="lazy" decoding="async">
-            <span class="flagship-preview-caption">
-              <span>StreamView · Product preview</span>
-              <span>Open project ↗</span>
-            </span>
+              alt="Actual StreamView real-time analytics dashboard screenshot" loading="lazy" decoding="async">
+            <div class="sv-shot-bar">
+              <span><strong>Actual Capture:</strong> StreamView self-hosted dashboard interface</span>
+              <span>Open live project &#8599;</span>
+            </div>
           </a>
         </div>
       </div>
 
-      <div class="flagship-features-grid">
-        <div class="flagship-feature-card">
-          <div class="flagship-card-glow"></div>
-          <div class="flagship-card-content">
-            <div class="flagship-card-meta">
-              <span class="flagship-card-number">01</span>
-              <span class="flagship-card-corner"></span>
-            </div>
-            <h3 class="flagship-card-title">Multi-protocol ingestion</h3>
-            <p class="flagship-card-desc">Ingests event streams over REST, gRPC, and Kafka/Redpanda.</p>
+      <!-- 3. Core Features Section (3 columns x 2 rows) -->
+      <div class="sv-features-section" aria-labelledby="svCoreFeaturesTitle">
+        <div class="sv-features-head">
+          <div class="sv-features-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+            </svg>
+            <h3 id="svCoreFeaturesTitle">Core Features</h3>
           </div>
+          <span class="sv-divider-line" aria-hidden="true"></span>
+          <span class="sv-cap-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/></svg>
+            Key Capabilities of StreamView
+          </span>
         </div>
-        <div class="flagship-feature-card">
-          <div class="flagship-card-glow"></div>
-          <div class="flagship-card-content">
-            <div class="flagship-card-meta">
-              <span class="flagship-card-number">02</span>
-              <span class="flagship-card-corner"></span>
+
+        <div class="sv-features-grid">
+          <article class="sv-feature-card">
+            <span class="sv-feat-icon sv-feat-pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9m0-9-3 3m3-3 3 3"/></svg>
+            </span>
+            <div class="sv-feat-copy">
+              <h4>Multi-Protocol Ingestion</h4>
+              <p>Ingests streaming data from REST, gRPC, Kafka/Redpanda, and file streams.</p>
             </div>
-            <h3 class="flagship-card-title">Incremental materialized views</h3>
-            <p class="flagship-card-desc">Maintains aggregate state incrementally and serves precomputed views.</p>
-          </div>
-        </div>
-        <div class="flagship-feature-card">
-          <div class="flagship-card-glow"></div>
-          <div class="flagship-card-content">
-            <div class="flagship-card-meta">
-              <span class="flagship-card-number">03</span>
-              <span class="flagship-card-corner"></span>
+            <span class="sv-feat-arrow" aria-hidden="true">&#8599;</span>
+          </article>
+
+          <article class="sv-feature-card">
+            <span class="sv-feat-icon sv-feat-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </span>
+            <div class="sv-feat-copy">
+              <h4>Incremental Materialized Views</h4>
+              <p>Maintains and updates views incrementally in real time.</p>
             </div>
-            <h3 class="flagship-card-title">Go API</h3>
-            <p class="flagship-card-desc">A low-latency Go service powers real-time analytics queries.</p>
-          </div>
-        </div>
-        <div class="flagship-feature-card">
-          <div class="flagship-card-glow"></div>
-          <div class="flagship-card-content">
-            <div class="flagship-card-meta">
-              <span class="flagship-card-number">04</span>
-              <span class="flagship-card-corner"></span>
+            <span class="sv-feat-arrow" aria-hidden="true">&#8599;</span>
+          </article>
+
+          <article class="sv-feature-card">
+            <span class="sv-feat-icon sv-feat-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <div class="sv-feat-copy">
+              <h4>Go API</h4>
+              <p>A low-latency Go service powers real-time analytics queries.</p>
             </div>
-            <h3 class="flagship-card-title">React dashboard</h3>
-            <p class="flagship-card-desc">A modern React interface gives the streaming engine a clear, interactive
-              control surface.</p>
-          </div>
-        </div>
-        <div class="flagship-feature-card">
-          <div class="flagship-card-glow"></div>
-          <div class="flagship-card-content">
-            <div class="flagship-card-meta">
-              <span class="flagship-card-number">05</span>
-              <span class="flagship-card-corner"></span>
+            <span class="sv-feat-arrow" aria-hidden="true">&#8599;</span>
+          </article>
+
+          <article class="sv-feature-card">
+            <span class="sv-feat-icon sv-feat-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <div class="sv-feat-copy">
+              <h4>React Dashboard</h4>
+              <p>A modern interactive dashboard to monitor streams, views and system health.</p>
             </div>
-            <h3 class="flagship-card-title">PostgreSQL + Redis</h3>
-            <p class="flagship-card-desc">Combines durable PostgreSQL persistence with Redis caching.</p>
-          </div>
-        </div>
-        <div class="flagship-feature-card">
-          <div class="flagship-card-glow"></div>
-          <div class="flagship-card-content">
-            <div class="flagship-card-meta">
-              <span class="flagship-card-number">06</span>
-              <span class="flagship-card-corner"></span>
+            <span class="sv-feat-arrow" aria-hidden="true">&#8599;</span>
+          </article>
+
+          <article class="sv-feature-card">
+            <span class="sv-feat-icon sv-feat-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+            </span>
+            <div class="sv-feat-copy">
+              <h4>PostgreSQL + Redis</h4>
+              <p>Durable storage with PostgreSQL and Redis caching for fast access.</p>
             </div>
-            <h3 class="flagship-card-title">Observability</h3>
-            <p class="flagship-card-desc">Includes Prometheus metrics and Grafana dashboards for monitoring.</p>
-          </div>
+            <span class="sv-feat-arrow" aria-hidden="true">&#8599;</span>
+          </article>
+
+          <article class="sv-feature-card">
+            <span class="sv-feat-icon sv-feat-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </span>
+            <div class="sv-feat-copy">
+              <h4>Observability</h4>
+              <p>Prometheus metrics and Grafana dashboards for real-time monitoring.</p>
+            </div>
+            <span class="sv-feat-arrow" aria-hidden="true">&#8599;</span>
+          </article>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -22208,129 +22633,133 @@
   <div class="section-divider"></div>
 
   <!-- SKILLS -->
-  <section id="skills" class="reveal">
-    <div class="skills-heading">
-      <span class="section-label"><span aria-hidden="true">ϟ</span> My Tech Stack &amp; Capabilities</span>
-      <h2 class="section-title">My <span class="title-gradient">Tech Stack</span> &amp; Capabilities</h2>
-      <p class="skills-subtitle">Technologies I work with, and the capabilities I bring to build scalable, secure and
-        impactful solutions.</p>
-    </div>
+  <section id="skills" class="reveal" aria-labelledby="skills-heading-title">
+    <div class="sk-shell">
+      <div class="skills-heading">
+        <span class="sk-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"></path>
+          </svg>
+          Technical Expertise
+        </span>
+        <h2 class="section-title" id="skills-heading-title">My Tech Stack &amp; <span class="sk-accent">Capabilities</span></h2>
+        <p class="skills-subtitle">A comprehensive set of modern technologies and tools I use to build scalable, secure, and high-performance applications.</p>
+        <span class="sk-coral-rule" aria-hidden="true"></span>
+      </div>
 
-    <div class="skills-showcase">
-      <div class="skills-hologram" role="img"
-        aria-label="Animated holographic stack of coding platforms surrounded by React, Python, JavaScript, Java, Go, Docker, MongoDB and AWS symbols">
-        <div class="holo-orbit" aria-hidden="true">
-          <span class="holo-node" style="--skill-color:#61dafb">JS<span class="holo-node-label">JavaScript</span></span>
-          <span class="holo-node" style="--skill-color:#3776ab">Py<span class="holo-node-label">Python</span></span>
-          <span class="holo-node" style="--skill-color:#f7df1e">Go<span class="holo-node-label">Go</span></span>
-          <span class="holo-node" style="--skill-color:#f89820">Jv<span class="holo-node-label">Java</span></span>
-          <span class="holo-node" style="--skill-color:#47a248">DB<span class="holo-node-label">MongoDB</span></span>
-          <span class="holo-node" style="--skill-color:#2496ed">Dk<span class="holo-node-label">Docker</span></span>
-          <span class="holo-node" style="--skill-color:#ff9900">AWS<span class="holo-node-label">Cloud</span></span>
-          <span class="holo-node" style="--skill-color:#61dafb">R<span class="holo-node-label">React</span></span>
-        </div>
-        <div class="holo-stack" aria-hidden="true">
-          <div class="holo-plate"></div>
-          <div class="holo-plate"></div>
-          <div class="holo-plate"></div>
-          <div class="holo-code">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="m22 18-14 14 14 14M42 18l14 14-14 14M37 12 27 52"></path>
-            </svg>
+      <div class="sk-layout">
+        <!-- LEFT COLUMN: TECH AT A GLANCE + PRESERVED 3D ROTATING ANIMATION -->
+        <aside class="sk-glance-card" aria-label="Tech at a Glance">
+          <div class="sk-pill-strip" aria-hidden="true">
+            <span class="sk-float-pill is-blue">Development</span>
+            <span class="sk-float-pill is-lavender">Cloud</span>
+            <span class="sk-float-pill is-pink">Security</span>
+            <span class="sk-float-pill is-mint">AI / ML</span>
+          </div>
+
+          <div class="skills-hologram" role="img"
+            aria-label="Animated holographic stack of coding platforms surrounded by React, Python, JavaScript, Java, Go, Docker, MongoDB and AWS symbols">
+            <div class="holo-orbit" aria-hidden="true">
+              <span class="holo-node" style="--skill-color:#0284c7">JS<span class="holo-node-label">JavaScript</span></span>
+              <span class="holo-node" style="--skill-color:#3776ab">Py<span class="holo-node-label">Python</span></span>
+              <span class="holo-node" style="--skill-color:#00add8">Go<span class="holo-node-label">Go</span></span>
+              <span class="holo-node" style="--skill-color:#ea580c">Jv<span class="holo-node-label">Java</span></span>
+              <span class="holo-node" style="--skill-color:#16a34a">DB<span class="holo-node-label">MongoDB</span></span>
+              <span class="holo-node" style="--skill-color:#2496ed">Dk<span class="holo-node-label">Docker</span></span>
+              <span class="holo-node" style="--skill-color:#d97706">AWS<span class="holo-node-label">Cloud</span></span>
+              <span class="holo-node" style="--skill-color:#0891b2">R<span class="holo-node-label">React</span></span>
+            </div>
+            <div class="holo-stack" aria-hidden="true">
+              <div class="holo-plate"></div>
+              <div class="holo-plate"></div>
+              <div class="holo-plate"></div>
+              <div class="holo-code">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m22 18-14 14 14 14M42 18l14 14-14 14M37 12 27 52"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="holo-base" aria-hidden="true"></div>
+          </div>
+
+          <div>
+            <h3 class="sk-glance-heading">Tech at a Glance</h3>
+            <div class="sk-glance-stats">
+              <div class="sk-stat-row">
+                <span class="sk-stat-icon is-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                </span>
+                <div class="sk-stat-copy">
+                  <strong id="skStatTechCount">90+ Technologies</strong>
+                  <span>Verified across my portfolio toolkit</span>
+                </div>
+              </div>
+              <div class="sk-stat-row">
+                <span class="sk-stat-icon is-lavender" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                  </svg>
+                </span>
+                <div class="sk-stat-copy">
+                  <strong>6 Core Domains</strong>
+                  <span>Web, Backend, Data, Cloud, AI &amp; Security</span>
+                </div>
+              </div>
+              <div class="sk-stat-row">
+                <span class="sk-stat-icon is-mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </span>
+                <div class="sk-stat-copy">
+                  <strong>Hands-on Project Experience</strong>
+                  <span>Full-stack apps &amp; security labs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: INTERACTIVE FILTERS + 6 CATEGORY CARDS (2x3) -->
+        <div class="sk-right-col">
+          <div class="skills-filter-nav" role="group" aria-label="Filter technologies">
+            <button class="skill-cat-btn" type="button" data-skill-filter="all" aria-pressed="true">All</button>
+            <button class="skill-cat-btn" type="button" data-skill-filter="frontend" aria-pressed="false">Frontend</button>
+            <button class="skill-cat-btn" type="button" data-skill-filter="backend" aria-pressed="false">Backend</button>
+            <button class="skill-cat-btn" type="button" data-skill-filter="database" aria-pressed="false">Database</button>
+            <button class="skill-cat-btn" type="button" data-skill-filter="devops-cloud" aria-pressed="false">Cloud &amp; DevOps</button>
+            <button class="skill-cat-btn" type="button" data-skill-filter="ai" aria-pressed="false">AI / ML</button>
+            <button class="skill-cat-btn" type="button" data-skill-filter="security" aria-pressed="false">Security</button>
+            <button class="skill-cat-btn" type="button" data-skill-filter="tools" aria-pressed="false">Tools</button>
+            <button class="skill-cat-btn" type="button" data-skill-filter="mobile" aria-pressed="false">Mobile</button>
+            <button class="skill-cat-btn" type="button" data-skill-filter="core-cs" aria-pressed="false">Core CS</button>
+          </div>
+
+          <div class="sk-categories-grid" id="skillsCategoriesGrid" aria-label="Technology categories"></div>
+
+          <div class="sk-filtered-panel" id="skillsFilteredPanel" hidden>
+            <div class="sk-filtered-head">
+              <div>
+                <h3 id="skFilteredTitle">Technologies</h3>
+                <p class="skills-results" id="skillsResults" role="status" aria-live="polite"></p>
+              </div>
+              <span id="skillsCount" class="sk-sr-only">Loading skills…</span>
+              <button class="sk-back-btn" type="button" id="skBackToOverview">&larr; All Categories</button>
+            </div>
+            <div class="skills-grid" id="skillsGrid" role="list" aria-label="Technology skills" tabindex="0"></div>
           </div>
         </div>
-        <div class="holo-base" aria-hidden="true"></div>
       </div>
-
-      <div class="skills-grid-panel">
-        <div class="skills-filter-nav" role="group" aria-label="Filter technologies">
-          <button class="skill-cat-btn" type="button" data-skill-filter="all" aria-pressed="true">All</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="frontend"
-            aria-pressed="false">Frontend</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="backend" aria-pressed="false">Backend</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="database"
-            aria-pressed="false">Database</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="mobile" aria-pressed="false">Mobile</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="devops" aria-pressed="false">DevOps</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="cloud" aria-pressed="false">Cloud</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="ai" aria-pressed="false">AI / ML</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="security"
-            aria-pressed="false">Security</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="core-cs" aria-pressed="false">Core CS</button>
-          <button class="skill-cat-btn" type="button" data-skill-filter="tools" aria-pressed="false">Tools</button>
-        </div>
-        <div class="skills-grid-meta">
-          <span>Technology toolkit</span>
-          <span id="skillsCount">Loading skills…</span>
-        </div>
-        <div class="skills-grid" id="skillsGrid" role="list" aria-label="Technology skills" tabindex="0"></div>
-        <p class="skills-results" id="skillsResults" role="status" aria-live="polite"></p>
-      </div>
-    </div>
-
-    <div class="skills-highlights" aria-label="Engineering highlights">
-      <div class="skills-highlight"><strong>50+</strong> Modern technologies</div>
-      <div class="skills-highlight"><strong>15+</strong> Production apps</div>
-      <div class="skills-highlight"><strong>300+</strong> DSA solutions</div>
-      <div class="skills-highlight"><strong>100%</strong> Systems-focused</div>
-    </div>
-
-    <div class="capabilities-grid">
-      <article class="capability-card">
-        <div class="capability-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="m14 7 3-3 3 3-3 3M5 19l9-9M4 20l4-1-3-3-1 4Z"></path>
-            <path d="M14 7 8 13"></path>
-          </svg>
-        </div>
-        <div class="capability-copy">
-          <h3>Web Development</h3>
-          <p>Building responsive, scalable and modern web applications.</p>
-        </div>
-      </article>
-      <article class="capability-card">
-        <div class="capability-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path
-              d="M12 3a3 3 0 0 0-5.8 1.1A3.5 3.5 0 0 0 4 10.7a3 3 0 0 0 1 5.8A3 3 0 0 0 12 19M12 3a3 3 0 0 1 5.8 1.1 3.5 3.5 0 0 1 2.2 6.6 3 3 0 0 1-1 5.8A3 3 0 0 1 12 19M12 3v18">
-            </path>
-            <path d="M8 9h.01M16 9h.01M8 14h.01M16 14h.01"></path>
-          </svg>
-        </div>
-        <div class="capability-copy">
-          <h3>AI / ML Integration</h3>
-          <p>Developing AI-powered applications and intelligent solutions.</p>
-        </div>
-      </article>
-      <article class="capability-card">
-        <div class="capability-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="M20 16.2A4.8 4.8 0 0 0 18 7h-1.3A7 7 0 1 0 4 16.2"></path>
-            <path d="M12 12v9m-4-4 4 4 4-4"></path>
-          </svg>
-        </div>
-        <div class="capability-copy">
-          <h3>Cloud &amp; DevOps</h3>
-          <p>Deployment, CI/CD, containerization and scalable infrastructure.</p>
-        </div>
-      </article>
-      <article class="capability-card">
-        <div class="capability-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
-            <path d="m9 12 2 2 4-4"></path>
-          </svg>
-        </div>
-        <div class="capability-copy">
-          <h3>Security &amp; Performance</h3>
-          <p>Building secure, optimized and production-ready applications.</p>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -22377,10 +22806,8 @@
         </div>
         <h2 id="milestones-title">Achievements &amp; <span class="milestones-title-accent">Recognition</span></h2>
         <p>Recognitions, projects, and key highlights from my learning and building journey.</p>
+        <span class="ms-header-rule" aria-hidden="true"></span>
       </header>
-
-      <!-- 4 Achievement Statistics Cards -->
-      <div class="milestones-stat-grid" id="milestonesStats" aria-label="Achievement statistics"></div>
 
       <!-- Featured Achievement Card -->
       <article class="milestones-featured-card" id="milestonesFeatured" aria-label="Featured Achievement"></article>
@@ -22403,12 +22830,15 @@
       <!-- Certifications & Honors -->
       <section class="milestones-block" aria-labelledby="milestones-cert-heading">
         <div class="milestones-block-head">
-          <h3 class="milestones-block-title" id="milestones-cert-heading">
-            <span class="milestones-heading-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-            </span>
-            <span>Certifications &amp; Honors</span>
-          </h3>
+          <div class="milestones-block-head-stack">
+            <h3 class="milestones-block-title" id="milestones-cert-heading">
+              <span class="milestones-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+              <span>Certifications &amp; Honors</span>
+            </h3>
+            <p class="milestones-block-sub">Professional certifications and recognitions earned through continuous learning and technical development.</p>
+          </div>
           <span class="ms-credential-count" id="milestonesCredentialCount" aria-live="polite"></span>
         </div>
         <div class="milestones-cert-grid" id="milestonesCertifications"></div>
@@ -22431,6 +22861,9 @@
           <ol class="milestones-timeline" id="milestonesTimeline"></ol>
         </div>
       </section>
+
+      <!-- Bottom Achievement Summary Strip -->
+      <div class="ms-bottom-strip" id="milestonesBottomStats" aria-label="Achievement summary"></div>
     </div>
   </section>
 
@@ -22453,56 +22886,47 @@
     <div class="sw-shell">
       <header class="sw-header">
         <div class="sw-header-copy">
-          <p class="sw-eyebrow"><span class="sw-eyebrow-rule" aria-hidden="true"></span>Services &amp; Contact<span
-              class="sw-eyebrow-rule" aria-hidden="true"></span></p>
-          <h2 id="sw-title">Services &amp;<br><span>Work Availability</span></h2>
-          <p>I build full-stack, security-focused, and AI-powered applications. Explore my services, review the
-            availability information currently configured, and tell me what you'd like to create.</p>
+          <p class="sw-eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            SERVICES &amp; WORK
+          </p>
+          <h2 id="sw-title">Services &amp;<br>Work <span>Availability</span></h2>
+          <p>I build full-stack, security-focused, and AI-powered applications. Explore my services, check my
+            availability, and let&apos;s create something impactful together.</p>
+          <div class="sw-hero-actions">
+            <a class="sw-hero-btn sw-hero-btn-primary" href="#project-inquiry" onclick="const d=document.getElementById('project-inquiry');if(d)d.open=true;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span>Hire Me / Get a Quote</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="sw-hero-btn sw-hero-btn-outline" href="#sw-booking-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg>
+              <span>Book a Meeting</span>
+            </a>
+          </div>
         </div>
-        <div class="sw-workspace-art" aria-hidden="true">
-          <svg viewBox="0 0 560 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="swArtScreen" x1="290" y1="62" x2="472" y2="202" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#192D58"/>
-                <stop offset="1" stop-color="#0B142A"/>
-              </linearGradient>
-              <linearGradient id="swArtEdge" x1="106" y1="220" x2="487" y2="68" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#A855F7"/>
-                <stop offset=".52" stop-color="#2563EB"/>
-                <stop offset="1" stop-color="#22D3EE"/>
-              </linearGradient>
-              <linearGradient id="swArtBook" x1="68" y1="108" x2="194" y2="176" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#242A59"/>
-                <stop offset="1" stop-color="#141B38"/>
-              </linearGradient>
-              <radialGradient id="swArtGlow" cx="0" cy="0" r="1" gradientTransform="matrix(0 144 -272 0 334 128)" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#6E43C7" stop-opacity=".42"/>
-                <stop offset="1" stop-color="#172146" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="322" cy="140" rx="246" ry="112" fill="url(#swArtGlow)"/>
-            <path d="M35 224H531" stroke="url(#swArtEdge)" stroke-opacity=".62" stroke-width="2"/>
-            <path d="m149 51 47-31 36 45m-36-45 16-10 37 15" stroke="#B8B6FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-            <path d="m229 55 23 23-32 15-20-25 29-13Z" fill="#F4EFFF" stroke="#C8B5FF" stroke-width="2"/>
-            <path d="M196 65 178 148m33-55 34 51m-76 10h93" stroke="#8493C4" stroke-linecap="round" stroke-width="4"/>
-            <path d="M112 126c4-23 16-39 27-49m-15 49c-8-18-7-35-2-49m28 49c1-20 9-34 19-45" stroke="#6ACDB3" stroke-linecap="round" stroke-width="5"/>
-            <path d="M96 151h90v19H96z" fill="url(#swArtBook)" stroke="#8A69D6"/>
-            <path d="M105 128h91v19h-91z" fill="url(#swArtBook)" stroke="#22D3EE"/>
-            <path d="M113 105h82v19h-82z" fill="url(#swArtBook)" stroke="#A855F7"/>
-            <path d="M121 115h45m-37 24h50m-43 24h39" stroke="#C7D4FF" stroke-linecap="round" stroke-opacity=".75"/>
-            <g transform="matrix(1.18 0 0 1.18 -68 -38)">
-              <rect x="278" y="46" width="214" height="143" rx="13" fill="#101A35" stroke="url(#swArtEdge)" stroke-width="2"/>
-              <rect x="289" y="57" width="192" height="121" rx="7" fill="url(#swArtScreen)"/>
-              <circle cx="385" cy="52" r="2" fill="#CBD5E1"/>
-              <path d="m302 76 13-7m-13 18h82m-82 12h69m-69 12h96m-96 12h56m-56 12h78m-78 12h42" stroke="#22D3EE" stroke-linecap="round" stroke-opacity=".78" stroke-width="3"/>
-              <path d="m325 69 10 0m5 18 16 0m-31 24 12 0m18 12 12 0m-21 12 16 0m-29 12 9 0" stroke="#C084FC" stroke-linecap="round" stroke-width="3"/>
-              <path d="m261 190 247 0-22 21H283l-22-21Z" fill="#151B3B" stroke="#546A9F" stroke-width="2"/>
-              <path d="M331 197h105" stroke="#8C9BC6" stroke-linecap="round" stroke-opacity=".7" stroke-width="2"/>
-              <path d="m476 81 14-18 9 13m-6-4 12-15 9 17m-21 5 12-17 10 21" stroke="#7DD3AE" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-              <path d="M480 93h43v8h-43z" fill="#172447" stroke="#5473AC"/>
-            </g>
-          </svg>
-          <span class="sw-art-caption">Build · Secure · Ship</span>
+        <div class="sw-workspace-art">
+          <img class="sw-hero-laptop-img" src="./assets/services-hero-laptop.jpg"
+            alt="3D illustration of a modern programming laptop with floating security and code tiles"
+            width="640" height="360" loading="lazy" decoding="async">
+        </div>
+        <div class="sw-hero-highlights" aria-label="Service principles">
+          <div class="sw-highlight-pill">
+            <span class="sw-hp-icon sw-hp-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <span>Fast Delivery</span>
+          </div>
+          <div class="sw-highlight-pill">
+            <span class="sw-hp-icon sw-hp-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Clean &amp; Scalable Code</span>
+          </div>
+          <div class="sw-highlight-pill">
+            <span class="sw-hp-icon sw-hp-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span>Security Focused</span>
+          </div>
+          <div class="sw-highlight-pill">
+            <span class="sw-hp-icon sw-hp-purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+            <span>End-to-End Support</span>
+          </div>
         </div>
       </header>
 
@@ -22519,6 +22943,7 @@
                 <h3 id="sw-services-heading">Services I Offer</h3>
               </div>
             </div>
+            <a class="sw-view-all-btn" href="#project-inquiry" onclick="const d=document.getElementById('project-inquiry');if(d)d.open=true;">Get a Quote &rarr;</a>
           </div>
           <div class="sw-services-grid" id="swServicesGrid"></div>
         </section>
@@ -22551,6 +22976,10 @@
                 <div class="sw-calendar-grid" id="swCalendarDays" role="group"
                   aria-label="Choose a preferred meeting date"></div>
                 <p class="sw-selected-date">Preferred date: <strong id="swSelectedDate">Select a date</strong></p>
+                <div class="sw-tz-note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                  <span>Timezone: Asia/Kolkata (IST)</span>
+                </div>
               </div>
               <div class="sw-meeting-fields">
                 <p class="sw-no-slots"><span aria-hidden="true">
@@ -22929,7 +23358,7 @@
     } catch (e) { }
 
     // Portfolio theme switcher: persisted independently from the terminal palette.
-    const portfolioThemeNames = ['cyber-green', 'purple-galaxy', 'deep-ocean', 'sunset-ember', 'crimson-pro', 'graphite-gold', 'midnight-sapphire', 'arctic-blue', 'obsidian-purple'];
+    const portfolioThemeNames = ['cyber-green', 'purple-galaxy', 'deep-ocean', 'sunset-ember', 'crimson-pro', 'graphite-gold', 'midnight-sapphire', 'arctic-blue', 'pastel-editorial', 'obsidian-purple'];
     const themeTrigger = document.getElementById('themeTrigger');
     const themePopover = document.getElementById('themePopover');
     const themeClose = document.getElementById('themeClose');
@@ -22949,7 +23378,7 @@
     }
 
     function applyPortfolioTheme(theme) {
-      const selected = portfolioThemeNames.includes(theme) ? theme : 'cyber-green';
+      const selected = portfolioThemeNames.includes(theme) ? theme : 'pastel-editorial';
       document.body.dataset.theme = selected;
       const themeColor = document.querySelector('meta[name="theme-color"]');
       if (themeColor) themeColor.content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
@@ -23013,7 +23442,7 @@
         }
       });
     }
-    let savedPortfolioTheme = 'cyber-green';
+    let savedPortfolioTheme = 'pastel-editorial';
     try { savedPortfolioTheme = localStorage.getItem('portfolioTheme') || savedPortfolioTheme; } catch (e) { }
     applyPortfolioTheme(savedPortfolioTheme);
     let savedPortfolioHeroStyle = 'developer-workspace';
@@ -25721,11 +26150,16 @@
   <script src="./skill-icons.js"></script>
   <script>
     (() => {
+      const categoriesGrid = document.getElementById('skillsCategoriesGrid');
+      const filteredPanel = document.getElementById('skillsFilteredPanel');
+      const filteredTitle = document.getElementById('skFilteredTitle');
+      const backBtn = document.getElementById('skBackToOverview');
+      const statTechCount = document.getElementById('skStatTechCount');
       const grid = document.getElementById('skillsGrid');
       const count = document.getElementById('skillsCount');
       const status = document.getElementById('skillsResults');
       const filters = document.querySelectorAll('#skills [data-skill-filter]');
-      if (!grid || !count || !status || !filters.length) return;
+      if (!grid || !count || !status || !filters.length || !categoriesGrid || !filteredPanel) return;
       const skillIconAssets = window.portfolioSkillIcons;
       if (!skillIconAssets) {
         console.error('Local skill icon assets failed to load; using inline fallback icons.');
@@ -25868,6 +26302,248 @@
         'Network Security': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/></svg>'
       };
 
+      const lightCardColorOverrides = {
+        '#f7df1e': '#C9A400',
+        '#ffca28': '#D97706',
+        '#ffbf00': '#D97706',
+        '#fcc624': '#CA8A04',
+        '#85ea2d': '#4D7C0F',
+        '#46e3b7': '#0D9488',
+        '#12d9f5': '#0284C7',
+        '#61dafb': '#0891B2'
+      };
+
+      const darkCardColorOverrides = {
+        '#092e20': '#34D399',
+        '#003b57': '#38BDF8',
+        '#244c5a': '#2DD4BF',
+        '#880000': '#F87171',
+        '#1572b6': '#38BDF8',
+        '#0052cc': '#60A5FA',
+        '#3776ab': '#60A5FA',
+        '#4479a1': '#60A5FA',
+        '#557c94': '#93C5FD',
+        '#764abc': '#A78BFA',
+        '#7952b3': '#A78BFA'
+      };
+
+      const hexLuminance = hex => {
+        if (!hex || typeof hex !== 'string') return 0.5;
+        const m = hex.toLowerCase().match(/^#([0-9a-f]{6})$/);
+        if (!m) return 0.5;
+        const r = parseInt(m[1].slice(0, 2), 16) / 255;
+        const g = parseInt(m[1].slice(2, 4), 16) / 255;
+        const b = parseInt(m[1].slice(4, 6), 16) / 255;
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+
+      const getLightBrandColor = hex => {
+        if (!hex || typeof hex !== 'string') return '#102344';
+        const lower = hex.toLowerCase();
+        if (lightCardColorOverrides[lower]) return lightCardColorOverrides[lower];
+        if (hexLuminance(lower) > 0.8) return '#102344';
+        return hex;
+      };
+
+      const getDarkBrandColor = hex => {
+        if (!hex || typeof hex !== 'string') return '#F1F5F9';
+        const lower = hex.toLowerCase();
+        if (darkCardColorOverrides[lower]) return darkCardColorOverrides[lower];
+        if (hexLuminance(lower) > 0.8) return '#F1F5F9';
+        if (hexLuminance(lower) < 0.08) return '#E2E8F0';
+        return hex;
+      };
+
+      const skillsByName = new Map(skills.map(skill => [skill.name, skill]));
+
+      const filterLabels = {
+        all: 'All Categories',
+        frontend: 'Frontend Development',
+        backend: 'Backend Development',
+        database: 'Database & Storage',
+        'devops-cloud': 'Cloud & DevOps',
+        ai: 'AI / ML & Data',
+        security: 'Cybersecurity',
+        tools: 'Developer Tools',
+        mobile: 'Mobile Development',
+        'core-cs': 'Core Computer Science'
+      };
+
+      const matchesFilter = (skill, filterKey) => {
+        if (filterKey === 'all') return true;
+        if (filterKey === 'devops-cloud') {
+          return skill.categories.includes('devops') || skill.categories.includes('cloud');
+        }
+        return skill.categories.includes(filterKey);
+      };
+
+      const buildSkillIconHtml = skill => {
+        if (skillIconAssets && skillIconAssets.logos && skillIconAssets.logos[skill.name]) {
+          return skillIconAssets.logos[skill.name];
+        }
+        const iconSlug = skillIconAssets && skillIconAssets.names && skillIconAssets.names[skill.name];
+        const iconPath = iconSlug && skillIconAssets.paths && skillIconAssets.paths[iconSlug];
+        if (iconPath) {
+          const viewBox = iconSlug === 'openaiBrand' ? '24 24 132 132' : '0 0 24 24';
+          return `<svg viewBox="${viewBox}" fill="currentColor" aria-hidden="true"><path d="${iconPath}"></path></svg>`;
+        }
+        return brandSkillIcons[skill.name] || semanticSkillIcons[skill.name] || categorySkillIcons[skill.categories[0]] || categorySkillIcons.tools;
+      };
+
+      const categoryShowcaseCards = [
+        {
+          filter: 'frontend',
+          pastel: 'blue',
+          title: 'Frontend Development',
+          desc: 'Building responsive and interactive user interfaces.',
+          icon: categorySkillIcons.frontend,
+          items: [
+            ['React.js', 'React'],
+            ['Next.js', 'Next.js'],
+            ['TypeScript', 'TypeScript'],
+            ['Tailwind CSS', 'Tailwind'],
+            ['JavaScript', 'JavaScript']
+          ]
+        },
+        {
+          filter: 'backend',
+          pastel: 'lavender',
+          title: 'Backend Development',
+          desc: 'Scalable and secure backend systems.',
+          icon: categorySkillIcons.backend,
+          items: [
+            ['Node.js', 'Node.js'],
+            ['Express.js', 'Express.js'],
+            ['Python', 'Python'],
+            ['Java', 'Java'],
+            ['Go', 'Go']
+          ]
+        },
+        {
+          filter: 'database',
+          pastel: 'mint',
+          title: 'Database & Storage',
+          desc: 'Efficient and reliable data management.',
+          icon: categorySkillIcons.database,
+          items: [
+            ['MongoDB', 'MongoDB'],
+            ['PostgreSQL', 'PostgreSQL'],
+            ['Redis', 'Redis'],
+            ['Firebase', 'Firebase'],
+            ['MySQL', 'MySQL']
+          ]
+        },
+        {
+          filter: 'devops-cloud',
+          pastel: 'blue',
+          title: 'Cloud & DevOps',
+          desc: 'Build, deploy and manage applications at scale.',
+          icon: categorySkillIcons.cloud,
+          items: [
+            ['AWS', 'AWS'],
+            ['Docker', 'Docker'],
+            ['Kubernetes', 'Kubernetes'],
+            ['Jenkins', 'Jenkins'],
+            ['GitHub', 'GitHub']
+          ]
+        },
+        {
+          filter: 'ai',
+          pastel: 'pink',
+          title: 'AI / ML & Data',
+          desc: 'Working with intelligent and data-driven systems.',
+          icon: categorySkillIcons.ai,
+          items: [
+            ['OpenAI Integration', 'OpenAI'],
+            ['Mistral AI', 'Mistral'],
+            ['Python', 'Python'],
+            ['RAG', 'RAG'],
+            ['Prompt Engineering', 'Prompting']
+          ]
+        },
+        {
+          filter: 'security',
+          pastel: 'lavender',
+          title: 'Cybersecurity & Tools',
+          desc: 'Building secure and robust applications.',
+          icon: categorySkillIcons.security,
+          items: [
+            ['Kali Linux', 'Kali Linux'],
+            ['Burp Suite', 'Burp Suite'],
+            ['Metasploit', 'Metasploit'],
+            ['OWASP Top 10', 'OWASP'],
+            ['VS Code', 'VS Code']
+          ]
+        }
+      ];
+
+      const createCategoryCard = cat => {
+        const card = document.createElement('article');
+        card.className = 'sk-cat-card';
+        card.dataset.pastel = cat.pastel;
+
+        const matchingCount = skills.filter(skill => matchesFilter(skill, cat.filter)).length;
+
+        const head = document.createElement('div');
+        head.className = 'sk-cat-head';
+
+        const headMain = document.createElement('div');
+        headMain.className = 'sk-cat-head-main';
+
+        const iconWrap = document.createElement('div');
+        iconWrap.className = 'sk-cat-icon';
+        iconWrap.setAttribute('aria-hidden', 'true');
+        iconWrap.innerHTML = cat.icon;
+
+        const textWrap = document.createElement('div');
+        const title = document.createElement('h3');
+        title.className = 'sk-cat-title';
+        title.textContent = cat.title;
+        const desc = document.createElement('p');
+        desc.className = 'sk-cat-desc';
+        desc.textContent = cat.desc;
+        textWrap.append(title, desc);
+        headMain.append(iconWrap, textWrap);
+
+        const moreBtn = document.createElement('button');
+        moreBtn.type = 'button';
+        moreBtn.className = 'sk-cat-more';
+        moreBtn.setAttribute('aria-label', `View all ${matchingCount} ${cat.title} skills`);
+        moreBtn.textContent = `${matchingCount} →`;
+        moreBtn.addEventListener('click', () => activateFilter(cat.filter));
+
+        head.append(headMain, moreBtn);
+
+        const row = document.createElement('div');
+        row.className = 'sk-tech-row';
+
+        cat.items.forEach(([skillKey, displayLabel]) => {
+          const skill = skillsByName.get(skillKey);
+          if (!skill) return;
+          const item = document.createElement('div');
+          item.className = 'sk-logo-item';
+          item.dataset.skillName = skill.name;
+          item.title = skill.name;
+
+          const box = document.createElement('span');
+          box.className = 'sk-logo-box';
+          box.setAttribute('aria-hidden', 'true');
+          box.style.setProperty('--brand-light', getLightBrandColor(skill.color));
+          box.style.setProperty('--brand-dark', getDarkBrandColor(skill.color));
+          box.innerHTML = buildSkillIconHtml(skill);
+
+          const label = document.createElement('span');
+          label.className = 'sk-logo-name';
+          label.textContent = displayLabel;
+
+          item.append(box, label);
+          row.append(item);
+        });
+
+        card.append(head, row);
+        return card;
+      };
+
       const createSkillCard = skill => {
         const card = document.createElement('div');
         const mark = document.createElement('span');
@@ -25878,17 +26554,12 @@
         card.setAttribute('role', 'listitem');
         card.setAttribute('aria-label', skill.name);
         card.dataset.categories = skill.categories.join(' ');
-        card.style.setProperty('--skill-color', skill.color);
+        card.style.setProperty('--brand-light', getLightBrandColor(skill.color));
+        card.style.setProperty('--brand-dark', getDarkBrandColor(skill.color));
         mark.className = 'skill-mark';
         mark.setAttribute('aria-hidden', 'true');
         graphic.className = 'skill-icon-graphic';
-        const iconSlug = skillIconAssets && skillIconAssets.names[skill.name];
-        const iconPath = iconSlug && skillIconAssets.paths[iconSlug];
-        graphic.innerHTML = skillIconAssets && skillIconAssets.logos[skill.name]
-          ? skillIconAssets.logos[skill.name]
-          : iconPath
-            ? `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${iconPath}"></path></svg>`
-            : brandSkillIcons[skill.name] || semanticSkillIcons[skill.name] || categorySkillIcons[skill.categories[0]] || categorySkillIcons.tools;
+        graphic.innerHTML = buildSkillIconHtml(skill);
         initials.className = 'skill-icon-mark';
         initials.textContent = skill.mark;
         name.className = 'skill-name';
@@ -25899,24 +26570,45 @@
       };
 
       const renderSkills = category => {
-        const visibleSkills = category === 'all'
-          ? skills
-          : skills.filter(skill => skill.categories.includes(category));
+        const isOverview = category === 'all';
+        categoriesGrid.hidden = !isOverview;
+        filteredPanel.hidden = isOverview;
+
+        if (isOverview) {
+          categoriesGrid.replaceChildren(...categoryShowcaseCards.map(createCategoryCard));
+          count.textContent = `${skills.length} technologies`;
+          status.textContent = `Showing 6 core categories covering ${skills.length} technologies.`;
+          return;
+        }
+
+        const visibleSkills = skills.filter(skill => matchesFilter(skill, category));
         grid.replaceChildren(...visibleSkills.map(createSkillCard));
+        const label = filterLabels[category] || category.replace('-', ' ');
+        if (filteredTitle) filteredTitle.textContent = `${label} (${visibleSkills.length})`;
         count.textContent = `${visibleSkills.length} technologies`;
-        status.textContent = category === 'all'
-          ? `Showing all ${visibleSkills.length} technologies.`
-          : `Showing ${visibleSkills.length} ${category.replace('-', ' ')} technologies.`;
+        status.textContent = `Showing ${visibleSkills.length} verified ${label.toLowerCase()} technologies.`;
       };
+
+      const activateFilter = category => {
+        filters.forEach(filter => {
+          filter.setAttribute('aria-pressed', String(filter.dataset.skillFilter === category));
+        });
+        renderSkills(category);
+      };
+
+      if (statTechCount) {
+        statTechCount.textContent = `${skills.length} Technologies`;
+      }
 
       filters.forEach(button => {
         button.addEventListener('click', () => {
-          filters.forEach(filter => {
-            filter.setAttribute('aria-pressed', String(filter === button));
-          });
-          renderSkills(button.dataset.skillFilter);
+          activateFilter(button.dataset.skillFilter);
         });
       });
+
+      if (backBtn) {
+        backBtn.addEventListener('click', () => activateFilter('all'));
+      }
 
       renderSkills('all');
     })();
@@ -26859,6 +27551,8 @@
   <script src="./cybersecurity-hash-utils.js"></script>
   <script src="./cybersecurity-projects-data.js"></script>
   <script src="./cybersecurity-projects.js"></script>
+  <script src="./cybersecurity-redesign.js"></script>
+  <script src="./streamview-showcase.js"></script>
 </body>
 
 </html>
