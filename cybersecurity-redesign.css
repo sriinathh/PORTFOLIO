@@ -782,6 +782,11 @@ body[data-theme] #cybersecurity-projects section {
 }
 
 #cybersecurity-projects .cyber-featured-ribbon {
+  display: inline-flex !important;
+  width: fit-content !important;
+  right: auto !important;
+  max-width: calc(100% - 44px) !important;
+  white-space: nowrap !important;
   background: linear-gradient(95deg, #5636E9, #8B3CF7) !important;
   font-size: 0.56rem !important;
   padding: 3px 10px !important;
@@ -1209,7 +1214,9 @@ body[data-theme] #cybersecurity-projects .cyber-console-input-wrap input {
   margin-top: 10px !important;
 }
 
+#cybersecurity-projects .cyber-console-actions button[type="button"],
 #cybersecurity-projects .cyber-console-actions button,
+body[data-theme] #cybersecurity-projects .cyber-console-actions button[type="button"],
 body[data-theme] #cybersecurity-projects .cyber-console-actions button {
   min-height: 36px !important;
   border-radius: 9px !important;
@@ -1218,6 +1225,7 @@ body[data-theme] #cybersecurity-projects .cyber-console-actions button {
   font-weight: 800 !important;
   letter-spacing: 0.01em !important;
   opacity: 1 !important;
+  text-shadow: none !important;
   cursor: pointer !important;
   transition: transform 0.16s ease, filter 0.16s ease !important;
 }
@@ -1228,25 +1236,47 @@ body[data-theme] #cybersecurity-projects .cyber-console-actions button {
 }
 
 #cybersecurity-projects #cyberTerminalDemo,
-body[data-theme] #cybersecurity-projects #cyberTerminalDemo {
+#cybersecurity-projects button#cyberTerminalDemo,
+body[data-theme] #cybersecurity-projects #cyberTerminalDemo,
+body[data-theme] #cybersecurity-projects button#cyberTerminalDemo {
   background: linear-gradient(95deg, #5636E9 0%, #8B3CF7 100%) !important;
   border: 1px solid #A78BFA !important;
   color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   box-shadow: 0 6px 14px rgba(86, 54, 233, 0.35) !important;
 }
 
 #cybersecurity-projects #cyberTerminalExamples,
-body[data-theme] #cybersecurity-projects #cyberTerminalExamples {
+#cybersecurity-projects button#cyberTerminalExamples,
+body[data-theme] #cybersecurity-projects #cyberTerminalExamples,
+body[data-theme] #cybersecurity-projects button#cyberTerminalExamples {
   background: #172B4D !important;
   border: 1px solid #38BDF8 !important;
   color: #E0F2FE !important;
+  -webkit-text-fill-color: #E0F2FE !important;
 }
 
 #cybersecurity-projects #cyberTerminalClear,
-body[data-theme] #cybersecurity-projects #cyberTerminalClear {
+#cybersecurity-projects button#cyberTerminalClear,
+body[data-theme] #cybersecurity-projects #cyberTerminalClear,
+body[data-theme] #cybersecurity-projects button#cyberTerminalClear {
   background: #2C1426 !important;
   border: 1px solid #FB7185 !important;
   color: #FFE4E6 !important;
+  -webkit-text-fill-color: #FFE4E6 !important;
+}
+
+/* Force crisp button label contrast in quick commands across ALL themes */
+body[data-theme] #cybersecurity-projects .cs-qcmd-btn {
+  background: #0F2347 !important;
+  border: 1px solid #38BDF8 !important;
+  color: #BAE6FD !important;
+  -webkit-text-fill-color: #BAE6FD !important;
+}
+body[data-theme] #cybersecurity-projects .cs-qcmd-btn:hover {
+  background: #38BDF8 !important;
+  color: #061224 !important;
+  -webkit-text-fill-color: #061224 !important;
 }
 
 /* Crisp AI Assistant controls */
@@ -1356,11 +1386,12 @@ body[data-theme] #cybersecurity-projects #cyberTerminalClear {
    ============================================================================ */
 @media (max-width: 1180px) {
   #cybersecurity-projects .cs-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 0.56fr) minmax(300px, 0.92fr);
+    gap: 14px;
   }
 
   #cybersecurity-projects .cs-hero-hacker {
-    display: none;
+    display: flex;
   }
 
   #cybersecurity-projects .cs-workspace {
@@ -1380,6 +1411,17 @@ body[data-theme] #cybersecurity-projects #cyberTerminalClear {
 @media (max-width: 960px) {
   #cybersecurity-projects .cs-hero {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #cybersecurity-projects .cs-hero-hacker {
+    display: flex !important;
+    justify-content: center !important;
+    margin: 2px auto 0 !important;
+  }
+
+  #cybersecurity-projects .cs-hero-hacker-img {
+    max-width: 240px !important;
   }
 
   #cybersecurity-projects .cs-workspace {
@@ -1394,12 +1436,45 @@ body[data-theme] #cybersecurity-projects #cyberTerminalClear {
   #cybersecurity-projects .cs-tools-drawer {
     grid-template-columns: 1fr;
   }
+
+  /* Fix huge vertical gap caused by flex-basis: 360px when toolbar wraps to column */
+  #cybersecurity-projects .cyber-toolbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  #cybersecurity-projects .cyber-filters-scroll {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 2px 0 4px !important;
+  }
+
+  #cybersecurity-projects .cs-toolbar-right {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  #cybersecurity-projects .cyber-search-box {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+  }
 }
 
 @media (max-width: 680px) {
   #cybersecurity-projects .cs-frame {
     padding: 16px 12px 18px;
     border-radius: 20px;
+    gap: 14px;
+  }
+
+  #cybersecurity-projects .cs-hero-hacker-img {
+    max-width: 210px !important;
   }
 
   #cybersecurity-projects .cs-sidebar {
@@ -1426,15 +1501,6 @@ body[data-theme] #cybersecurity-projects #cyberTerminalClear {
 
   #cybersecurity-projects .cs-hero-chips::-webkit-scrollbar { display: none; }
   #cybersecurity-projects .cs-hero-chip { flex: 0 0 auto; }
-
-  #cybersecurity-projects .cs-toolbar-right {
-    width: 100%;
-  }
-
-  #cybersecurity-projects .cyber-search-box {
-    max-width: none !important;
-    flex: 1;
-  }
 
   #cybersecurity-projects .cyber-grid.is-list-view .cyber-card {
     grid-template-columns: 1fr !important;

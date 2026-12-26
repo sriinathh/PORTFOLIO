@@ -979,17 +979,39 @@ body[data-theme] #services-availability .sw-inquiry-card {
   font-size: 0.92rem !important;
 }
 
-#services-availability .sw-banner-art {
+#services-availability .sw-banner-art,
+body[data-theme] #services-availability .sw-banner-art {
   position: absolute !important;
   inset: 0 !important;
-  pointer-events: none;
-  opacity: 0.42;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  overflow: hidden !important;
+  border-radius: inherit !important;
 }
 
+#services-availability .sw-banner-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 46, 130, 0.38) 0%, rgba(16, 46, 130, 0.16) 52%, rgba(16, 46, 130, 0) 100%);
+  pointer-events: none;
+}
+
+#services-availability .sw-banner-bg-img,
 #services-availability .sw-banner-art svg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: right center !important;
+  display: block !important;
+  opacity: 1 !important;
+}
+
+#services-availability .sw-inquiry-card .sw-panel-kicker,
+body[data-theme] #services-availability .sw-inquiry-card .sw-panel-kicker {
+  color: #E0E7FF !important;
+  opacity: 1 !important;
 }
 
 #services-availability .sw-summary-toggle {

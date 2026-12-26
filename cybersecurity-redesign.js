@@ -240,4 +240,27 @@
   if (gridEl && 'MutationObserver' in window) {
     new MutationObserver(enhanceCards).observe(gridEl, { childList: true });
   }
+
+  // ==========================================================================
+  // 5. GUARANTEE DYNAMIC COUNTERS & TOOL BARS NEVER GET STUCK AT 0 ON MOBILE
+  // ==========================================================================
+  function syncDynamicMetrics() {
+    section.querySelectorAll('[data-cyber-count]').forEach(el => {
+      const target = el.getAttribute('data-cyber-count');
+      if (target !== null && target !== '' && el.textContent.trim() === '0' && target !== '0') {
+        el.textContent = target;
+      }
+    });
+    section.querySelectorAll('[data-cyber-fill]').forEach(bar => {
+      const pct = Number(bar.getAttribute('data-cyber-fill')) || 0;
+      if (!bar.style.width || bar.style.width === '0%') {
+        bar.style.width = `${pct}%`;
+      }
+    });
+  }
+
+  syncDynamicMetrics();
+  setTimeout(syncDynamicMetrics, 400);
+  setTimeout(syncDynamicMetrics, 1200);
+  window.addEventListener('scroll', syncDynamicMetrics, { passive: true, once: true });
 })();

@@ -653,6 +653,38 @@ body[data-theme="arctic-blue"] #experience .internship-count-badge {
   background: linear-gradient(90deg, #FB7185 0%, #3B82F6 34%, #8B5CF6 68%, #F97316 100%);
 }
 
+/* Mobile-only animated curved S-path connector (hidden on desktop) */
+#experience .edu-tl-scurve {
+  display: none;
+}
+
+@keyframes eduSCurveDraw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes eduSCurvePulse {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes eduDotHalo {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--ed-surface), 0 0 0 6px color-mix(in srgb, var(--t-ink) 22%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 3px var(--ed-surface), 0 0 0 9px color-mix(in srgb, var(--t-ink) 10%, transparent);
+  }
+}
+
 #experience .edu-tl-list {
   list-style: none;
   margin: 0;
@@ -777,22 +809,162 @@ body[data-theme="arctic-blue"] #experience .internship-count-badge {
     display: none;
   }
 
+  #experience .edu-tl-wrap {
+    position: relative;
+    padding: 0;
+    overflow: visible;
+  }
+
+  #experience .edu-tl-scurve {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 52px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: visible;
+  }
+
+  #experience .edu-tl-scurve-glow {
+    opacity: 0.22;
+    filter: blur(4px);
+  }
+
+  #experience .edu-tl-scurve-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+    animation: eduSCurveDraw 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #experience .edu-tl-scurve-pulse {
+    stroke-dasharray: 14 86;
+    stroke-dashoffset: 100;
+    opacity: 0.88;
+    animation: eduSCurvePulse 3.6s linear infinite;
+  }
+
+  body[data-theme="arctic-blue"] #experience .edu-tl-scurve-glow,
+  body[data-theme="arctic-blue"] #experience .edu-tl-scurve-path {
+    stroke: url(#eduTlSCurveArctic);
+  }
+
+  body[data-theme="arctic-blue"] #experience .edu-tl-step {
+    --t-ink: #0969DA;
+    --t-bg: #E6F2FF;
+  }
+  body[data-theme="arctic-blue"] #experience .edu-tl-step:nth-child(2) {
+    --t-ink: #0EA5E9;
+    --t-bg: #E0F2FE;
+  }
+  body[data-theme="arctic-blue"] #experience .edu-tl-step:nth-child(3) {
+    --t-ink: #0D9488;
+    --t-bg: #CCFBF1;
+  }
+  body[data-theme="arctic-blue"] #experience .edu-tl-step:nth-child(4) {
+    --t-ink: #2563EB;
+    --t-bg: #DBEAFE;
+  }
+
   #experience .edu-tl-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 10px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  #experience .edu-tl-step {
+    position: relative;
+    box-sizing: border-box;
+    margin: 7px 0 7px 60px;
+    padding: 14px 16px;
+    border-radius: 15px;
+    background: var(--ed-surface-soft);
+    border: 1px solid var(--ed-border);
+    border-left: 3px solid var(--t-ink);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    gap: 5px;
   }
 
   #experience .edu-tl-step:not(:last-child)::after {
-    display: none;
+    display: block;
+  }
+
+  #experience .edu-tl-step::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: -40px;
+    width: 37px;
+    height: 2px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, var(--t-ink), color-mix(in srgb, var(--t-ink) 55%, transparent));
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  #experience .edu-tl-step:nth-child(even)::after {
+    left: -18px;
+    width: 15px;
   }
 
   #experience .edu-tl-dot {
-    position: static;
-    transform: none;
+    position: absolute;
+    top: 50%;
+    left: -48px;
+    width: 15px;
+    height: 15px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--ed-surface);
+    border: 3.5px solid var(--t-ink);
+    box-shadow: 0 0 0 3px var(--ed-surface), 0 0 0 6px color-mix(in srgb, var(--t-ink) 20%, transparent);
+    animation: eduDotHalo 2.8s ease-in-out infinite;
+    z-index: 2;
   }
 
-  #experience .edu-tl-wrap {
-    padding-top: 0;
+  #experience .edu-tl-step:nth-child(2) .edu-tl-dot {
+    animation-delay: 0.7s;
+  }
+
+  #experience .edu-tl-step:nth-child(3) .edu-tl-dot {
+    animation-delay: 1.4s;
+  }
+
+  #experience .edu-tl-step:nth-child(4) .edu-tl-dot {
+    animation-delay: 2.1s;
+  }
+
+  #experience .edu-tl-step:nth-child(even) .edu-tl-dot {
+    left: -26px;
+  }
+
+  #experience .edu-tl-year-row {
+    margin-top: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #experience .edu-tl-scurve-path,
+    #experience .edu-tl-scurve-pulse,
+    #experience .edu-tl-dot {
+      animation: none !important;
+    }
+
+    #experience .edu-tl-scurve-path {
+      stroke-dashoffset: 0 !important;
+    }
+
+    #experience .edu-tl-scurve-pulse {
+      display: none;
+    }
   }
 }
 
@@ -1071,9 +1243,17 @@ body[data-theme="arctic-blue"] #experience .internship-detail-panel[data-company
   }
 
   #experience .edu-highlights-grid,
-  #experience .edu-courses-grid,
-  #experience .edu-tl-list {
+  #experience .edu-courses-grid {
     grid-template-columns: 1fr;
+  }
+
+  #experience .edu-tl-list {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+
+  #experience .edu-tl-step {
+    padding: 13px 14px;
   }
 
   #experience .edu-campus-brand {

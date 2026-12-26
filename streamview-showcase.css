@@ -1143,30 +1143,50 @@ body[data-theme] #flagship-project {
   }
 
   #flagship-project .sv-app-sidebar {
-    flex-direction: row;
-    align-items: center;
-    padding: 12px;
-    gap: 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 12px !important;
+    gap: 10px !important;
+    overflow: hidden !important;
   }
 
-  #flagship-project .sv-app-sidebar::-webkit-scrollbar {
-    display: none;
+  #flagship-project .sv-app-brand {
+    padding: 0 2px !important;
   }
 
   #flagship-project .sv-app-nav {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    width: auto !important;
-    flex: 1;
-    min-width: 0;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 4px !important;
+  }
+
+  #flagship-project .sv-app-nav::-webkit-scrollbar {
+    display: none;
   }
 
   #flagship-project .sv-nav-btn {
-    white-space: nowrap;
-    width: auto;
-    padding: 7px 10px;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    padding: 8px 12px !important;
+    border-radius: 999px !important;
+    font-size: 0.74rem !important;
+  }
+
+  #flagship-project .sv-nav-btn span {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
   }
 
   #flagship-project .sv-sidebar-note {
